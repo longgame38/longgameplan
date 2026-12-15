@@ -216,6 +216,22 @@ border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999p
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 @media (max-width:640px){.wrap{padding:0 14px}}
 
+
+/* ---------- signature lockup ---------- */
+.sign{display:flex;align-items:center;gap:13px;margin:0 0 18px}
+.sign-mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-family:var(--v-sans);font-size:14px;font-weight:800;letter-spacing:.03em;color:#0e4f4a;
+background:linear-gradient(160deg,#f8e3b4,#c9a15c);box-shadow:0 8px 20px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.30) inset}
+.sign-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sign-name{font-family:var(--v-sans);font-size:20px;font-weight:800;letter-spacing:.07em;color:#f6dfae;line-height:1}
+.sign-rule{display:block;width:52px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))}
+.sign-note{font-family:var(--v-sans);font-size:11px;font-weight:600;letter-spacing:.05em;color:#9fd0c8}
+.sign--light .sign-mark{background:rgba(255,255,255,.18);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+.sign--light .sign-name{color:#fff}
+.sign--light .sign-rule{background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.sign--light .sign-note{color:rgba(255,255,255,.85)}
+@media (max-width:640px){.sign-mark{width:40px;height:40px;font-size:13px}.sign-name{font-size:18px}}
+
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
 font-family:var(--v-sans);font-size:15px;font-weight:700;line-height:1;text-decoration:none;
@@ -455,7 +471,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 <!-- V2TOP --><header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker">جدول المذاكرة · الترم الأول · تانية بكالوريا</p>
+      <div class="sign"><span class="sign-mark">EO</span><span class="sign-body"><span class="sign-name">Eng.Omar</span><span class="sign-rule"></span><span class="sign-note">جدول المذاكرة · الترم الأول · تانية بكالوريا</span></span></div>
       <h1>منهج الترم الأول كله في <span class="hl">29 يوم</span></h1>
       <p class="hero-lede">خطة يومية جاهزة: 3 دروس كل يوم من 3 مواد مختلفة، ومراجعات كاملة لكل مادة بصفحة وملف PDF. علّم على اللي خلصته والجدول يحسب الباقي.</p>
       <div class="hero-cta">
@@ -692,7 +708,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <span class="foot-logo">خطة الترم</span>
+      <span class="foot-logo">Eng.Omar</span>
       <p>جدول مذاكرة تانية بكالوريا — الترم الأول، مع مراجعات وملفات PDF لكل مادة.</p>
     </div>
     <div class="foot-col"><h3>المواد</h3><ul>
