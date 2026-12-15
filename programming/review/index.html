@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة البرمجة والذكاء الاصطناعي — تانية بكالوريا</title>
+<style>
+:root{--ink:#221f1b;--muted:#6b6357;--line:#e5ded1;--bg:#fbf9f5;--accent:#0e4f4a;--gold:#a8843f;
+--u1:#1c5f5b;--u1s:#eef4f3;--u1l:#cfe0de;
+--u2:#2c6b4f;--u2s:#eef5f0;--u2l:#cfe3d6;
+--u3:#0e4f4a;--u3s:#e9f2f1;--u3l:#c6dcda;
+--u4:#8a6a2a;--u4s:#fbf3e3;--u4l:#ecd9b8;
+--uq:#1c5f5b;--uqs:#eef4f3;--uql:#cfe0de;
+--ue:#a15a1f;--ues:#fdf1e4;--uel:#f0d9bd}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,"Geeza Pro",serif;
+  font-size:17px;line-height:1.95;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:760px;margin:0 auto;padding:0 0 50px}
+a{color:var(--accent)}
+
+/* ---------- cover ---------- */
+.cover{padding:0 0 4px;--c:var(--accent);--cs:#eef5f3;--cl:#cfe2de}
+.cover .panel{background:var(--accent);color:#fff;border-bottom:6px solid var(--gold);
+  padding:26px 20px 22px;border-radius:0 0 18px 18px}
+.cover .kicker{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.72em;letter-spacing:.02em;
+  color:#a9cbc6;margin:0 0 10px}
+.cover h1{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:1.75em;line-height:1.3;
+  margin:0 0 6px;color:#fff;font-weight:700}
+.cover .sub{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:1.0em;margin:0 0 14px;color:#d9eae7}
+.cover .units{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.cover .units span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#eaf4f2;border-radius:999px;padding:3px 11px;font-size:.72em;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.cover .meta{color:var(--muted);font-size:.85em;margin:14px 0 0;padding:0 20px}
+.cover .dl{margin:12px 0 0;padding:0 20px}
+.cover .dl a{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;
+  padding:10px 18px;border-radius:10px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.9em}
+
+/* contents strip */
+.toc{margin:16px 20px 0;border:1px solid var(--line);border-radius:12px;background:#fff;
+  padding:12px 16px}
+.toc .h{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.78em;color:var(--muted);
+  margin:0 0 8px;letter-spacing:.02em}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin:0 0 5px;padding-right:26px;position:relative;font-size:.94em}
+.toc li::before{content:counter(t);position:absolute;right:0;top:2px;width:18px;height:18px;
+  border-radius:50%;background:var(--gold);color:#fff;font-size:.66em;text-align:center;line-height:18px;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #c9bfae}
+.toc .pg{float:left;color:var(--muted);font-size:.85em}
+
+/* legend */
+.legend{margin:14px 20px 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 15px}
+.legend .h{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.76em;color:var(--muted);margin:0 0 7px}
+.legend ul{list-style:none;margin:0;padding:0}
+.legend li{margin:0 0 5px;font-size:.9em;padding-right:18px;position:relative}
+.legend li i{position:absolute;right:0;top:6px;width:10px;height:10px;border-radius:3px;display:block}
+
+/* ---------- unit sections ---------- */
+.unit{border-inline-start:5px solid var(--c);padding-inline-start:13px;margin:0 0 4px}
+.u1{--c:var(--u1);--cs:var(--u1s);--cl:var(--u1l)}
+.u2{--c:var(--u2);--cs:var(--u2s);--cl:var(--u2l)}
+.u3{--c:var(--u3);--cs:var(--u3s);--cl:var(--u3l)}
+.u4{--c:var(--u4);--cs:var(--u4s);--cl:var(--u4l)}
+.uq{--c:var(--uq);--cs:var(--uqs);--cl:var(--uql)}
+.ue{--c:var(--ue);--cs:var(--ues);--cl:var(--uel)}
+.body{padding:0 20px}
+
+h2{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:1.16em;line-height:1.45;
+  margin:26px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--cl);color:var(--c)}
+h2 .chip{display:inline-block;background:var(--c);color:#fff;border-radius:999px;
+  font-size:.58em;padding:2px 11px;line-height:1.7;font-weight:600;vertical-align:middle;margin-inline-end:9px}
+h2 svg.ico{width:19px;height:19px;color:var(--c);opacity:.95;vertical-align:-2px;margin-inline-end:9px}
+h3{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:1em;margin:17px 0 7px;color:#1b1a17}
+h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);
+  margin-inline-end:8px;vertical-align:middle}
+h4{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.96em;margin:14px 0 5px;color:var(--c)}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 11px;padding-inline-start:20px}
+li{margin:0 0 6px}
+b{color:#141210}
+.small{font-size:.85em;color:var(--muted)}
+.src{display:inline-block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.6em;
+  background:#f1ece1;color:#6b6357;border:1px solid #e5ded1;border-radius:999px;padding:0 8px;
+  vertical-align:middle;margin-inline-start:6px;white-space:nowrap}
+.lead{font-size:1.02em;color:#3a352d}
+
+/* numbered recall lists */
+ol.num{list-style:none;counter-reset:n;padding-inline-start:0}
+ol.num>li{counter-increment:n;position:relative;padding-right:30px;margin:0 0 7px}
+ol.num>li::before{content:counter(n);position:absolute;right:0;top:3px;width:21px;height:21px;
+  border-radius:50%;background:var(--c);color:#fff;font-size:.68em;text-align:center;line-height:21px;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.93em}
+th{background:var(--cs);color:var(--c);border-bottom:2px solid var(--cl);padding:7px 9px;text-align:right;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.95em;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fdfcf9}
+
+/* boxes */
+.memo,.key{background:var(--cs);border:1px solid var(--cl);border-radius:12px;padding:12px 14px;margin:12px 0}
+.memo .tag,.key .tag{display:inline-block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.64em;
+  background:var(--c);color:#fff;border-radius:999px;padding:1px 9px;margin-inline-end:8px;vertical-align:middle}
+.trap{background:var(--ues);border:1px solid var(--uel);border-inline-start:4px solid var(--ue);
+  border-radius:10px;padding:12px 14px;margin:12px 0}
+.trap ul{list-style:none;padding-inline-start:0;margin:0}
+.trap li{position:relative;padding-right:21px;margin:0 0 7px}
+.trap li::before{content:"×";position:absolute;right:0;top:-1px;color:#b3261e;font-weight:700;
+  font-family:"DejaVu Sans",sans-serif;font-size:1.05em}
+
+code{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:.85em;background:#f1ece1;
+  padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed;display:inline-block}
+pre{direction:ltr;text-align:left;font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:.78em;
+  line-height:1.65;background:#1d2b2a;color:#ece7dc;border-inline-start:4px solid var(--gold);
+  padding:11px 13px;border-radius:9px;white-space:pre-wrap;word-break:break-word;margin:11px 0}
+pre code{background:none;color:inherit;padding:0;font-size:1em}
+
+/* definitions */
+.defs{columns:2;column-gap:22px;font-size:.9em;line-height:1.62;margin:6px 0 0}
+.defs p{margin:0 0 5px;padding-bottom:4px;border-bottom:1px dotted var(--line);break-inside:avoid}
+.defs b{color:var(--c)}
+
+/* Q&A */
+.qa{margin:0 0 4px;font-weight:600}
+.qa .n{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;
+  font-size:.68em;text-align:center;line-height:20px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;
+  margin-inline-end:8px;vertical-align:1px;font-weight:400}
+.ans{margin:0 0 12px;color:#0a4a45}
+hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
+footer{padding:0 20px}
+
+@media print{
+  @page{size:A5;margin:12mm 11mm}
+  body{background:#fff;font-size:10.3pt;line-height:1.9}
+  main{max-width:none;padding:0}
+  .cover .panel{margin:0 0 7px;padding:11px 12px 10px;border-radius:0 0 12px 12px}
+  .cover h1{font-size:14pt;line-height:1.22;overflow-wrap:break-word}
+  .cover .sub{font-size:8.8pt;margin:0 0 8px}
+  .cover .kicker{font-size:6.8pt;margin:0 0 6px}
+  .cover .units span{font-size:7pt;padding:1px 7px}
+  .cover .meta,.cover .dl{font-size:7.4pt;padding:0;margin:7px 0 0}
+  .toc{margin:7px 0 0;padding:7px 10px}
+  .legend{margin:6px 0 0;padding:7px 10px}
+  .legend li{font-size:7.9pt;margin-bottom:1px}
+  .toc li{font-size:8.2pt;margin-bottom:2px;padding-right:22px}
+  .body{padding:0}
+  h2{font-size:12pt;margin:14px 0 7px;padding-bottom:4px;gap:7px}
+  h2 svg.ico{width:15px;height:15px}
+  h3{font-size:10.1pt;margin:10px 0 4px}
+  p{margin:0 0 5px}
+  ul,ol{margin:0 0 6px;padding-inline-start:15px}
+  li{margin:0 0 3px}
+  ol.num>li{padding-right:22px;margin:0 0 3px}
+  ol.num>li::before{width:15px;height:15px;line-height:15px;font-size:.6em;top:2px}
+  table{font-size:9.1pt;margin:6px 0 9px}
+  th,td{padding:4px 6px}
+  .memo,.key,.trap{padding:8px 10px;margin:8px 0}
+  .memo ul{padding-inline-start:14px}
+  .src{font-size:7pt}
+  pre{font-size:8pt;padding:7px 9px;margin:7px 0}
+  .defs{font-size:9pt;line-height:1.58;column-gap:7mm}
+  .defs p{margin:0 0 3px;padding-bottom:2px}
+  .dl{display:none}
+  table,.memo,.key,.trap,pre,.defs p,.cover{page-break-inside:avoid}
+  .cover{page-break-after:always}
+  h2,h3{page-break-after:avoid}
+}
+
+/* wide tables: keep them readable on phones instead of squeezing columns */
+.tw { overflow-x: visible; }
+@media screen {
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .tw table { border-radius: 4px; }
+}
+@media screen and (max-width: 620px) {
+  .tw table { min-width: 540px; }
+}
+
+/* ---------- answer model ---------- */
+.jump{margin:10px 0 0;padding:0 20px}
+.jump a{display:inline-block;border:1px solid var(--gold);color:var(--accent);background:#fff;
+  border-radius:999px;padding:6px 14px;font-size:.82em;text-decoration:none;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.am{margin:0 0 7px;font-size:.95em;line-height:1.75}
+.am .n{display:inline-block;min-width:21px;height:21px;border-radius:50%;background:var(--c);color:#fff;
+  font-size:.64em;text-align:center;line-height:21px;margin-inline-end:7px;vertical-align:1px;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.am .qref{display:block;color:var(--muted);font-size:.8em;line-height:1.6;margin:0 0 2px}
+h3 .rng{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.68em;color:var(--muted);font-weight:400}
+.cover .dl{display:flex;flex-wrap:wrap;gap:8px}
+.cover .dl a.alt{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+@media print{
+  #answers{page-break-before:always}
+  .am{font-size:9.2pt}
+  h3 .rng{font-size:7.5pt}
+}
+.opt{margin:0 0 12px;font-size:.92em;color:#3d3830;line-height:1.8}
+@media print{.opt{font-size:9.4pt;margin:0 0 9pt}}
+@media print{
+  .cover .dl{display:none}
+}
+
+/* ================= colour interior ================= */
+body{background:#fdfbf5}
+@media print{ body{background:#fdfbf6} }
+
+/* filled band behind every section heading */
+h2{background:var(--c);color:#fff;border:0;border-radius:9px;padding:7px 12px;
+  margin:18px 0 11px;line-height:1.4}
+h2 .chip{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.42)}
+h2 svg.ico{color:#fff;opacity:1}
+h3{background:var(--cs);color:var(--c);border-inline-start:4px solid var(--c);
+  border-radius:6px;padding:4px 10px;margin:14px 0 8px}
+h3::before{background:var(--c)}
+h4{color:var(--c)}
+
+/* the unit colour runs down the page */
+.unit{border-inline-start-width:6px}
+li::marker{color:var(--c)}
+
+/* tables: coloured header row + zebra */
+table{border:1px solid var(--cl);border-radius:8px;overflow:hidden}
+th{background:var(--c);color:#fff;border-bottom:0}
+td{border-bottom:1px solid var(--cl)}
+tbody tr:nth-child(odd) td{background:#fffdf9}
+tbody tr:nth-child(even) td{background:var(--cs)}
+tbody tr:last-child td{border-bottom:0}
+
+/* key terms: soft tint behind the word only */
+b{background:var(--cs);border-radius:3px;padding:0 3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* boxes */
+.memo,.key{background:var(--cs);border:1px solid var(--cl);border-inline-start:5px solid var(--c)}
+.trap{border-inline-start:5px solid var(--ue)}
+
+/* keep the same pagination as the flat design */
+@media print{
+  body{line-height:1.85}
+  h2{padding:5px 10px;margin:12px 0 8px}
+  h3{padding:3px 9px;margin:10px 0 6px}
+  p{margin:0 0 8px}
+  table{margin:6px 0 9px}
+  th,td{padding:4px 7px}
+}
+@media print{
+  .doc-u4 th,.doc-u4 td{padding:3px 6px}
+  .doc-u4 table{font-size:8.9pt;margin:5px 0 8px}
+  .doc-u4 h2{margin:10px 0 7px}
+  .doc-u4 h3{margin:9px 0 5px}
+}
+@media print{
+  #answers .am{font-size:8.9pt;margin:0 0 5px}
+  #answers .am .qref{font-size:.72em;line-height:1.45}
+  #answers h3{margin:8px 0 5px}
+}
+
+
+/* ---------- web dressing: PDF download cards ---------- */
+.dlcard{margin:14px 20px 0}
+.dlcard>a{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--gold);
+border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--accent);
+box-shadow:0 2px 10px rgba(168,132,63,.10)}
+.dlcard>a:hover{border-color:#8f6f2e;box-shadow:0 3px 14px rgba(168,132,63,.16)}
+.dlcard-ico{flex:0 0 auto;width:40px;height:40px;border-radius:11px;background:var(--gold);color:#fff;
+display:flex;align-items:center;justify-content:center}
+.dlcard-tx{display:block;min-width:0}
+.dlcard-tx b{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:15.5px;
+color:var(--accent);line-height:1.45}
+.dlcard-tx small{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px;
+color:var(--muted);margin-top:2px;line-height:1.55}
+
+/* two-button card (questions pack) */
+.dlcard-group{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px 8px;
+box-shadow:0 2px 10px rgba(168,132,63,.10)}
+.dlcard-head{display:flex;align-items:center;gap:10px;margin:0 0 6px;
+font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:14px;font-weight:700;color:var(--accent)}
+.dlcard-head .dlcard-ico{width:32px;height:32px;border-radius:9px}
+.dlrow{display:flex;align-items:center;gap:10px;padding:9px 2px;text-decoration:none;color:var(--accent)}
+a.dlrow+a.dlrow{border-top:1px solid var(--line)}
+.dlrow .dlcard-ico{width:32px;height:32px;border-radius:9px;background:var(--uqs,#eef4f3);color:var(--accent)}
+.dlrow.alt .dlcard-ico{background:var(--gold);color:#fff}
+.dlrow b{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:15px;line-height:1.45;color:var(--accent)}
+.dlrow small{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px;color:var(--muted);line-height:1.55}
+.dlrow:hover b{text-decoration:underline}
+
+.dlcard-end{margin:30px 20px 0;padding-top:20px;border-top:2px solid var(--gold)}
+.dlcard-lead{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* ---------- phone ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;line-height:1.88}
+  .cover .panel{padding:22px 16px 18px;border-radius:0 0 14px 14px}
+  .cover h1{font-size:1.52em}
+  .cover .sub{font-size:.95em}
+  .cover .meta{padding:0 16px;margin-top:12px;font-size:.82em}
+  .toc,.legend{margin-inline:16px}
+  .toc{padding:11px 13px}
+  .toc li{font-size:.92em}
+  .body{padding:0 16px}
+  .dlcard{margin:12px 16px 0}
+  .dlcard-end{margin:26px 16px 0}
+  .dlcard-tx b{font-size:15px}
+  .dlcard-group{padding:9px 10px 6px}
+  .dlrow b{font-size:14.5px}
+  .defs{columns:1}
+  table{font-size:.88em}
+  th,td{padding:6px 7px}
+  h2{font-size:1.1em;margin:22px 0 8px}
+  pre{font-size:.74em}
+  ul,ol{padding-inline-start:17px}
+}
+
+@media print{ .dlcard{display:none} }
+</style>
+<style id="bg-layer">
+/* ---------- shared background: deep navy, warm glow, paper sheets ---------- */
+@media screen{
+:root{--gutter:10px}
+html{background:linear-gradient(90deg,#0e4f4a 0%,#1c5f5b 42%,#a8843f 100%) top/100% 5px no-repeat,#10203a}
+body{
+  background-color:#16304c;
+  background-image:
+    url("data:image/png;base64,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"),
+    radial-gradient(circle 340px at 88% 34px, rgba(198,160,88,.22), rgba(198,160,88,0) 100%),
+    radial-gradient(circle 300px at 5% 240px, rgba(36,142,130,.24), rgba(36,142,130,0) 100%),
+    radial-gradient(1200px 680px at 90% -12%, rgba(48,116,168,.44), rgba(48,116,168,0) 66%),
+    radial-gradient(1000px 620px at -4% -8%, rgba(24,98,92,.40), rgba(24,98,92,0) 62%),
+    radial-gradient(980px 640px at 50% 112%, rgba(16,46,72,.70), rgba(16,46,72,0) 72%),
+    radial-gradient(130% 110% at 50% 38%, rgba(0,0,0,0) 40%, rgba(0,0,0,.30) 100%),
+    linear-gradient(178deg,#1b3a5c 0%,#152c47 46%,#10203a 100%);
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-size:64px 64px,auto,auto,auto,auto,auto,auto,auto;
+  background-attachment:scroll;
+}
+/* the documents are light paper sheets on the dark desk */
+main{max-width:760px;margin:14px auto 0;background:#fffdf8;border-radius:20px;
+  overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.9) inset}
+body{padding:0 var(--gutter) 40px}
+.crumb{max-width:760px;margin:14px auto 0;padding:0 10px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px}
+.crumb a{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;
+padding:5px 12px;text-decoration:none;font-weight:600;color:#e7eef4}
+@media (min-width:700px){:root{--gutter:22px}body{padding:0 var(--gutter) 46px}main{margin:22px auto 0}}
+@media (min-width:1000px){main{max-width:800px}}
+}
+@media screen{
+/* text that sits straight on the navy (schedule page) */
+body>h2{color:#eef3f8}
+body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
+.motto{color:#f2dcaa}
+.sp-intro-low{color:#bccbd8}
+.sp-caption{color:#a2b3c2}
+.sp-sources li{color:#ccd8e2}
+.sp-closing{color:#a2b3c2;border-top-color:rgba(201,161,92,.55)}
+.sp-legend li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17)}
+.sp-legend-name{color:#eaf0f6}
+.sp-legend-hours{color:#adbfcd}
+.sp-dot{box-shadow:0 0 0 2px rgba(255,255,255,.10)}
+.sp-note-box{border-inline-start-color:rgba(201,161,92,.55)}
+.sp-note-box h3{color:#eef3f8}
+.sp-note-box p{color:#bccbd8}
+/* lift on the dark ground */
+.hero-panel{box-shadow:0 0 0 1px rgba(122,198,188,.18),0 30px 70px rgba(0,0,0,.60),0 2px 0 rgba(255,255,255,.06) inset}
+.rev-card,.subj-card{box-shadow:0 16px 38px rgba(0,0,0,.38)}
+.sp-day{box-shadow:0 14px 32px rgba(0,0,0,.32)}
+.sp-facts{box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.today{box-shadow:0 16px 36px rgba(0,0,0,.40)}
+.empty-card{background:rgba(255,255,255,.97);box-shadow:0 16px 38px rgba(0,0,0,.30)}
+.rev-grid>.rev-card:only-child{grid-column:1/-1}
+/* hub covers: one readable cover treatment for every subject colour */
+.hub-kicker{color:rgba(255,255,255,.95)}
+.hub-sub{color:rgba(255,255,255,.97)}
+.hub-chips li{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.30)}
+}
+</style>
+</head>
+<body>
+<p class="crumb"><a href="../">→ البرمجة والذكاء الاصطناعي</a></p>
+
+
+
+
+
+
+<main>
+<header class="cover">
+  <div class="panel">
+    <p class="kicker">كتاب المراجعة · الترم الأول</p>
+    <h1>البرمجة<br>والذكاء الاصطناعي</h1>
+    <p class="sub">الصف الثاني بكالوريا — هندسة وعلوم حاسب</p>
+    <p class="units">
+      <span>الوحدة 1 · تكنولوجيا المعلومات</span>
+      <span>الوحدة 2 · الأمن السيبراني</span>
+      <span>الوحدة 3 · تطبيقات الويب</span>
+      <span>الوحدة 4 · تصميم الويب والوسائط</span>
+    </p>
+  </div>
+  <p class="meta">امتحان شهر — الأربعاء 16 ديسمبر 2026 · مبني على كتاب الوزارة، الفصول 1 إلى 4</p>
+<section class="dlcard" aria-label="تحميل الملف"><a href="exam-review-full.pdf" download><span class="dlcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg></span><span class="dlcard-tx"><b>تحميل الملف PDF</b><small>المراجعة الكاملة · 37 صفحة A5 · جاهز للتابلت أو الطبع</small></span></a></section>
+  <div class="memo">
+    <p><span class="tag">شكل الورقة</span><b>50% اختيار من متعدد و50% مقالي</b> — مواصفة امتحان الشهر.</p>
+    <p><span class="tag">النطاق</span>مفيش امتحان شهري رسمي في ديسمبر (الامتحانات الشهرية في الترم الأول أكتوبر ونوفمبر بس)، فامتحان النهارده على الأغلب امتحان مدرسة على اللي اتدرس بعد امتحان نوفمبر. الخلاصة العملية: الوحدة 3 و4 مشروحة بالكامل، والوحدة 1 و2 ملخصة لو كان الامتحان تراكميًا.</p>
+  </div>
+  
+  <div class="toc">
+    <p class="h">المحتويات</p>
+    <ol>
+      <li><a href="#u3">الوحدة 3 — تطبيقات الويب</a></li>
+      <li><a href="#u4">الوحدة 4 — تصميم الويب والوسائط</a></li>
+      <li><a href="#u4q">أسئلة الوحدة 4 بإجاباتها</a></li>
+      <li><a href="#u1">الوحدة 1 — تكنولوجيا المعلومات والذكاء الاصطناعي</a></li>
+      <li><a href="#u2">الوحدة 2 — الأمن السيبراني</a></li>
+      <li><a href="#bank">الأسئلة الأكثر ترجيحًا بإجاباتها</a></li>
+      <li><a href="#defs">ورقة المصطلحات — كل تعريف في سطر</a></li>
+      <li><a href="#err">أخطاء شائعة توقّعك</a></li>
+    </ol>
+  </div>
+</header>
+
+<div class="body">
+<section class="unit u3" id="u3">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg><span class="chip">الوحدة 3</span>تطبيقات الويب</h2>
+
+<p>الوحدة دي بتشرح تطبيق الويب من بره لجوه: بيتكوّن من كام طبقة، والطبقات بتتكلم مع بعض إزاي، وبعدين التقنيات اللي بتتبني بيها الشاشة نفسها.</p>
+
+<h3>3-1 البنية العامة لتطبيقات الويب</h3>
+<p><b>تطبيق الويب:</b> تطبيق بيُستخدم عادةً من خلال متصفح الويب، وبعض تطبيقات الويب بتسمح كمان بتثبيتها على الجهاز.</p>
+<p>بنفهم معظم تطبيقات الويب بنموذج بسيط من <b>ثلاث طبقات</b>:</p>
+<div class="tw"><table>
+<tr><th>الطبقة</th><th>دورها</th><th>أمثلة</th></tr>
+<tr><td><b>الواجهة الأمامية</b> (Frontend)</td><td>الجزء اللي يشوفه المستخدم ويتعامل معاه في المتصفح؛ <b>يعرض</b> المحتوى و<b>يستقبل</b> المدخلات</td><td>شاشة البحث، صفحات المنتجات، نماذج الإدخال</td></tr>
+<tr><td><b>الواجهة الخلفية</b> (Backend)</td><td>الجزء اللي يعمل على الخادم؛ <b>يعالج</b> الطلبات ويطبّق قواعد التطبيق</td><td>البحث عن منتجات مطابقة، التحقق من تسجيل الدخول</td></tr>
+<tr><td><b>طبقة البيانات</b> (قاعدة البيانات)</td><td>تحفظ البيانات وتوفرها عند الحاجة؛ قد تكون قاعدة بيانات، أو تخزين ملفات وكائنات، أو ذاكرة مخبأة، أو خدمة بيانات خارجية</td><td>بيانات المنتجات، بيانات المستخدمين، سجل الطلبات</td></tr>
+</table></div>
+
+<div class="key">
+<b>الجملة اللي تحل أي سؤال في الدرس:</b> الواجهة الأمامية <b>تعرض وتجمع</b>، والواجهة الخلفية <b>تقرر وتعالج</b>، وقاعدة البيانات <b>تخزن وتسترجع</b>.
+</div>
+
+<p><b>تدفق الطلب عبر الطبقات</b> (مثال: البحث عن منتج في متجر إلكتروني):</p>
+<ol>
+<li>الواجهة الأمامية تستقبل كلمات البحث اللي أدخلها المستخدم.</li>
+<li>تبعت كلمات البحث للواجهة الخلفية.</li>
+<li>الواجهة الخلفية تطلب من طبقة البيانات المنتجات المطابقة.</li>
+<li>طبقة البيانات ترجّع النتائج للواجهة الخلفية.</li>
+<li>الواجهة الخلفية تجهّز النتائج لإرسالها للواجهة الأمامية.</li>
+<li>الواجهة الأمامية تعرض النتائج على شاشة المستخدم.</li>
+</ol>
+
+<div class="trap"><b>مصيدة:</b> النموذج ده <b>تعليمي</b> مش بنية إلزامية لكل تطبيق. البنية الفعلية بتختلف، وممكن أصلاً ما يكونش فيه قاعدة بيانات تقليدية. فمتكتبش في المقالي «كل تطبيقات الويب ثلاث طبقات بالضرورة».</div>
+
+<p class="q">سؤال مقالي على نمط الامتحان: اشرح كيف تتعاون الطبقات الثلاث عندما ينشر المستخدم صورة على تطبيق تواصل اجتماعي. <span class="tag">6 درجات</span></p>
+<p class="ans"><b>الإجابة:</b> الواجهة الأمامية تعرض شاشة النشر وتستقبل الصورة والنص اللي اختارهم المستخدم وتبعتهم للخادم. الواجهة الخلفية تستقبل الطلب، وتتحقق من الصلاحيات، وتحدد الجمهور المستهدف، وتجهّز الإشعارات، وتطلب من طبقة البيانات حفظ المنشور. طبقة البيانات تخزن بيانات المنشور وعلاقات المتابعة وترجّع تأكيد الحفظ. بعد كده الواجهة الخلفية ترجّع استجابة للواجهة الأمامية، والواجهة الأمامية تعرض المنشور في الخط الزمني. يعني: عرض واستقبال ← معالجة وقرار ← تخزين واسترجاع.</p>
+
+<h3>3-2 طرق الاتصال في تطبيقات الويب</h3>
+<p><b>العميل:</b> الجانب اللي يطلب البيانات أو المعالجة (زي المتصفح). <b>الخادم:</b> الجانب اللي يستقبل الطلبات ويعالجها ويرجّع الاستجابات. التواصل بينهم بيحكمه بروتوكول اسمه <b>HTTP</b>، والقصة كلها «طلب ← استجابة».</p>
+
+<div class="tw"><table>
+<tr><th>المفهوم</th><th>التعريف</th><th>بيرجّع إيه</th></tr>
+<tr><td><b>HTTP</b></td><td>بروتوكول نقل النص التشعبي، بيُستخدم لتبادل الرسائل بين عميل وخادم على الويب</td><td>رسائل غير مشفّرة</td></tr>
+<tr><td><b>HTTPS</b></td><td>استخدام HTTP عبر اتصال آمن بـ<b>TLS</b></td><td>سرية الاتصال + سلامته + مصادقة الخادم</td></tr>
+</table></div>
+<p>يعني HTTPS <b>مش بروتوكول جديد</b>، هو HTTP محمي بـTLS. وTLS بيمنع المتجسس يقرأ المحتوى أو يعدّله بسهولة أثناء النقل، وبيساعد المتصفح يتأكد من هوية الخادم واسم النطاق.</p>
+
+<div class="tw"><table>
+<tr><th>طريقة الطلب</th><th>الاستخدام</th><th>أمثلة</th></tr>
+<tr><td><b>GET</b></td><td>طلب مورد أو بيانات من الخادم</td><td>عرض صفحة ويب، استرجاع نتائج البحث</td></tr>
+<tr><td><b>POST</b></td><td>إرسال بيانات ليعالجها الخادم</td><td>إرسال بيانات تسجيل الدخول، إرسال محتوى نموذج</td></tr>
+</table></div>
+
+<div class="tw"><table>
+<tr><th>رمز الحالة</th><th>معناه</th></tr>
+<tr><td><b>200</b></td><td>نجاح: تمت معالجة الطلب بنجاح</td></tr>
+<tr><td><b>404</b></td><td>المورد المطلوب غير موجود بهذا العنوان</td></tr>
+<tr><td><b>500</b></td><td>خطأ داخلي في الخادم منعه من إكمال الطلب</td></tr>
+</table></div>
+<div class="key"><b>قاعدة تفيدك في الاختيار:</b> رموز <b>4xx</b> المشكلة في الطلب نفسه (زي 404)، ورموز <b>5xx</b> المشكلة في الخادم (زي 500). الكتاب بيركّز على 200 و404 و500 بس.</div>
+
+<p><b>API</b> (واجهة برمجة التطبيقات): مجموعة قواعد واضحة بتسمح لبرنامج يطلب بيانات أو وظائف من برنامج تاني. وبترجّع البيانات غالباً بصيغة <b>JSON</b>: صيغة نصية لتمثيل وتبادل البيانات المهيكلة بكائنات ومصفوفات وقيم بسيطة.</p>
+<pre>{
+  "city": "Cairo",
+  "temperature": 31
+}</pre>
+<p class="small">في المثال: مفتاح (key) زي <code>city</code>، وقيمة (value) مقابلة له <code>Cairo</code>.</p>
+
+<div class="trap"><b>مصائد الدرس:</b>
+<ul>
+<li>كلمة المرور بتتبعت بـ<b>POST</b> مش GET، ونتائج البحث بتتجاب بـ<b>GET</b>.</li>
+<li><b>HTTPS مش معناه إن الموقع موثوق</b> ولا إن الحماية مطلقة؛ هو بيحمي الاتصال بس. الكتاب بينص على ده صريح.</li>
+<li>404 مش «السيرفر واقع»؛ 404 معناه المورد مش موجود، والسيرفر واقع = 500.</li>
+<li>الـAPI مش تقنية تشفير ولا طريقة طلب HTTP، هو <b>نظام لتبادل البيانات بين برمجيات مختلفة</b>.</li>
+</ul></div>
+
+<h3>3-3 أساسيات تكنولوجيا الواجهة الأمامية</h3>
+<p>صفحة الويب بتتبني من ثلاث تقنيات بتشتغل مع بعض:</p>
+<div class="tw"><table class="keep">
+<tr><th>التقنية</th><th>دورها</th><th>تشبيه المبنى</th></tr>
+<tr><td><b>HTML</b></td><td>تحدد <b>البنية</b>: العناوين، الفقرات، الصور، الروابط</td><td>الهيكل الخرساني</td></tr>
+<tr><td><b>CSS</b></td><td>تحدد <b>المظهر</b>: الألوان، التخطيط، الحجم، الخطوط</td><td>الديكور الداخلي والخارجي</td></tr>
+<tr><td><b>JavaScript</b></td><td>تضيف <b>السلوك والتفاعلية</b>: استجابة الأزرار، تحديث جزء من الشاشة</td><td>الكهرباء والسباكة</td></tr>
+</table></div>
+
+<p><b>HTML الدلالية (Semantic HTML):</b> استخدام عناصر توضح وظيفة كل جزء من الصفحة، زي <code>&lt;header&gt;</code> في الأعلى، <code>&lt;nav&gt;</code> للتنقل، <code>&lt;main&gt;</code> للمحتوى الرئيسي، <code>&lt;footer&gt;</code> في الأسفل. فائدتها:</p>
+<ol>
+<li><b>إمكانية الوصول:</b> قارئ الشاشة يفهم بنية الصفحة ويتنقل فيها.</li>
+<li><b>فهم محركات البحث للمحتوى:</b> يساعدها تفهم البنية، لكنه <b>لا يضمن</b> ترتيباً أعلى.</li>
+</ol>
+<div class="trap"><b>مصيدة:</b> مش من فوائد HTML الدلالية إن الصفحة تبقى أسرع في العرض. الاختيار «تصبح سرعة عرض الصفحة أسرع بالضرورة» غلط.</div>
+
+<p><b>التصميم المتجاوب (Responsive Design):</b> التخطيط بيتضبط تلقائياً حسب حجم الشاشة (كمبيوتر، موبايل، تابلت). وكثير من الناس بيستخدموا الويب من الموبايل، فالمطورين بيراعوا الشاشات الصغيرة من أول التصميم، وده اسمه <b>نهج الأولوية للجوال</b>.</p>
+<p><b>إطار العمل (Framework):</b> بنية بتوفر مسبقاً وظائف ومكونات شائعة، فالمطور مش محتاج يكتب كل الكود من الصفر. من الأمثلة اللي في الدرس: <b>React</b> مكتبة JavaScript لبناء واجهات المستخدم من مكونات قابلة لإعادة الاستخدام وبتتحدث لما البيانات تتغير، و<b>Next.js</b> إطار مبني على React بيوفر التوجيه وطرق مختلفة لعرض الصفحات والعمل على الخادم والعميل.</p>
+
+<h4>أمثلة الكود اللي المنهج بيستخدمها</h4>
+<p><b>1) HTML: البنية</b></p>
+<pre>&lt;header&gt;
+  &lt;h1&gt;مكتبة الكتب&lt;/h1&gt;
+  &lt;nav&gt;&lt;a href="/"&gt;الرئيسية&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;input id="search" placeholder="ابحث عن كتاب"&gt;
+  &lt;ul id="books"&gt;&lt;li&gt;كتاب 1&lt;/li&gt;&lt;/ul&gt;
+&lt;/main&gt;</pre>
+<p class="small">السطر ده بيوصف <b>إيه الموجود في الصفحة</b> وبيرتبه في أجزاء لها معنى: رأس، تنقل، محتوى رئيسي.</p>
+
+<p><b>2) CSS: المظهر</b></p>
+<pre>body { font-family: Tahoma, sans-serif; direction: rtl; }
+#books li { padding: 8px; border-bottom: 1px solid #ddd; }
+header { background: #0e4f4a; color: #fff; }</pre>
+<p class="small">نفس الـHTML، بس بقى له ألوان وخطوط وحدود ومسافات.</p>
+
+<p><b>3) JavaScript: السلوك</b></p>
+<pre>const input = document.querySelector("#search");
+input.addEventListener("input", function () {
+  const text = input.value;
+  document.querySelectorAll("#books li").forEach(function (li) {
+    li.style.display = li.textContent.includes(text) ? "block" : "none";
+  });
+});</pre>
+<p class="small">أول ما المستخدم يكتب، الكود بيقرأ النص ويخفي الكتب اللي مش مطابقة، من غير ما الصفحة تتحمّل من جديد.</p>
+
+<div class="trap"><b>مصيدة:</b> مش لازم الصفحة تستخدم التقنيات الثلاثة كلها. صفحة ممكن تبقى HTML لوحده، أو HTML + CSS بس. الاختيار «كل صفحة ويب لازم تستخدم الثلاثة» غلط.</div>
+
+<p class="q">سؤال مقالي على نمط الامتحان: اشرح كيف تساهم كل من HTML وCSS وJavaScript في صفحة مكتبة تعرض قائمة كتب، وتكون منسّقة، وتصفّي النتائج أثناء كتابة المستخدم. <span class="tag">6 درجات</span></p>
+<p class="ans"><b>الإجابة:</b> HTML تبني البنية: العنوان، حقل البحث، وقائمة الكتب كعناصر قائمة داخل <code>&lt;main&gt;</code>، ولو استخدمنا عناصر دلالية زي <code>&lt;header&gt;</code> و<code>&lt;nav&gt;</code> بيسهل على قارئ الشاشة ومحركات البحث فهم الصفحة. CSS تضبط المظهر: الخط، الألوان، الحدود، والمسافات، وتخلي التخطيط يتكيف مع حجم الشاشة بالتصميم المتجاوب. JavaScript تضيف السلوك: تستمع لكتابة المستخدم في حقل البحث وتخفي أو تعرض عناصر القائمة المطابقة فوراً من غير إعادة تحميل الصفحة.</p>
+</section>
+<section class="unit u4" id="u4">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg><span class="chip">الوحدة 4</span>تصميم الويب والوسائط</h2>
+
+<p>الوحدة دي بتجاوب على سؤال: بعد ما عرفنا تطبيق الويب بيتبني إزاي، <b>بنختار الوسيلة إزاي، وبنصمم لل مستخدم إزاي، وبنعرف إن التصميم شغال إزاي؟</b> أربع دروس: اختيار الوسيلة، تصميم المعلومات وتجربة المستخدم، تقييم الموقع، والتحسين التكراري.</p>
+
+<h3>4-1 أنواع الوسائط وخصائصها</h3>
+<p>قبل ما تبني موقع، اسأل: ليه اخترنا الوسيلة دي؟ لكل وسيلة خصائص، ونقاط قوة وقيود:</p>
+<div class="tw"><table class="keep">
+<tr><th>الوسيلة</th><th>نقاط القوة</th><th>القيود</th></tr>
+<tr><td><b>التلفزيون</b><br><span class="small">فيديو + صوت</span></td><td>يوصل لجمهور كبير في وقت واحد، ويجمع الصورة والصوت</td><td>الاتصال من المرسل للمتلقي (اتجاه واحد)</td></tr>
+<tr><td><b>الراديو</b><br><span class="small">صوت</span></td><td>يتابع أثناء التنقل أو أداء مهام أخرى</td><td>يعتمد على الصوت، واتجاه واحد، ويتوقف على التغطية ووسيلة الاستقبال</td></tr>
+<tr><td><b>الصحيفة</b><br><span class="small">نص + صور</span></td><td>تبقى موجودة مادياً، وتُقرأ دون اتصال بالإنترنت</td><td>اتجاه واحد</td></tr>
+<tr><td><b>الموقع الإلكتروني</b><br><span class="small">نص + صور + فيديو + صوت</span></td><td>يجمع معلومات متنوعة، ويتحدث في أي وقت، ويمكن التفاعل ثنائي الاتجاه عبر النماذج والتعليقات</td><td>يحتاج اتصالاً غالباً، ويحتاج المستخدم يفتحه، وسرعة العرض بتختلف حسب الجهاز والشبكة</td></tr>
+<tr><td><b>وسائل التواصل</b><br><span class="small">نص + صور + فيديو + صوت</span></td><td>نشر سريع، والمستخدمين ينشروا ويشاركوا ويتفاعلوا</td><td>لا تتحكم في المحتوى بنفس القدر</td></tr>
+</table></div>
+
+<p><b>نقاط قوة المواقع الإلكترونية</b> (خمسة):</p>
+<ol>
+<li>الجمع بين معلومات متنوعة (نص وصور وفيديو) وعرضها معاً.</li>
+<li>تحديث المعلومات في أي وقت.</li>
+<li>الوصول من أي مكان فيه اتصال مناسب بالشبكة.</li>
+<li>التفاعل ثنائي الاتجاه عبر النماذج والتعليقات وغيرها.</li>
+<li>الاستخدام من المتصفح، وبعض تطبيقات الويب قد تسمح بالتثبيت.</li>
+</ol>
+<p><b>قيود المواقع</b> (ثلاثة):</p>
+<ol>
+<li>معظم وظائفها تحتاج اتصالاً بالشبكة (مع إمكان توفير محتوى محدود دون اتصال في بعض الحالات).</li>
+<li>غالباً المستخدم محتاج يفتح الموقع للوصول لمحتواه، إلا لو الخدمة بتبعت إشعارات.</li>
+<li>سرعة العرض والتحميل بتختلف حسب جهاز المستخدم وبيئة الشبكة.</li>
+</ol>
+
+<div class="key"><b>القاعدة الذهبية للدرس:</b> مفيش وسيلة واحدة هي الأفضل لكل شيء. الاختيار بيعتمد على <b>الغرض والجمهور والرسالة والموارد</b>، وفي الواقع العملي غالباً بنجمع أكتر من وسيلة، كل واحدة بتعمل اللي بتجيده: إعلان تلفزيوني للانتشار ← موقع للتفاصيل ← بريد إلكتروني للأفراد.</div>
+
+<p class="q">سؤال مقالي على نمط الامتحان: اشرح لماذا قد تستخدم مؤسسة موقعاً إلكترونياً وتلفزيوناً ووسائل تواصل اجتماعي معاً بدلاً من وسيلة واحدة، للترويج لخدمة جديدة. <span class="tag">6 درجات</span></p>
+<p class="ans"><b>الإجابة:</b> لأن كل وسيلة بتخدم غرض مختلف: التلفزيون يوصل لجمهور كبير في وقت واحد ويجمع الصورة والصوت، فبيخلق انتشاراً سريعاً ووعياً بالخدمة. الموقع بيقدّم معلومات تفصيلية منظمة في صفحات وأقسام، ويمكن تحديثها في أي وقت، والتفاعل معها ثنائي الاتجاه عبر النماذج. ووسائل التواصل بتخلي المستخدمين ينشروا ويشاركوا ويتفاعلوا، فبتوصل الرسالة عن طريق التناقل الشفهي. الجمع بينهم بيغطي جماهير مختلفة ومراحل مختلفة من القرار، بدل ما نعتمد على وسيلة واحدة في كل حاجة.</p>
+
+<h3>4-2 تصميم المعلومات وتجربة المستخدم</h3>
+<p>الموقع ممكن يبقى منطقي لمصممه ومربك لزواره. عشان كده التصميم بيبدأ من <b>المستخدم</b> مش من ذوق المصمم، وبيمشي بالترتيب ده:</p>
+
+<h4>1) شخصية المستخدم (Persona)</h4>
+<p>تمثيل لنوع من المستخدمين، مبني على قدر الإمكان على بحث أو بيانات عن <b>أهدافهم واحتياجاتهم وسلوكهم وسياقهم وتحدياتهم</b>. وبنضيف معلومات زي العمر أو المهنة <b>بس لو كانت مهمة للتصميم</b>.</p>
+
+<h4>2) المخطط الهيكلي (Wireframe)</h4>
+<p>مخطط أولي بيحدد <b>أماكن العناصر وأولوياتها</b>، وبيكون فيه تفاصيل بصرية قليلة عشان الفريق يركّز على البنية قبل الشكل النهائي. تحديد مكان وأولوية المعلومات الأول بيسهّل الاتفاق بين أصحاب المصلحة، لأن لو بدأت بالألوان والخطوط النقاش هينحرف للتفضيلات الشخصية.</p>
+
+<h4>3) المبادئ الأربعة للتصميم (CRAP)</h4>
+<div class="tw"><table>
+<tr><th>المبدأ</th><th>معناه</th><th>مثال تطبيقي</th></tr>
+<tr><td><b>التباين</b> (Contrast)</td><td>إبراز أولوية المعلومات وأهم عنصر فوراً</td><td>عناوين واضحة مقارنة بالنص، وتباين واضح للأزرار المهمة من غير الاعتماد على اللون وحده</td></tr>
+<tr><td><b>التكرار</b> (Repetition)</td><td>تكرار خصائص معينة للاتساق في التصميم كله</td><td>توحيد لون وحجم وخط العناوين في كل الصفحات، وتصميم أيقونات متسق</td></tr>
+<tr><td><b>المحاذاة</b> (Alignment)</td><td>محاذاة العناصر على خط أساس مشترك</td><td>حاذِ العناصر حسب اتجاه اللغة (العربية من اليمين لليسار) وشبكة التصميم</td></tr>
+<tr><td><b>التقارب</b> (Proximity)</td><td>وضع المعلومات المرتبطة قريبة من بعضها لتُدرك كمجموعة واحدة</td><td>صور المنتج واسمه وسعره مع بعض، ومسافات مناسبة بين العناصر</td></tr>
+</table></div>
+<div class="trap"><b>مصيدة:</b> مبادئ CRAP بتحل مشاكل التنظيم والوضوح، لكنها <b>لا تحل محل</b> معايير قابلية الاستخدام أو إمكانية الوصول، ومش شرط تحقق النجاح لوحدها.</div>
+
+<h4>4) التصميم المتمحور حول المستخدم (UCD)</h4>
+<p>نهج بيجعل فهم المستخدمين واحتياجاتهم وسياق استخدامهم <b>أساس</b> قرارات التصميم. بيبدأ بفهم المهمة اللي المستخدم عايز ينجزها والظروف اللي هيستخدم فيها الموقع، وبعدها الفريق ينظم المعلومات، يصمم، <b>يختبر مع المستخدمين</b>، ويكرر التحسين. وشخصية المستخدم أداة ممكنة في العملية، مش شرط دائم.</p>
+<p>ومن أهداف التصميم الجيد: <b>قابلية الاستخدام</b> (سهولة وفاعلية إنجاز المهمة) و<b>إمكانية الوصول الرقمي</b> (تمكين ذوي الإعاقة من استخدام الموقع).</p>
+
+<p class="q">سؤال مقالي على نمط الامتحان: اشرح لماذا يُنشئ المصمم شخصية نموذجية وإطاراً هيكلياً قبل اختيار الألوان والخطوط. <span class="tag">6 درجات</span></p>
+<p class="ans"><b>الإجابة:</b> لأن القرارات التصميمية المفيدة لازم تبدأ من احتياجات المستخدم مش من ذوق المصمم. الشخصية النموذجية بتلخّص نوع المستخدمين وأهدافهم وسياقهم وتحدياتهم، فبتخلي الفريق يقرر لصالح المستخدم بدل الافتراضات الشخصية. والمخطط الهيكلي بيحدد أماكن العناصر وأولوياتها بمعزل عن الشكل البصري، فبيمنع النقاش من إنه ينحرف للتفضيلات الشخصية في الألوان والخطوط، وبيسهّل اتفاق أصحاب المصلحة على توزيع المعلومات قبل التصميم النهائي.</p>
+
+<h3>4-3 أساليب تقييم المواقع الإلكترونية</h3>
+<p>بعد التخطيط، محتاجين <b>أدلة</b> إن التصميم شغال. فيه طريقتين للتقييم:</p>
+<div class="tw"><table>
+<tr><th></th><th>التقييم النوعي</th><th>التقييم الكمي</th></tr>
+<tr><td><b>بيسأل</b></td><td>ليه؟</td><td>كم؟</td></tr>
+<tr><td><b>بيعتمد على</b></td><td>الملاحظة والمقابلات والأدلة الوصفية</td><td>البيانات العددية والمقاييس المحددة</td></tr>
+<tr><td><b>أمثلته</b></td><td>اختبار قابلية الاستخدام (مراقبة العمليات الفعلية لتحديد نقاط الصعوبة)، المقابلات (سماع آراء المستخدمين مباشرة)، التقييم الإرشادي</td><td>تحليلات الويب (PV، الوقت المستغرق)، اختبار A/B</td></tr>
+</table></div>
+
+<p><b>المؤشرات الرئيسية في تحليلات الويب:</b></p>
+<div class="tw"><table>
+<tr><th>المؤشر</th><th>معناه</th><th>حدوده</th></tr>
+<tr><td><b>PV</b> (مشاهدات الصفحة)</td><td>العدد الإجمالي لمرات مشاهدة صفحة</td><td>قد يشمل مشاهدات متكررة، و<b>لا يساوي</b> عدد الأشخاص الفريدين</td></tr>
+<tr><td><b>معدل الارتداد</b> (Bounce Rate)</td><td>مؤشر للتفاعل، ومثاله المبسط: نسبة الجلسات اللي تنتهي بعد صفحة واحدة</td><td>تعريفه وطريقة حسابه بيختلفوا بين أدوات التحليل، فلازم ترجع لتعريف الأداة المستخدمة</td></tr>
+<tr><td><b>معدل التحويل</b> (CVR)</td><td>نسبة المستخدمين أو الجلسات اللي حققت إجراءً مستهدفاً (شراء، تسجيل)</td><td>لازم تحديد المقام وطريقة الحساب</td></tr>
+</table></div>
+
+<p><b>التقييم الإرشادي (Heuristic Evaluation):</b> مراجعة يعملها <b>خبراء</b> للواجهة استناداً لقواعد أو مبادئ إرشادية عملية. وهو شكل من التقييم <b>النوعي</b>. من القواعد الثلاثة في الدرس:</p>
+<ol>
+<li><b>الاتساق:</b> هل التصميم والعمليات موحدة عبر الموقع.</li>
+<li><b>منع الأخطاء:</b> هل التصميم بيصعّب على المستخدم إنه يغلط.</li>
+<li><b>وضوح حالة النظام:</b> هل حالة النظام واضحة للمستخدم (مؤشرات المعالجة، رسائل الأخطاء).</li>
+</ol>
+
+<div class="key"><b>الخلاصة اللي بتتحفظ:</b> الأرقام بتقول <b>إيه اللي بيحصل</b>، والطرق النوعية بتقول <b>ليه</b>. عشان كده بنجمع الاتنين مع مراجعة الخبراء، لأن المؤشر الكمي لوحده مابيفسرش السبب، والملاحظة النوعية مابتمثلش كل المستخدمين بالضرورة.</div>
+
+<p class="q">سؤال مقالي على نمط الامتحان: اشرح لماذا ينبغي لفريق موقع إلكتروني استخدام كل من التقييم النوعي والكمي بدلاً من أحدهما فقط. <span class="tag">6 درجات</span></p>
+<p class="ans"><b>الإجابة:</b> لأن كل واحد بيجاوب على سؤال مختلف. التقييم الكمي بيقيس السلوك والنتائج بالأرقام، فيورينا حجم المشكلة وأين تحدث: مثلاً ارتفاع PV مع انخفاض معدل التحويل معناها ناس كتير بتوصل لكن مش بتكمل الإجراء. لكن الرقم مابيقولش السبب. التقييم النوعي بيكشف السبب: اختبار قابلية استخدام أو مقابلة أو تقييم إرشادي بيوضح إيه اللي بيربك المستخدم وليه. الجمع بينهم بيخلي القرار مبني على أدلة كاملة، وبيقلل خطر إننا نحسّن حاجة مش هي المشكلة الحقيقية.</p>
+
+<h3>4-4 عملية التحسين التكراري للمواقع</h3>
+<p>المواقع الجيدة مش بتتولد مثالية من أول مرة، بتتحسن بحلقات متكررة.</p>
+
+<h4>1) دورة PDCA</h4>
+<div class="tw"><table>
+<tr><th>المرحلة</th><th>معناها</th><th>مثال في تحسين موقع</th></tr>
+<tr><td><b>خطّط</b> (Plan)</td><td>حدّد هدفاً واضحاً وضع خطة</td><td>رفع نسبة إكمال نموذج التسجيل من 40% إلى 50%</td></tr>
+<tr><td><b>نفّذ</b> (Do)</td><td>نفّذ وفق الخطة</td><td>غيّر تصميم الصفحة الرئيسية</td></tr>
+<tr><td><b>تحقّق</b> (Check)</td><td>قِس النتائج وقارنها بخط الأساس والهدف</td><td>قِس نسبة إكمال التسجيل بعد التغيير</td></tr>
+<tr><td><b>تصّرف</b> (Act)</td><td>اعتمد اللي نجح أو عدّل الخطة وحدّد الخطوة التالية</td><td>لو الهدف اتحقق اعتمد التغيير أو وسّعه، ولو لأ راجع السبب</td></tr>
+</table></div>
+<p class="small">دورة PDCA معناها لما تتكرر، مش بعد تنفيذ واحد.</p>
+
+<h4>2) التفكير التصميمي (Design Thinking)</h4>
+<p>طريقة مرنة لفهم المشكلة من منظور المستخدم وتجربة حلول ثم تحسينها، بخمسة أنماط <b>يمكن الرجوع بينها</b> مش مسار خطي صارم:</p>
+<ol>
+<li><b>التعاطف</b> (Empathize): تعرّف على تجربة المستخدم واحتياجاته بالملاحظة والأسئلة.</li>
+<li><b>التعريف</b> (Define): وضّح المشكلة المراد حلها.</li>
+<li><b>توليد الأفكار</b> (Ideate): ولّد أفكاراً كثيرة.</li>
+<li><b>النموذج الأولي</b> (Prototype): أنشئ نموذجاً أولياً بسرعة.</li>
+<li><b>الاختبار</b> (Test): خلّي المستخدمين يجربوه، واجمع ملاحظاتهم.</li>
+</ol>
+
+<h4>3) اختبار A/B</h4>
+<p>تجربة بتقارن نسختين A وB وفق <b>مقياس محدد مسبقاً</b>، والمستخدمين أو الزيارات بيتوزعوا بينهم عشوائياً قدر الإمكان أو وفق تصميم تجربة مناسب. قاعدتان أساسيتان:</p>
+<ol>
+<li>لو الهدف معرفة أثر <b>فرق واحد</b>، اجعل الفرق بين النسختين واضحاً ومحدداً. اختبار حزمة تغييرات بيقيس أثر الحزمة ومابيكشفش أثر كل عنصر.</li>
+<li>حدّد المقياس وخطة التحليل <b>قبل</b> الاختبار، واجمع عينة كافية قبل الحكم.</li>
+</ol>
+
+<p class="q">سؤال مقالي على نمط الامتحان: اشرح لماذا يحسّن فريق موقع عمله عبر دورات PDCA متكررة بدلاً من محاولة بناء موقع مثالي دفعة واحدة. <span class="tag">6 درجات</span></p>
+<p class="ans"><b>الإجابة:</b> لأن الفريق مش هيعرف إيه اللي شغال فعلاً غير بعد الاستخدام الحقيقي. دورة PDCA بتخلي التغيير قابلاً للقياس: نحدد هدفاً برقم، ننفذه، نقيس النتيجة ونقارنها بخط الأساس، وبعدين نعتمد اللي نجح أو نعدّل الخطة. ده بيقلل الاعتماد على التخمين والافتراض إن النسخة الأولى مثالية، وبيخلي كل دورة صغيرة ومقاسة تعلّم الفريق حاجة جديدة، ويكشف مشاكل (زي صعوبة على مستخدم الموبايل) مابانتش في الأرقام الإجمالية.</p>
+</section>
+<section class="unit uq" id="u4q">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.2.9-1.2 1.7v.4"/><path d="M12 17.2h.01"/></svg><span class="chip">أسئلة</span>أسئلة الوحدة 4 بإجاباتها</h2>
+
+<p class="small">غطّي الإجابة وحاول الأول، بعدين اتأكد. الأسئلة بنمط الورقة: اختيار من متعدد ومقالي قصير.</p>
+
+<h3>اختيار من متعدد</h3>
+
+<p class="q">1) أي وسيلة تتيح تفاعلاً ثنائي الاتجاه مع الجمهور؟</p>
+<p class="ans">أ) التلفزيون · ب) الراديو · <b>ج) الموقع الإلكتروني</b> · د) الصحيفة — <span class="small">الموقع بيسمح بالتفاعل عبر النماذج والتعليقات، والتلفزيون والراديو والصحيفة اتجاه واحد.</span></p>
+
+<p class="q">2) ما المصطلح الذي يصف مخططاً أولياً يحدد أماكن العناصر وأولوياتها قبل التصميم البصري النهائي؟</p>
+<p class="ans">أ) شخصية المستخدم · <b>ب) المخطط الهيكلي (Wireframe)</b> · ج) التصميم المتجاوب · د) التقييم الإرشادي</p>
+
+<p class="q">3) «تجميع صور المنتجات وأسمائها وأسعارها قريبة من بعضها» تطبيق لأي مبدأ من مبادئ CRAP؟</p>
+<p class="ans">أ) التباين · ب) التكرار · ج) المحاذاة · <b>د) التقارب</b></p>
+
+<p class="q">4) أي مؤشر تختلف طريقة حسابه بين أدوات التحليل، فلازم نرجع لتعريف الأداة المستخدمة؟</p>
+<p class="ans">أ) PV · <b>ب) معدل الارتداد</b> · ج) عدد الجلسات · د) وقت التحميل — <span class="small">الدرس بيأكد مرتين إن تعريف معدل الارتداد وحسابه بيختلفوا حسب الأداة والإعدادات.</span></p>
+
+<p class="q">5) اختبار A/B يُصنَّف تحت أي نوع من التقييم؟</p>
+<p class="ans">أ) التقييم النوعي · <b>ب) التقييم الكمي</b> · ج) التقييم الإرشادي · د) اختبار قابلية الاستخدام — <span class="small">لأنه بيقارن نسختين بمقياس عددي محدد مسبقاً.</span></p>
+
+<p class="q">6) أي مما يلي لا يُعد من خطوات التفكير التصميمي الخمس في الدرس؟</p>
+<p class="ans">أ) التعاطف · ب) توليد الأفكار · <b>ج) التسويق</b> · د) النموذج الأولي — <span class="small">الخطوات: التعاطف، التعريف، توليد الأفكار، النموذج الأولي، الاختبار.</span></p>
+
+<p class="q">7) «قِس معدل الارتداد بعد التغيير» يقابل أي مرحلة في دورة PDCA؟</p>
+<p class="ans">أ) خطّط · ب) نفّذ · <b>ج) تحقّق (Check)</b> · د) تصرّف</p>
+
+<p class="q">8) أي عبارة عن PV (مشاهدات الصفحة) غير صحيحة؟</p>
+<p class="ans">أ) يقيس إجمالي مرات المشاهدة · ب) قد يشمل مشاهدات متكررة · <b>ج) يساوي عدد الزوار الفريدين</b> · د) يستخدم في تحليلات الويب — <span class="small">PV مشاهدات مش أشخاص؛ نفس الشخص ممكن يشاهد الصفحة أكتر من مرة.</span></p>
+
+<p class="q">9) التقييم الإرشادي هو:</p>
+<p class="ans">أ) طريقة يستكشف فيها المستخدمون الموقع · ب) طريقة لإحصاء بيانات عددية · <b>ج) طريقة يحدد فيها الخبراء مشاكل واجهة المستخدم استناداً إلى قواعد عملية</b> · د) مقارنة نمطين بالبيانات</p>
+
+<p class="q">10) أي مما يلي ليس معلومة مناسبة لإدراجها عند إعداد شخصية نموذجية؟</p>
+<p class="ans">أ) غرض المستخدم من استخدام الموقع · ب) التحديات التي يواجهها · <b>ج) أداء خادم الموقع الإلكتروني</b> · د) عمر المستخدم ومهنته إذا كانا مهمين للتصميم</p>
+
+<h3>أسئلة مقالية قصيرة</h3>
+
+<p class="q">11) اذكر نقطتي قوة وقيدين للمواقع الإلكترونية. <span class="tag">4 درجات</span></p>
+<p class="ans">نقاط القوة: بتجمع معلومات متنوعة (نص وصور وفيديو) وبتتحدث في أي وقت (وممكن كمان التفاعل ثنائي الاتجاه والوصول من أي مكان فيه شبكة). القيود: معظم وظائفها بتحتاج اتصالاً بالشبكة، وغالباً المستخدم محتاج يفتح الموقع للوصول للمحتوى، وسرعة العرض بتختلف حسب الجهاز والشبكة.</p>
+
+<p class="q">12) أظهرت أداة التحليلات إن PV مرتفع ومعدل التحويل منخفض. ما تفسيرك، وأي طريقة نوعية تستخدمها لتحديد السبب؟ <span class="tag">6 درجات</span></p>
+<p class="ans">التفسير: ناس كتير بتوصل للموقع لكن قليلين اللي بيكملوا الإجراء المستهدف، فالرقم بيقول إن فيه مشكلة في مسار الإجراء لكنه مابيقولش السبب. الطريقة النوعية: اختبار قابلية استخدام قصير أو مقابلة أو تقييم إرشادي، نراقب فيه المستخدم وهو بيحاول يكمل الإجراء، ونشوف فين بيتوه أو بيتوقف (نموذج طويل، رسالة خطأ غير واضحة، حالة نظام مش ظاهرة)، وبعدها نختبر حل واحد بـA/B ونقيس نفس المؤشر.</p>
+
+<p class="q">13) صمّم اختبار A/B لرفع نسبة النقر على زر الشراء في متجر إلكتروني، واذكر المقياس وخطة التوزيع. <span class="tag">6 درجات</span></p>
+<p class="ans">أحدد فرقاً واحداً واضحاً بين النسختين: مثلاً لون ونص زر الشراء في النسخة B مقابل النسخة A، مع تثبيت كل حاجة تانية. المقياس: نسبة النقر على زر الشراء (ومن الأفضل نسبة إتمام الشراء) محسوبة قبل التجربة. التوزيع: المستخدمين أو الزيارات بيتوزعوا عشوائياً بين النسختين، ونجمع عينة كافية قبل الحكم. وبعد النتيجة نستخدمها في دورة PDCA: لو B أحسن نعتمده ونوسّعه، ولو لأ نرجع الخطة ونختبر فرقاً تانياً.</p>
+</section>
+<section class="unit u1" id="u1">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="chip">الوحدة 1</span>تكنولوجيا المعلومات والذكاء الاصطناعي</h2>
+
+<p>الملخص ده مش بديل عن المذاكرة، لكنه كفاية لو دخل منهم سؤال، أو لو الامتحان تراكمي.</p>
+
+<h3>1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي</h3>
+<div class="tw"><table>
+<tr><th>الفترة</th><th>التقنيات والأحداث</th><th>الأثر على المجتمع</th></tr>
+<tr><td>الأربعينيات–الستينيات</td><td>ظهور الحواسيب الإلكترونية (ومنها ENIAC) واستخدام الصمامات المفرغة</td><td>استُخدمت أساساً لأغراض عسكرية وحسابات علمية</td></tr>
+<tr><td>السبعينيات–الثمانينيات</td><td>انتشار الحواسب الشخصية (PCs)</td><td>بداية استخدام الأفراد للحاسب</td></tr>
+<tr><td>التسعينيات</td><td>إتاحة الإنترنت للاستخدام التجاري، وظهور الويب</td><td>انتشار الوصول العالمي للمعلومات والبريد الإلكتروني</td></tr>
+<tr><td>العقد الأول من الألفية</td><td>ظهور الهواتف الذكية</td><td>انتشار سريع وواسع للإنترنت عبر الهواتف</td></tr>
+<tr><td>من العقد الثاني فصاعداً</td><td>انتشار الحوسبة السحابية</td><td>تحليل البيانات الضخمة والذكاء الاصطناعي، وتقديم موارد تقنية المعلومات كخدمات</td></tr>
+</table></div>
+<p><b>قانون مور:</b> ملاحظة تجريبية إن عدد الترانزستورات في الدوائر المتكاملة بيتضاعف تقريباً كل <b>عامين</b>. وهو مش قانون فيزيائي ثابت، واستمرار التصغير بيواجه تحديات هندسية وفيزيائية (تيارات التسرب، تأثيرات كمومية زي النفق الكمومي)، فتحسين الأداء بيعتمد كمان على تعدد الأنوية والمعالجة المتوازية والتصميمات المتخصصة.</p>
+<p><b>خمسة تحولات مجتمعية:</b> شبكات التواصل الاجتماعي (SNS)، التجارة الإلكترونية، العمل عن بُعد، التعلم عبر الإنترنت، الدفع غير النقدي.</p>
+<p><b>تقنيات ناشئة:</b> الحوسبة الطرفية (معالجة البيانات على الجهاز نفسه فوراً بدل إرسالها للسحابة، مهمة في القيادة الذاتية لتقليل زمن الاستجابة)، القيادة الذاتية، الواقع المعزز AR (بيضيف عناصر رقمية لمشهد حقيقي)، الواقع الافتراضي VR (بيضع المستخدم داخل بيئة مولّدة بالحاسب)، الحوسبة الكمومية (بتستخدم خصائص ميكانيكا الكم، وممكن تتفوق في فئات محددة من المسائل، لكنها مش بديل عام للحواسيب التقليدية).</p>
+
+<h3>1-2 كيف يعمل الذكاء الاصطناعي</h3>
+<div class="key"><b>علاقة الاحتواء (الأوسع ← الأخص):</b> الذكاء الاصطناعي AI ← التعلم الآلي ML ← التعلم العميق DL ← الذكاء الاصطناعي التوليدي GenAI. دي علاقة تعليمية مبسطة، مش تسلسل احتواء صارم في كل حالة.</div>
+<ul>
+<li><b>AI:</b> مجال يضم أنظمة بتنفذ مهام زي التعلم من البيانات والتنبؤ والتعرف وتوليد المحتوى ودعم القرارات.</li>
+<li><b>ML:</b> فرع بيتعلم الأنماط من البيانات لعمل تنبؤات أو تصنيفات، بدل برمجة كل قاعدة صراحةً.</li>
+<li><b>DL:</b> أسلوب من ML بيعتمد على شبكات عصبية متعددة الطبقات، وبيتعلم تمثيلات وأنماط معقدة (تحليل الصور، التعرف على الكلام).</li>
+<li><b>الشبكة العصبية ANN:</b> نموذج حاسوبي مستوحى بشكل مبسط من ترابط العصبونات، وحداته المترابطة أوزانها بتتغير أثناء التدريب.</li>
+<li><b>GenAI:</b> أنظمة بتنشئ محتوى جديد (نصوص، صور، صوت، برمجيات) اعتماداً على أنماط اتعلمتها من بيانات التدريب.</li>
+</ul>
+<p><b>الهلوسة:</b> إنتاج معلومات غير صحيحة أو غير مدعومة لكنها تبدو مقنعة. الحل: التحقق من المخرجات ومصادرها، مش استخدامها كإجابة جاهزة.</p>
+
+<h3>1-3 الذكاء الاصطناعي في الحياة اليومية والصناعة</h3>
+<p><b>خدمات يومية:</b> أنظمة التوصية (تنبؤ بالتفضيلات من بيانات السلوك السابق)، المساعد الصوتي، الترجمة الآلية، التعرف على الوجه.</p>
+<p><b>قطاعات صناعية:</b> الرعاية الصحية (التشخيص بالصور، دعم اكتشاف الأدوية)، الزراعة (التنبؤ بموعد الحصاد، الكشف عن الآفات)، التصنيع (أتمتة فحص الجودة، الصيانة التنبؤية)، الخدمات اللوجستية (تحسين مسارات التوصيل).</p>
+<div class="tw"><table>
+<tr><th>يبرع في</th><th>يتطلب الحذر في</th></tr>
+<tr><td>إيجاد وتصنيف الأنماط في البيانات المعقدة · التعرف على الصور والأصوات والنصوص وتوليد بعض المحتوى · الاستدلال الاحتمالي والتنبؤ استناداً للبيانات</td><td>القرارات ذات البعد الأخلاقي (تمييز أو تحيز) · المعلومات الشخصية والبيانات الحساسة · القرارات عالية الأثر وتحديد المسؤولية · دقة النتائج لو بيانات التدريب غير كافية أو متحيزة · الهلوسة · حقوق المؤلف في بيانات التدريب · <b>مشكلة الصندوق الأسود</b> (عدم وضوح طريقة الحكم)</td></tr>
+</table></div>
+<p class="small">القاعدة: كلما ارتفع أثر الخطأ أو خطورة القرار، زادت الحاجة للإشراف البشري.</p>
+
+<h3>1-4 القضايا الأخلاقية للذكاء الاصطناعي</h3>
+<p><b>التحيز الخوارزمي:</b> نمط في مخرجات النظام ممكن يؤدي لنتائج غير عادلة أو ضارة، وممكن ينشأ من <b>البيانات</b> (بيانات تدريب متحيزة أو غير كافية أو بتنعكس فيها نزعات تمييزية سابقة) أو من <b>تصميم النظام</b> (اختيار غير مناسب للمتغيرات، متغير بديل بيمثل سمة محمية، تصميم النموذج) أو من <b>طريقة الاستخدام والسياق</b>.</p>
+<div class="tw"><table>
+<tr><th>المبدأ</th><th>معناه</th></tr>
+<tr><td>العدالة</td><td>عدم التمييز ظلماً ضد شخص أو مجموعة بعينها.</td></tr>
+<tr><td>الشفافية</td><td>إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده.</td></tr>
+<tr><td>حماية الخصوصية</td><td>التعامل مع المعلومات الشخصية بشكل مناسب وحمايتها.</td></tr>
+<tr><td>المساءلة</td><td>تحديد الجهات المسؤولة عن النظام وقراراته وآثاره وإمكان محاسبتها.</td></tr>
+</table></div>
+<p><b>XAI (الذكاء الاصطناعي القابل للتفسير):</b> أساليب بتساعد البشر يفهموا العوامل اللي أسهمت في مخرج أو قرار. <b>فرّق بينها وبين المساءلة:</b> المساءلة مش القدرة على شرح القرار، دي تحديد <b>مين يتحاسب</b> على النتيجة. و<b>المسؤولية</b> هي تحديد أدوار وواجبات الأطراف (المطور، الجهة المشغّلة، المستخدم).</p>
+</section>
+<section class="unit u2" id="u2">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4-3 7.2-7 9-4-1.8-7-5-7-9V6l7-3Z"/><path d="M9.6 12l1.8 1.8 3.4-3.6"/></svg><span class="chip">الوحدة 2</span>الأمن السيبراني</h2>
+
+<h3>2-1 تقنيات التشفير والمصادقة</h3>
+<p><b>HTTPS</b> = HTTP عبر اتصال TLS مؤمّن. خطوات <b>مصافحة TLS</b>:</p>
+<ol>
+<li>الخادم يبعت <b>شهادته الرقمية</b>، والمتصفح يتحقق من صلاحيتها وسلسلة الثقة ومطابقتها لاسم النطاق.</li>
+<li>الطرفان يتفقوا على أسرار مشتركة تُشتق منها <b>مفاتيح الجلسة</b>، باستخدام آليات المفتاح العام (المفتاح العام للمصادقة والاتفاق الآمن، والمفتاح الخاص عند الخادم).</li>
+<li>بعد المصافحة، بيانات الجلسة بتتحمي بـ<b>التشفير المتماثل</b> لأنه أسرع.</li>
+</ol>
+<div class="tw"><table>
+<tr><th>التقنية</th><th>دورها</th></tr>
+<tr><td>التشفير (المتماثل والمفتاح العام)</td><td>يمنع قراءة محتوى الاتصال من قبل أطراف ثالثة.</td></tr>
+<tr><td>الشهادة الرقمية</td><td>تساعد المتصفح على التحقق من هوية الخادم وارتباط الشهادة باسم النطاق.</td></tr>
+<tr><td>التوقيع الرقمي</td><td>يدعم التحقق من سلامة البيانات وهوية الموقّع، ويوفر دليلاً يدعم عدم التنصل.</td></tr>
+<tr><td>المصادقة الثنائية 2FA</td><td>تقلل احتمال الدخول غير المصرح به باستخدام عاملين مستقلين من فئتين مختلفتين.</td></tr>
+</table></div>
+<p><b>فئات عوامل المصادقة:</b> المعرفة (كلمة مرور)، الحيازة (رمز على الهاتف، بطاقة)، السمات الحيوية (بصمة، وجه). أمثلة: كلمة مرور + كلمة مرور لمرة واحدة، كلمة مرور + SMS، بطاقة دخول + بصمة. و<b>2FA</b> عاملين من فئتين مختلفتين، أما <b>MFA</b> فعاملين أو أكثر من فئات مختلفة.</p>
+<div class="trap"><b>مصيدة:</b> تعيين كلمتي مرور <b>مش</b> مصادقة ثنائية، لأن الاتنين من عامل «المعرفة». وكذلك «كلمة مرور + سؤال سري» مش مثال مناسب لعاملين مختلفين.</div>
+
+<h3>2-2 تصميم أمن الشبكات</h3>
+<div class="tw"><table>
+<tr><th>الضابط</th><th>دوره</th></tr>
+<tr><td>جدار الحماية (Firewall)</td><td>نظام أو برنامج بيراقب حركة مرور الشبكة ويسمح بها أو يمنعها وفق قواعد أمنية، وممكن يكون عند حدود الشبكة أو بين أجزائها أو على جهاز مضيف.</td></tr>
+<tr><td>الشبكة الافتراضية الخاصة (VPN)</td><td>اتصال أو شبكة منطقية خاصة عبر شبكة عامة، بتستخدم التشفير وتقنيات النفق؛ استخداماتها: العمل عن بُعد وربط الفروع، وبتقلل خطر التنصت حتى على Wi-Fi عام.</td></tr>
+<tr><td>المنطقة المعزولة (DMZ)</td><td>منطقة بتتوضع فيها الخوادم المعرّضة للشبكة الخارجية (ويب، بريد)، منفصلة عن الشبكة الداخلية، فلو اتاخترق خادم عام تفضل الشبكة الداخلية محمية.</td></tr>
+<tr><td>ضوابط الأجهزة الطرفية</td><td>حماية كل جهاز: مكافحة الفيروسات وتحديث نظام التشغيل.</td></tr>
+</table></div>
+<p><b>الدفاع في العمق:</b> طبقات متعددة من الضوابط، فلو فشلت طبقة تفضل طبقات تانية بتقلل الخطر. طبقات الدرس الأربعة: <b>المدخل</b> (جدار الحماية) ← <b>المسار</b> (VPN) ← <b>الوضع</b> (DMZ) ← <b>الأجهزة</b> (مكافحة الفيروسات والتحديثات).</p>
+<p><b>نهج انعدام الثقة (Zero Trust):</b> مابيمنحش ثقة تلقائية لمستخدم أو جهاز لمجرد إنه جوه الشبكة أو ملك المؤسسة؛ بيفحص الهوية والصلاحيات والسياق عند كل طلب وصول. السبب: مع السحابة والعمل عن بُعد، الحدود بين «الداخل» و«الخارج» بقت غير واضحة، والحماية المتمركزة حول المحيط الأمني بقت غير كافية.</p>
+
+<h3>2-3 الاستجابة للحوادث وإدارة المخاطر</h3>
+<p><b>الحادث الأمني:</b> حدث بيأثر في <b>سرية</b> المعلومات أو <b>سلامتها</b> أو <b>توافرها</b>، أو بيهددها بجدية، أو بيخالف سياسة أمنية. أمثلة: تسرب معلومات، التلاعب بالبيانات، انقطاع الخدمة.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>المرحلة</th><th>الغرض</th></tr>
+<tr><td>1</td><td>التحضير</td><td>إنشاء إجراءات وهياكل استجابة مسبقاً.</td></tr>
+<tr><td>2</td><td>الاكتشاف</td><td>اكتشاف وتأكيد وقوع حادث.</td></tr>
+<tr><td>3</td><td>الاحتواء</td><td>تحديد نطاق التأثير وعزل الجزء المتأثر لمنع انتشار الضرر.</td></tr>
+<tr><td>4</td><td>إزالة التهديد (الاستئصال)</td><td>إزالة التهديد ومسبباته، زي حذف البرمجيات الخبيثة ومعالجة الثغرة.</td></tr>
+<tr><td>5</td><td>الاستعادة</td><td>إعادة الأنظمة والخدمات لحالة تشغيل آمنة وطبيعية (ممكن من نسخة احتياطية سليمة).</td></tr>
+<tr><td>6</td><td>الدروس المستفادة</td><td>تحليل ما حدث، وتوثيق الدروس، وتحسين الضوابط لتقليل احتمال التكرار وأثره.</td></tr>
+</table></div>
+<p><b>درجة الخطر = درجة التأثير × درجة الاحتمالية.</b> الأعلى تأثيراً واحتماليةً هو الأولوية. والمراحل ممكن تتداخل أو ترجع لمرحلة سابقة (مثلاً الاستعادة تكشف بقايا تهديد فترجع للاحتواء).</p>
+</section>
+<section class="unit uq" id="sec">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.2.9-1.2 1.7v.4"/><path d="M12 17.2h.01"/></svg><span class="chip">قسم</span>أسئلة سريعة على الوحدتين</h2>
+
+<p class="q">1) قانون مور بيقول إن عدد الترانزستورات بيتضاعف تقريباً كل: (سنة / عامين / 5 سنوات)</p>
+<p class="ans"><b>عامين.</b></p>
+<p class="q">2) نظام بيولّد صور من نص يقع تحت: (التعلم الآلي / التعلم العميق فقط / الذكاء الاصطناعي التوليدي)</p>
+<p class="ans"><b>الذكاء الاصطناعي التوليدي</b> (ومعظم أنظمته مبنية على التعلم العميق).</p>
+<p class="q">3) كلمة مرور + بصمة إصبع = عاملين من فئتين: (المعرفة + الحيازة / المعرفة + السمات الحيوية)</p>
+<p class="ans"><b>المعرفة + السمات الحيوية.</b></p>
+<p class="q">4) وضع خادم الويب العام في DMZ بيمنع إيه؟</p>
+<p class="ans">إن اختراق الخادم العام يوصل مباشرة للشبكة الداخلية وبياناتها السرية.</p>
+<p class="q">5) في الاستجابة للحوادث، ليه الاحتواء قبل الاستئصال؟</p>
+<p class="ans">لأن الهدف الأول وقف انتشار الضرر؛ إزالة السبب قبل العزل ممكن الضرر ينتشر أثناء الإزالة.</p>
+<p class="q">6) خطر تأثيره كبير واحتماليته منخفضة، وخطر تأثيره صغير واحتماليته عالية. مين الأولوية؟</p>
+<p class="ans">اللي <b>حاصل ضرب التأثير × الاحتمالية</b> أعلى. الكتاب بيقول الأعلى في الاتنين هو أعلى أولوية، والباقي بيرجع لدرجات المصفوفة والسياق؛ فلو الدرجتين متساويتين أو المعلومات مش كافية، اذكر كده وبرّر.</p>
+</section>
+<section class="unit uq" id="bank">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.2.9-1.2 1.7v.4"/><path d="M12 17.2h.01"/></svg><span class="chip">أسئلة</span>الأسئلة الأكثر ترجيحًا بإجاباتها</h2>
+
+<p>دي أسئلة بنفس شكل الورقة، متجمعة من كل الوحدات. حلّها بنفسك الأول، وبعدين قارن.</p>
+
+<div class="key"><b>خطة إجابة أي سؤال مقالي (نص الدرجات):</b> ابدأ بتعريف المصطلح في سطر ← اشرح الآلية أو الخطوات ← ادّي مثال من المنهج ← اربط بمطلوب السؤال. الإجابة القصيرة المترابطة بتاخد الدرجة كاملة أكتر من سطور كتير من غير مثال.</div>
+
+<h3>اختيار من متعدد</h3>
+
+<p class="q">1) في متجر إلكتروني، التحقق من المخزون عند إتمام الطلب مسؤولية أي طبقة؟</p>
+<p class="ans">أ) الواجهة الأمامية · <b>ب) الواجهة الخلفية</b> · ج) طبقة البيانات · د) المتصفح — <span class="small">الخلفية هي اللي بتطبّق قواعد التطبيق وبتعالج.</span></p>
+
+<p class="q">2) شاشة سلة التسوق تنتمي إلى:</p>
+<p class="ans"><b>أ) الواجهة الأمامية</b> · ب) الواجهة الخلفية · ج) قاعدة البيانات · د) طبقة الشبكة</p>
+
+<p class="q">3) الطريقة الأنسب لإرسال بيانات نموذج تواصل:</p>
+<p class="ans">أ) GET · <b>ب) POST</b> — <span class="small">POST لإرسال بيانات ليعالجها الخادم؛ GET لطلب مورد أو بيانات.</span></p>
+
+<p class="q">4) رمز الحالة 500 معناه:</p>
+<p class="ans">أ) نجاح · ب) المورد غير موجود · <b>ج) خطأ داخلي في الخادم منعه من إكمال الطلب</b></p>
+
+<p class="q">5) أي وصف صحيح لاستخدام HTTPS؟</p>
+<p class="ans">أ) كل البيانات بتتبادل بالتشفير بالمفتاح العام · <b>ب) آليات المفتاح العام للمصادقة والاتفاق على مفاتيح الجلسة، ثم تشفير متماثل لبيانات الجلسة</b> · ج) HTTPS بيشفّر الرسائل بس ومابيتحققش من الخادم · د) HTTPS بيمنع أي هجوم على الموقع</p>
+
+<p class="q">6) دور الشهادة الرقمية في اتصال TLS:</p>
+<p class="ans"><b>أ) تساعد المتصفح على التحقق من هوية الخادم وارتباط الشهادة باسم النطاق</b> · ب) بتشفير بيانات الجلسة · ج) بتثبت إن الموقع محتواه موثوق · د) بتقلل زمن التحميل</p>
+
+<p class="q">7) العنصر الدلالي المخصص للمحتوى الرئيسي في الصفحة:</p>
+<p class="ans">أ) <code>&lt;header&gt;</code> · ب) <code>&lt;nav&gt;</code> · <b>ج) <code>&lt;main&gt;</code></b> · د) <code>&lt;footer&gt;</code></p>
+
+<p class="q">8) إطار Next.js مبني على:</p>
+<p class="ans">أ) HTML · ب) CSS · <b>ج) React</b> · د) JSON — <span class="small">React مكتبة JavaScript لبناء واجهات المستخدم، وNext.js إطار مبني عليها.</span></p>
+
+<p class="q">9) أي مما يلي بيحدد أماكن العناصر وأولوياتها قبل التصميم البصري؟</p>
+<p class="ans">أ) شخصية المستخدم · <b>ب) المخطط الهيكلي</b> · ج) لوحة الألوان · د) تقرير تحليلات الويب</p>
+
+<p class="q">10) الشرط الأساسي لاختبار A/B سليم:</p>
+<p class="ans">أ) تغيير عدة عناصر معاً · <b>ب) فرق واحد واضح مع مقياس وخطة تحليل محددين قبل الاختبار</b> · ج) الحكم بعد أول 20 زيارة · د) عرض النسختين على نفس المستخدم في نفس الوقت</p>
+
+<h3>أسئلة مقالية</h3>
+
+<p class="q">1) اشرح خطوة بخطوة ما يحدث عندما يطلب المتصفح صفحة ويب ويستجيب الخادم. <span class="tag">6 درجات</span></p>
+<p class="ans">المتصفح هو <b>العميل</b>، بيبعت <b>طلب HTTP</b> للخادم اللي بيستقبل الطلبات ويعالجها. الطلب بيحدد <b>طريقة الطلب</b>: GET لو المطلوب مورد أو بيانات (زي عرض صفحة أو نتائج بحث)، أو POST لو بيبعت بيانات ليعالجها الخادم (زي نموذج تسجيل دخول). الخادم بيعالج الطلب ويرجّع <b>استجابة</b> فيها <b>رمز حالة</b> يوضح النتيجة: 200 نجاح، 404 المورد غير موجود، 500 خطأ داخلي في الخادم. ولو الصفحة بتبادلت بيانات مع خدمة تانية، فغالباً بيحصل ده عبر <b>API</b> بترجّع بيانات بصيغة <b>JSON</b>. ولو الاتصال HTTPS، فكل ده بيعدّي داخل اتصال TLS محمي.</p>
+
+<p class="q">2) قارن بين HTTP وHTTPS، واشرح لماذا يجب أن تستخدم صفحة تسجيل الدخول HTTPS. <span class="tag">6 درجات</span></p>
+<p class="ans">HTTP بروتوكول لتبادل الرسائل بين العميل والخادم، لكنه غير محمي أثناء النقل. HTTPS هو نفس HTTP لكن عبر اتصال TLS آمن، فبيوفر تلات حاجات: <b>سرية</b> البيانات (مفيش طرف تالت يقرأها)، <b>سلامتها</b> (مفيش تعديل سهل أثناء النقل)، و<b>مصادقة الخادم</b> (المتصفح يتحقق من هوية الخادم واسم النطاق عبر الشهادة الرقمية). صفحة تسجيل الدخول بتحمل كلمة مرور، فلو اتبعتت بـHTTP ممكن تتقرأ أو تتعدّل أثناء النقل. مع HTTPS البيانات بتتحمي بمفاتيح جلسة متماثلة، وبعدين المصادقة الثنائية بتقلل احتمال الدخول غير المصرح به لو كلمة المرور اتسربت. ومع كل ده، HTTPS بيحمي <b>الاتصال</b> بس، ومش معناه إن محتوى الموقع موثوق أو إن الحماية مطلقة.</p>
+
+<p class="q">3) اكتُشفت للتو إصابة نظام سجلات مدرسة ببرمجية فدية (الملفات مشفرة والموظفون مش قادرين يدخلوا). اشرح المراحل اللي تتنفذ، وحدد أولويات المخاطر. <span class="tag">6 درجات</span></p>
+<p class="ans">الاكتشاف اتحقق منه بالفعل. بعد كده: <b>الاحتواء</b>: عزل الأجهزة والجزء المتأثر ومنع انتشار التشفير (وده قبل أي حاجة تانية). <b>إزالة التهديد</b>: إزالة البرمجية الخبيثة ومعالجة الثغرة اللي دخلت منها. <b>الاستعادة</b>: إعادة الأنظمة من نسخة احتياطية سليمة والتأكد إنها مش مصابة. <b>الدروس المستفادة</b>: تحليل السبب وتوثيقه وتحسين الضوابط (نسخ احتياطية منفصلة، تحديثات، تدريب المستخدمين). أولويات المخاطر بدرجة الخطر = التأثير × الاحتمالية: هجوم فدية تاني تأثيره كبير واحتماليته عالية (خصوصاً إن الثغرة لسه موجودة) فهو الأولوية؛ انقطاع كهرباء قصير تأثيره أصغر واحتماليته أعلى، فبييجي بعده. ولو الدرجات متساوية أو المعلومات مش كافية، لازم أقول كده وأبرر.</p>
+
+<p class="q">4) اشرح كيف يقيّم فريق موقعاً إلكترونياً تقييماً كاملاً، ولماذا لا يكفي نوع واحد من الأدلة. <span class="tag">6 درجات</span></p>
+<p class="ans">بيجمع بين <b>كمّي</b> و<b>نوعي</b>. الكمي: تحليلات الويب (PV، معدل الارتداد، معدل التحويل) واختبار A/B، وده بيوضح حجم الاستخدام وأين المشكلة. النوعي: اختبار قابلية الاستخدام، والمقابلات، والتقييم الإرشادي اللي بيعمله خبراء بقواعد عملية (اتساق، منع الأخطاء، وضوح حالة النظام)، وده بيوضح <b>ليه</b> المشكلة بتحصل. الأرقام لوحدها مابتفسرش السبب، والملاحظة النوعية مابتمثلش كل المستخدمين، فالجمع بينهم مع مراجعة الخبراء بيدي أوضح صورة وأدق توصية.</p>
+
+<p class="q">5) حلّل العلاقة بين الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي، مع مثال على كل واحد. <span class="tag">6 درجات</span></p>
+<p class="ans">دي فئات متداخلة من الأوسع للأخص: الذكاء الاصطناعي هو المجال الواسع اللي بيضم أنظمة بتنفذ مهام زي التعرف والتنبؤ وتوليد المحتوى (مثال: التعرف على الكلام). التعلم الآلي فرع منه بتتعلم فيه النماذج أنماطاً من البيانات بدل برمجة كل قاعدة (مثال: تصنيف الرسائل المزعجة). التعلم العميق أسلوب من التعلم الآلي بيعتمد على شبكات عصبية متعددة الطبقات (مثال: تحليل الصور والتعرف على الكلام). والذكاء الاصطناعي التوليدي أنظمة بتنشئ محتوى جديد، ومعظم أنظمته الحديثة مبنية على التعلم العميق (مثال: توليد صور من نص). والعلاقة دي تعليمية مبسطة، مش تسلسل احتواء صارم في كل حالة.</p>
+</section>
+<section class="unit uq" id="defs">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4Z"/><path d="M6 17h13"/></svg><span class="chip">مصطلحات</span>ورقة المصطلحات — كل تعريف في سطر</h2>
+
+<p>دي الورقة اللي تحفظ منها. اقرأ السطر، غطّي التعريف، وقول معناه بصوتك. أي مصطلح ماعرفتهوش علّمه وارجع للقسم بتاعه.</p>
+
+<h3>الوحدة 1 — تكنولوجيا المعلومات والذكاء الاصطناعي</h3>
+<div class="tw"><table>
+<tr><th>المصطلح</th><th>التعريف</th></tr>
+<tr><td>قانون مور</td><td>ملاحظة إن عدد الترانزستورات في الدائرة المتكاملة بيتضاعف تقريباً كل عامين.</td></tr>
+<tr><td>التجارة الإلكترونية</td><td>بيع السلع والخدمات وشرائها عبر الإنترنت.</td></tr>
+<tr><td>العمل عن بُعد</td><td>أداء الشخص مهامه من المنزل أو من موقع بعيد عبر الإنترنت.</td></tr>
+<tr><td>التعلم عبر الإنترنت</td><td>تقديم الدروس والمواد التعليمية عبر الإنترنت.</td></tr>
+<tr><td>الدفع غير النقدي</td><td>دفع قيمة السلع بوسائل غير نقدية زي البطاقات وتطبيقات الهاتف ورموز QR.</td></tr>
+<tr><td>شبكات التواصل الاجتماعي (SNS)</td><td>خدمات تربط المستخدمين لنشر المعلومات ومشاركتها بسرعة.</td></tr>
+<tr><td>الحوسبة السحابية</td><td>تقديم موارد تكنولوجيا المعلومات في صورة خدمات عبر الإنترنت.</td></tr>
+<tr><td>الحوسبة الطرفية</td><td>معالجة البيانات على الجهاز نفسه فوراً بدل إرسالها للسحابة.</td></tr>
+<tr><td>القيادة الذاتية</td><td>تقنية بتستخدم الذكاء الاصطناعي لقيادة المركبة بأقل تدخل بشري حسب مستوى الأتمتة.</td></tr>
+<tr><td>الواقع المعزز (AR)</td><td>إضافة عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي.</td></tr>
+<tr><td>الواقع الافتراضي (VR)</td><td>وضع المستخدم داخل بيئة افتراضية مولّدة بالحاسب.</td></tr>
+<tr><td>الحوسبة الكمومية</td><td>نهج حوسبي بيستخدم خصائص ميكانيكا الكم، وممكن يتفوق في فئات محددة من المسائل.</td></tr>
+<tr><td>الذكاء الاصطناعي (AI)</td><td>مجال يضم أنظمة بتنفذ مهام زي التعلم من البيانات والتنبؤ والتعرف وتوليد المحتوى ودعم القرارات.</td></tr>
+<tr><td>التعلم الآلي (ML)</td><td>فرع من الذكاء الاصطناعي بتتعلم فيه النماذج أنماطاً من البيانات لعمل تنبؤات وتصنيفات.</td></tr>
+<tr><td>التعلم العميق (DL)</td><td>أسلوب من التعلم الآلي بيعتمد على شبكات عصبية متعددة الطبقات لتعلم أنماط معقدة.</td></tr>
+<tr><td>الشبكة العصبية (ANN)</td><td>نموذج حاسوبي مستوحى بشكل مبسط من ترابط العصبونات، أوزانه بتتغير أثناء التدريب.</td></tr>
+<tr><td>الذكاء الاصطناعي التوليدي (GenAI)</td><td>أنظمة بتنشئ محتوى جديد (نصوص، صور، صوت) اعتماداً على أنماط من بيانات التدريب.</td></tr>
+<tr><td>الهلوسة</td><td>إنتاج معلومات غير صحيحة أو غير مدعومة لكنها تبدو مقنعة.</td></tr>
+<tr><td>نظام التوصية</td><td>نظام بيتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض توصيات.</td></tr>
+<tr><td>المساعد الصوتي</td><td>تقنية بتتعرف على الصوت وتفهم الأوامر وتنفذها.</td></tr>
+<tr><td>الترجمة الآلية</td><td>ترجمة نص تلقائياً إلى لغات مختلفة.</td></tr>
+<tr><td>الصيانة التنبؤية</td><td>استخدام البيانات للتنبؤ بأعطال الآلات والمعدات قبل وقوعها.</td></tr>
+<tr><td>مشكلة الصندوق الأسود</td><td>عدم وضوح كيفية اتخاذ النظام للحكم أو القرار.</td></tr>
+<tr><td>التحيز الخوارزمي</td><td>نمط في المخرجات ممكن يؤدي لنتائج غير عادلة أو ضارة، من البيانات أو التصميم أو الاستخدام أو السياق.</td></tr>
+<tr><td>بيانات التدريب</td><td>الأمثلة اللي بيتعلم منها النظام أنماطه؛ وكلما قلّ تمثيلها للواقع زاد احتمال تحيّز المخرجات.</td></tr>
+<tr><td>الذكاء الاصطناعي القابل للتفسير (XAI)</td><td>أساليب بتساعد البشر يفهموا العوامل اللي أسهمت في مخرج أو قرار.</td></tr>
+<tr><td>المسؤولية</td><td>تحديد أدوار وواجبات الأطراف المرتبطة بتطوير النظام وتشغيله واستخدامه.</td></tr>
+<tr><td>المساءلة</td><td>تحديد الجهات المسؤولة عن النظام وقراراته وآثاره وإمكان محاسبتها.</td></tr>
+<tr><td>الشفافية</td><td>إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده.</td></tr>
+<tr><td>العدالة</td><td>عدم التمييز ظلماً ضد شخص أو مجموعة بعينها.</td></tr>
+<tr><td>حماية الخصوصية</td><td>التعامل مع المعلومات الشخصية بشكل مناسب وحمايتها.</td></tr>
+</table></div>
+
+<h3>الوحدة 2 — الأمن السيبراني</h3>
+<div class="tw"><table>
+<tr><th>المصطلح</th><th>التعريف</th></tr>
+<tr><td>التشفير المتماثل</td><td>تشفير بيستخدم مفتاحاً مشتركاً، وبيحمي البيانات بسرعة بعد إنشاء مفاتيح الجلسة.</td></tr>
+<tr><td>التشفير بالمفتاح العام</td><td>تشفير بيستخدم زوج مفاتيح: مفتاح عام ومفتاح خاص، للمصادقة والاتفاق الآمن على مفاتيح الجلسة.</td></tr>
+<tr><td>مصافحة TLS</td><td>خطوات إنشاء الاتصال الآمن: شهادة الخادم والمصادقة، ثم اشتقاق مفاتيح الجلسة.</td></tr>
+<tr><td>HTTPS</td><td>HTTP عبر اتصال TLS مؤمّن: سرية البيانات وسلامتها أثناء النقل، ومصادقة الخادم.</td></tr>
+<tr><td>الشهادة الرقمية</td><td>بتساعد المتصفح يتحقق من هوية الخادم وارتباط الشهادة باسم النطاق.</td></tr>
+<tr><td>التوقيع الرقمي</td><td>بيدعم التحقق من سلامة البيانات وهوية الموقّع، وبيوفر دليلاً يدعم عدم التنصل.</td></tr>
+<tr><td>عدم التنصل</td><td>إن الموقّع مايقدرش ينكر إنه وقّع البيانات.</td></tr>
+<tr><td>المصادقة الثنائية (2FA)</td><td>استخدام عاملين مستقلين من فئتين مختلفتين لإثبات الهوية.</td></tr>
+<tr><td>المصادقة متعددة العوامل (MFA)</td><td>استخدام عاملين أو أكثر من فئات مختلفة (معرفة، حيازة، سمات حيوية).</td></tr>
+<tr><td>جدار الحماية</td><td>نظام أو برنامج بيراقب حركة مرور الشبكة ويسمح بها أو يمنعها وفق قواعد أمنية.</td></tr>
+<tr><td>الشبكة الافتراضية الخاصة (VPN)</td><td>اتصال أو شبكة منطقية خاصة عبر شبكة عامة، بتستخدم التشفير وتقنيات النفق.</td></tr>
+<tr><td>المنطقة المعزولة (DMZ)</td><td>منطقة للخوادم المواجهة للجمهور، منفصلة عن الشبكة الداخلية.</td></tr>
+<tr><td>الدفاع في العمق</td><td>تكديس إجراءات أمنية في طبقات متعددة، فلو فشلت طبقة تفضل غيرها بتقلل الخطر.</td></tr>
+<tr><td>نهج انعدام الثقة (Zero Trust)</td><td>مفيش ثقة تلقائية لمستخدم أو جهاز؛ بيتحقق من الهوية والصلاحيات والسياق عند كل طلب وصول.</td></tr>
+<tr><td>المحيط الأمني</td><td>الحدود التقليدية اللي بتفترض إن الداخل آمن، وطمستها الخدمات السحابية والعمل عن بُعد.</td></tr>
+<tr><td>الحادث الأمني</td><td>حدث بيأثر في سرية المعلومات أو سلامتها أو توافرها أو بيهددها بجدية أو بيخالف سياسة أمنية.</td></tr>
+<tr><td>الاحتواء</td><td>عزل الجزء المتأثر وتحديد نطاق التأثير لمنع انتشار الضرر.</td></tr>
+<tr><td>الاستئصال (إزالة التهديد)</td><td>إزالة التهديد ومسبباته، زي حذف البرمجيات الخبيثة ومعالجة الثغرة.</td></tr>
+<tr><td>الاستعادة</td><td>إعادة الأنظمة والخدمات لحالة تشغيل آمنة وطبيعية، وممكن من نسخة احتياطية سليمة.</td></tr>
+<tr><td>درجة الخطر</td><td>درجة التأثير × درجة الاحتمالية، وبتحدد أولوية المعالجة.</td></tr>
+</table></div>
+
+<h3>الوحدة 3 — تطبيقات الويب</h3>
+<div class="tw"><table>
+<tr><th>المصطلح</th><th>التعريف</th></tr>
+<tr><td>تطبيق الويب</td><td>تطبيق بيُستخدم عادةً عبر متصفح الويب، وقد يسمح بعضه بالتثبيت على الجهاز.</td></tr>
+<tr><td>الواجهة الأمامية</td><td>الجزء اللي يشوفه المستخدم ويتعامل معاه في المتصفح؛ بيعرض ويجمع المدخلات.</td></tr>
+<tr><td>الواجهة الخلفية</td><td>الجزء اللي يعمل على الخادم؛ بيعالج الطلبات ويطبّق قواعد التطبيق.</td></tr>
+<tr><td>قاعدة البيانات (طبقة البيانات)</td><td>طبقة بتحفظ البيانات وتوفرها عند الحاجة، وتنظمها وتديرها.</td></tr>
+<tr><td>العميل</td><td>الجانب اللي يطلب البيانات أو المعالجة من الخادم.</td></tr>
+<tr><td>الخادم</td><td>الجانب اللي يستقبل الطلبات ويعالجها ويرجّع الاستجابات.</td></tr>
+<tr><td>HTTP</td><td>بروتوكول لتبادل الرسائل بين عميل وخادم على الويب.</td></tr>
+<tr><td>طريقة طلب HTTP</td><td>بتوضح نوع العملية المطلوبة (GET أو POST).</td></tr>
+<tr><td>GET</td><td>طريقة طلب لطلب مورد أو بيانات من الخادم.</td></tr>
+<tr><td>POST</td><td>طريقة طلب لإرسال بيانات ليعالجها الخادم.</td></tr>
+<tr><td>رمز حالة HTTP</td><td>رقم في الاستجابة بيشير لنتيجة المعالجة (200 نجاح، 404 غير موجود، 500 خطأ خادم).</td></tr>
+<tr><td>API</td><td>مجموعة قواعد واضحة بتسمح لبرنامج يطلب بيانات أو وظائف من برنامج تاني.</td></tr>
+<tr><td>JSON</td><td>صيغة نصية شائعة لتمثيل وتبادل البيانات المهيكلة بكائنات ومصفوفات وقيم بسيطة.</td></tr>
+<tr><td>HTML</td><td>بتحدد بنية صفحة الويب: العناوين والفقرات والصور والروابط.</td></tr>
+<tr><td>CSS</td><td>بتحدد مظهر صفحة الويب: الألوان والتخطيط والحجم والخطوط.</td></tr>
+<tr><td>JavaScript</td><td>بتضيف السلوك والتفاعلية: استجابة الأزرار وتحديث جزء من الشاشة.</td></tr>
+<tr><td>HTML الدلالية (Semantic)</td><td>استخدام عناصر توضح وظيفة أجزاء الصفحة زي header وnav وmain وfooter.</td></tr>
+<tr><td>إمكانية الوصول (Accessibility)</td><td>تصميم المحتوى والواجهة بحيث يقدر أصحاب القدرات المختلفة، بمن فيهم ذوو الإعاقة، يستخدموها.</td></tr>
+<tr><td>SEO</td><td>تحسين محركات البحث: ممارسات بتخلي الصفحة أيسر في الفهرسة والظهور في النتائج.</td></tr>
+<tr><td>التصميم المتجاوب</td><td>ضبط التخطيط تلقائياً وفق أحجام الشاشات المختلفة.</td></tr>
+<tr><td>نهج الأولوية للجوال</td><td>مراعاة الشاشات الصغيرة من بداية التصميم.</td></tr>
+<tr><td>إطار العمل (Framework)</td><td>بنية بتوفر مسبقاً وظائف ومكونات شائعة لتطوير أكفأ.</td></tr>
+<tr><td>React</td><td>مكتبة JavaScript لبناء واجهات المستخدم من مكونات قابلة لإعادة الاستخدام.</td></tr>
+<tr><td>Next.js</td><td>إطار مبني على React بيوفر التوجيه وطرق عرض الصفحات والعمل على الخادم والعميل.</td></tr>
+</table></div>
+
+<h3>الوحدة 4 — تصميم الويب والوسائط</h3>
+<div class="tw"><table>
+<tr><th>المصطلح</th><th>التعريف</th></tr>
+<tr><td>اتجاه واحد / اتجاهين</td><td>الأول من المرسل للمستقبل فقط، والتاني بيمكّن المستخدمين من الاستجابة والمشاركة.</td></tr>
+<tr><td>الجمع بين الوسائط</td><td>استخدام أكتر من وسيلة معاً، كل واحدة بتعمل اللي بتجيده.</td></tr>
+<tr><td>شخصية المستخدم (Persona)</td><td>تمثيل لنوع من المستخدمين مبني على بحث أو بيانات عن أهدافهم وسلوكهم وسياقهم.</td></tr>
+<tr><td>المخطط الهيكلي (Wireframe)</td><td>مخطط أولي لتحديد أماكن العناصر وأولوياتها قبل التصميم البصري النهائي.</td></tr>
+<tr><td>التباين</td><td>إبراز أولوية المعلومات وأهم عنصر فوراً.</td></tr>
+<tr><td>التكرار</td><td>تكرار خصائص معينة للاتساق في التصميم كله.</td></tr>
+<tr><td>المحاذاة</td><td>محاذاة العناصر على خط أساس مشترك حسب اتجاه اللغة وشبكة التصميم.</td></tr>
+<tr><td>التقارب</td><td>وضع المعلومات المرتبطة قريبة من بعضها لتُدرك كمجموعة واحدة.</td></tr>
+<tr><td>مبادئ CRAP</td><td>التباين، التكرار، المحاذاة، التقارب.</td></tr>
+<tr><td>التصميم المتمحور حول المستخدم (UCD)</td><td>نهج بيجعل فهم المستخدمين واحتياجاتهم وسياق استخدامهم أساس قرارات التصميم.</td></tr>
+<tr><td>قابلية الاستخدام</td><td>سهولة وفاعلية إنجاز المستخدم للمهمة.</td></tr>
+<tr><td>التقييم النوعي</td><td>ملاحظة ومقابلات وأدلة وصفية لفهم تجربة المستخدم وأسباب السلوك.</td></tr>
+<tr><td>التقييم الكمي</td><td>بيانات عددية ومقاييس محددة لقياس السلوك والنتائج.</td></tr>
+<tr><td>تحليلات الويب</td><td>جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج.</td></tr>
+<tr><td>PV (مشاهدات الصفحة)</td><td>العدد الإجمالي لمرات مشاهدة صفحة، وقد يشمل مشاهدات متكررة.</td></tr>
+<tr><td>معدل الارتداد (Bounce Rate)</td><td>مؤشر للتفاعل، مثاله المبسط نسبة الجلسات اللي تنتهي بعد صفحة واحدة، وتعريفه يختلف حسب الأداة.</td></tr>
+<tr><td>معدل التحويل (CVR)</td><td>نسبة المستخدمين أو الجلسات اللي حققت إجراءً مستهدفاً، مع تحديد المقام وطريقة الحساب.</td></tr>
+<tr><td>التقييم الإرشادي</td><td>مراجعة خبراء للواجهة استناداً لقواعد عملية زي الاتساق ومنع الأخطاء ووضوح حالة النظام.</td></tr>
+<tr><td>دورة PDCA</td><td>خطّط، نفّذ، تحقّق، تصرّف، وبتتكرر للتحسين المستمر.</td></tr>
+<tr><td>التفكير التصميمي</td><td>طريقة مرنة: تعاطف، تعريف، توليد أفكار، نموذج أولي، اختبار، مع إمكان الرجوع بين الأنماط.</td></tr>
+<tr><td>النموذج الأولي (Prototype)</td><td>مسودة سريعة قابلة للاختبار مع المستخدمين.</td></tr>
+<tr><td>اختبار A/B</td><td>مقارنة نسختين A وB بمقياس محدد مسبقاً وتوزيع مناسب للمستخدمين.</td></tr>
+</table></div>
+</section>
+<section class="unit ue" id="err">
+<h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 20 19H4l8-14.5Z"/><path d="M12 10v4"/><path d="M12 16.8h.01"/></svg><span class="chip">أخطاء</span>أخطاء شائعة توقّعك</h2>
+
+<p>دي الأخطاء اللي بتتكرر في أوراق الطلبة، وكل واحدة منها سؤال جاهز في الاختيار من متعدد.</p>
+<div class="tw"><table>
+<tr><th>الخطأ</th><th>الصح</th></tr>
+<tr><td>الواجهة الخلفية بتعمل على المتصفح.</td><td>الواجهة الخلفية بتعمل على <b>الخادم</b>؛ اللي على المتصفح هي الواجهة الأمامية.</td></tr>
+<tr><td>تطبيق الويب بيعمل بالواجهة الأمامية لوحدها.</td><td>محتاج الطبقات مع بعضها: عرض واستقبال، معالجة، تخزين واسترجاع.</td></tr>
+<tr><td>HTTPS بروتوكول جديد ومختلف عن HTTP.</td><td>HTTPS هو <b>HTTP عبر اتصال TLS</b>، مش بروتوكول جديد.</td></tr>
+<tr><td>الموقع اللي عليه HTTPS يبقى محتواه موثوق.</td><td>HTTPS بيحمي <b>الاتصال</b> بس، ومش دليل على مصداقية المحتوى ولا حماية مطلقة.</td></tr>
+<tr><td>كلمة المرور بتتبعت بـGET.</td><td>بتتبعت بـ<b>POST</b>؛ GET لطلب مورد أو بيانات.</td></tr>
+<tr><td>404 معناها إن السيرفر واقع.</td><td>404 = المورد غير موجود. السيرفر بيقع أو بيفشل = <b>500</b>.</td></tr>
+<tr><td>HTML بتعمل الشكل وCSS البنية.</td><td>العكس: HTML بنية، CSS مظهر، JavaScript سلوك.</td></tr>
+<tr><td>HTML الدلالية بتسرّع عرض الصفحة.</td><td>فائدتها إمكانية الوصول وفهم محركات البحث؛ سرعة العرض مش من فوائدها.</td></tr>
+<tr><td>HTML الدلالية بتضمن ترتيب أعلى في محركات البحث.</td><td>بتساعد المحرك يفهم البنية، لكنها <b>لا تضمن</b> ترتيباً أعلى.</td></tr>
+<tr><td>التصميم المتجاوب بيرفع الترتيب في محركات البحث.</td><td>سببه إن المواقع بتتفتح من أجهزة متنوعة، والهدف تكييف التخطيط مع أحجام الشاشات.</td></tr>
+<tr><td>كل صفحة ويب لازم تستخدم HTML وCSS وJavaScript مع بعض.</td><td>ممكن صفحة تبقى HTML لوحده، أو HTML + CSS، حسب الوظائف المطلوبة.</td></tr>
+<tr><td>تعيين كلمتي مرور = مصادقة ثنائية.</td><td>الاتنين من عامل «المعرفة»؛ 2FA لازم عاملين من <b>فئتين مختلفتين</b>.</td></tr>
+<tr><td>جدار الحماية لوحده كفاية.</td><td>الأمان بيجي من <b>الدفاع في العمق</b>: مدخل، مسار، وضع الخوادم، الأجهزة، مع التحقق من كل وصول.</td></tr>
+<tr><td>الاستعادة قبل إزالة التهديد.</td><td>الترتيب: احتواء ← استئصال ← استعادة ← دروس مستفادة. الاستعادة قبل الإزالة بترجّع الإصابة.</td></tr>
+<tr><td>المخاطرة بتتقدر بالتأثير لوحده.</td><td>درجة الخطر = <b>التأثير × الاحتمالية</b>.</td></tr>
+<tr><td>المخطط الهيكلي تصميم نهائي فيه ألوان وزخارف.</td><td>المخطط الهيكلي أولي، وتفاصيله البصرية قليلة، وهدفه تحديد أماكن العناصر وأولوياتها.</td></tr>
+<tr><td>التقييم الإرشادي تقييم كمي.</td><td>نوعي: خبراء بيحكموا على الواجهة بقواعد عملية.</td></tr>
+<tr><td>PV = عدد الزوار.</td><td>PV = عدد مرات المشاهدة، وبيشمل التكرار؛ مش عدد الأشخاص الفريدين.</td></tr>
+<tr><td>معدل الارتداد ليه تعريف واحد ثابت.</td><td>تعريفه وطريقة حسابه بيختلفوا حسب أداة التحليل، فلازم نرجع لتعريف الأداة.</td></tr>
+<tr><td>اختبار A/B بتغيّر فيه كذا عنصر مع بعض.</td><td>لو الهدف أثر تغيير واحد، الفرق لازم يكون واضح ومحدد؛ وتغيير حزمة بيقيس أثر الحزمة بس.</td></tr>
+<tr><td>PDCA دورة بتخلص بعد تنفيذ واحد.</td><td>معناها التكرار؛ التحسين مستمر.</td></tr>
+</table></div>
+
+<hr>
+<p class="small">المصدر: كتاب الوزارة «البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا»، الترم الأول، الفصول 1 إلى 4 (إصدار وزارة التربية والتعليم والتعليم الفني، 2026). المصطلحات والتعريفات والأمثلة كلها من الكتاب، والملخص من إعداد المساعد.</p>
+</section>
+</div>
+<section class="dlcard dlcard-end" aria-label="تحميل الملف"><p class="dlcard-lead">وصلت لآخر الورقة — خد الملف معاك</p><a href="exam-review-full.pdf" download><span class="dlcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg></span><span class="dlcard-tx"><b>تحميل الملف PDF</b><small>المراجعة الكاملة · 37 صفحة A5 · جاهز للتابلت أو الطبع</small></span></a></section>
+</main>
+</body>
+</html>
