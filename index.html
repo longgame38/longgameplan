@@ -466,6 +466,21 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 .hub-chips li{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.30)}
 }
 </style>
+<style id="sol-nav">
+.sol-band{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:26px 28px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+@media (max-width:700px){.sol-band{grid-template-columns:1fr;gap:18px;padding:22px 20px}}
+.sol-band h3{margin:0 0 8px;font-family:var(--v-sans);font-size:19px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-band p{margin:0;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:62ch}
+.sol-band-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.sol-band-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+  background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 11px}
+.sol-hub{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:24px 26px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c;margin:22px 0 0}
+@media (max-width:700px){.sol-hub{grid-template-columns:1fr;gap:16px;padding:20px 18px}}
+.sol-hub h3{margin:0 0 7px;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-hub p{margin:0;font-size:14px;line-height:1.85;color:var(--v-ink2);max-width:58ch}
+</style>
 </head>
 <body>
 <!-- V2TOP --><header class="hero">
@@ -704,6 +719,19 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 <p class="sp-caption">كتب الطالب الرسمية المنشورة على موقع وزارة التربية والتعليم.</p>
 
 <p class="sp-closing">الفهارس راجعتها يوم 11 ديسمبر 2026 من كتب الوزارة الرسمية. علاماتك بتتحفظ على الجهاز ده، ومفيش حاجة بتتبعت لحد.</p>
+<!-- SOLNAV:home --><section class="solutions" id="solutions"><div class="wrap">
+  <div class="sec-head"><span class="sec-k">الحلول</span><h2 class="sec-h">سؤال واقف معاك؟ ابعته وارجع تلاقي الحل</h2>
+    <p class="sec-sub">صوّر السؤال أو الواجب وابعته على تليجرام. الحل بيتنشر في أرشيف الحلول بالخطوات، ومعاه صورة السؤال الأصلية، وبصفحة تقدر تطبعها.</p></div>
+  <article class="sol-band">
+    <div>
+      <h3>أرشيف الحلول</h3>
+      <p>كل حل صفحة لوحده: صورة السؤال زي ما اتبعتت، والخطوات مرقّمة واحدة واحدة، والإجابة النهائية في الآخر، وزرار طبع أو حفظ PDF. ومرتّبة بالمادة والدرس عشان توصل لأي حل بسرعة.</p>
+      <ul class="sol-band-chips"><li>صورة السؤال</li><li>خطوات مرقّمة</li><li>الإجابة النهائية</li><li>قابل للطبع</li></ul>
+    </div>
+    <a class="btn btn-gold" href="solutions/">افتح الحلول</a>
+  </article>
+</div></section>
+<!-- /SOLNAV:home -->
 <section class="closing"><h2>جاهز تبدأ؟ خد أول جلسة النهارده</h2><p>الخطة محسوبة يوم بيوم — متحتاجش تقرر تذاكر إيه. افتح جلسات النهارده وابدأ، والجدول هيمشي معاك.</p><div><a class="btn btn-gold" href="#today">ابدأ درس النهارده</a><a class="btn btn-ghost" href="programming/short/">المراجعة المركزة</a></div></section>
 <footer class="site-foot">
   <div class="wrap foot-grid">
@@ -721,6 +749,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
       <li><a href="programming/short/">المراجعة المركزة</a></li>
       <li><a href="programming/questions/">بنك الأسئلة</a></li>
       <li><a href="programming/review/">المراجعة الكاملة</a></li>
+      <li><a href="solutions/">الحلول بالخطوات</a></li>
       <li><a href="history/sharh/">شرح التاريخ</a></li>
     </ul></div>
   </div>
