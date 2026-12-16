@@ -95,8 +95,11 @@ function withTimeout(promise, ms, name) {
   });
 }
 
-async function solveWithFallback(input) {
+async function solveWithFallback(input, attempts) {
   const errors = [];
+  const passes = Math.max(1, attempts || 2);
+  for (let pass = 0; pass < passes; pass++) {
+  if (pass > 0) await new Promise(function (r) { setTimeout(r, 1500); });
   for (const name of ORDER) {
     if (!KEY[name]) { errors.push(name + ': missing'); continue; }
     try {
@@ -110,8 +113,9 @@ async function solveWithFallback(input) {
         provider: name
       };
     } catch (e) {
-      errors.push(name + ': ' + e.message);
+      errors.push('pass' + (pass + 1) + ' ' + name + ': ' + e.message);
     }
+  }
   }
   throw new Error('all providers failed: ' + errors.join(' | '));
 }
