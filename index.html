@@ -582,7 +582,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 </head>
 <style id="dhikr-css">
 @import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
-.dhikr{position:relative;margin:0 auto 6px;max-width:1040px;padding:0 20px}
+.dhikr{position:relative;margin:16px auto 6px;max-width:1040px;padding:0 20px}
 .dhikr-in{position:relative;background:linear-gradient(180deg,#fffdf7 0%,#fbf7ee 100%);
   border:1px solid #e8e1d4;border-top:3px solid var(--gold,#a8843f);border-radius:18px;
   padding:22px 26px 20px;box-shadow:0 10px 30px rgba(8,24,42,.18);text-align:center}
@@ -1127,7 +1127,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
       html+='</ol>';
     }
     html+='<div class="sv-finalbox"><span class="sv-finallabel">الإجابة</span><p class="sv-final">'+esc(j.answer)+'</p></div>';
-    if(j.trap){ html+='<p class="sv-trap"><b>خد بالك:</b> '+esc(j.trap)+'</p>'; }
+    if(j.trap){ var tr=String(j.trap).replace(/^\s*خد\s*بالك\s*:?\s*/,''); if(tr) html+='<p class="sv-trap"><b>خد بالك:</b> '+esc(tr)+'</p>'; }
     html+='<div class="sv-meta">';
     if(typeof j.confidence==='number') html+='<span class="sv-tag gold">التأكد '+Math.round(j.confidence*100)+'%</span>';
     if(j.provider) html+='<span class="sv-tag">'+esc(j.provider)+'</span>';
@@ -1311,4 +1311,4 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 })();
 </script>
 </body>
-  </html>
+</html>
