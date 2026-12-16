@@ -49,7 +49,7 @@ function classify(name, status) {
 async function askGemini(input) {
   const parts = [{ text: SYS + '\n\n' + userText(input) }];
   if (input.image) { const p = imgPart(input.image); parts.push({ inline_data: { mime_type: p.mime, data: p.b64 } }); }
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + KEY.gemini;
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=' + KEY.gemini;
   const r = await fetch(url, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 1400 } })
