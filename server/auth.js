@@ -25,6 +25,9 @@ function fileStore() {
     async patch(id, fields) {
       const db = read(); const c = db.codes.find(x => x.id === id);
       if (c) { Object.assign(c, fields); write(db); } return c || null;
+    },
+    async remove(id) {
+      const db = read(); db.codes = db.codes.filter(x => x.id !== id); write(db); return true;
     }
   };
 }
@@ -50,6 +53,11 @@ function supabaseStore() {
       const r = await fetch(url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: Object.assign({ prefer: 'return=representation' }, h), body: JSON.stringify(fields) });
       if (!r.ok) throw new Error('supabase patch ' + r.status);
       return (await r.json())[0] || null;
+    },
+    async remove(id) {
+      const r = await fetch(url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: h });
+      if (!r.ok) throw new Error('supabase delete ' + r.status);
+      return true;
     }
   };
 }
