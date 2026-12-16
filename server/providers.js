@@ -49,7 +49,7 @@ function classify(name, status) {
 async function askGemini(input) {
   const parts = [{ text: SYS + '\n\n' + userText(input) }];
   if (input.image) { const p = imgPart(input.image); parts.push({ inline_data: { mime_type: p.mime, data: p.b64 } }); }
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + KEY.gemini;
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + KEY.gemini;
   const r = await fetch(url, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 1400 } })
@@ -66,7 +66,7 @@ async function askGroq(input) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.groq },
-    body: JSON.stringify({ model: 'meta-llama/llama-4-scout-17b-16e-instruct', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+    body: JSON.stringify({ model: 'qwen/qwen3.8-27b', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
   });
   if (!r.ok) throw classify('groq', r.status);
   const j = await r.json();
@@ -79,7 +79,7 @@ async function askOpenRouter(input) {
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.openrouter },
-    body: JSON.stringify({ model: 'google/gemma-3-27b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+    body: JSON.stringify({ model: 'google/gemma-4-31b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
   });
   if (!r.ok) throw classify('openrouter', r.status);
   const j = await r.json();
