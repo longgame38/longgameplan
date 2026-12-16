@@ -552,6 +552,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 .sv-tag{font-size:11.5px;padding:4px 10px;border-radius:999px;background:#eef3ee;color:#0e4f4a;border:1px solid #d9e3d9}
 .sv-tag.gold{background:#fdf3e0;color:#7a5f24;border-color:#eddfc2}
 .sv-err{background:#fdf0ee;border:1px solid #f0cfc9;color:#8c2f1e;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.8}
+.sv-retry{margin-top:8px;align-self:flex-start;border:1px solid #0e4f4a;background:#fff;color:#0e4f4a;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .sv-busy{display:flex;align-items:center;gap:8px;color:#6b6459;font-size:13px;padding:6px 2px}
 .sv-spin{width:15px;height:15px;border-radius:50%;border:2.5px solid #e2dcc9;border-top-color:#a8843f;
   animation:svspin .8s linear infinite}
@@ -1120,31 +1121,43 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
     if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true})); }
   });
 
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(busy) return;
-    var t=text.value.trim();
-    if(!t && !pending) return;
-    busy=true; send.disabled=true;
-    addUser(t,pending);
-    addBusy();
-    var body={convId:convId,text:t,image:pending};
-    text.value=''; text.style.height='auto';
-    var sentImage=pending; pending=null; preview.hidden=true; file.value='';
+  function addRetry(msg,fn){
+    var w=document.createElement('div'); w.className='sv-msg';
+    var box=document.createElement('div'); box.className='sv-err'; box.textContent=msg;
+    var b=document.createElement('button'); b.className='sv-retry'; b.textContent='جرّب تاني';
+    b.addEventListener('click',function(){ w.remove(); fn(); });
+    w.appendChild(box); w.appendChild(b);
+    thread.appendChild(w); thread.scrollTop=thread.scrollHeight;
+  }
+  function post(body,auto){
+    busy=true; send.disabled=true; addBusy();
     fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','x-device':dev},body:JSON.stringify(body)})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,status:r.status,j:j}; }); })
       .then(function(res){
         dropBusy(); busy=false; send.disabled=false;
         if(!res.ok){
           if(res.status===429){ addError(res.j.message||'خلصت مسموحك النهارده.'); if(typeof res.j.left==='number') chip(res.j.left,res.j.cap||4); return; }
-          addError(res.j.message||'حصلت مشكلة. جرّب تاني.');
+          if(res.status===503 && res.j && res.j.retry && auto){ setTimeout(function(){ post(body,false); },2000); return; }
+          addRetry(res.j.message||'حصلت مشكلة. جرّب تاني.',function(){ post(body,false); });
           return;
         }
         convId=res.j.convId||convId;
         addAnswer(res.j);
-        if(typeof res.j.left==='number') chip(res.j.left,res.j.cap||4);
+        if(res.j.unlimited){ leftChip.innerHTML='من غير حد'; }
+        else if(typeof res.j.left==='number'){ chip(res.j.left,res.j.cap||4); }
       })
-      .catch(function(){ dropBusy(); busy=false; send.disabled=false; addError('الشبكة قطعت. جرّب تاني.'); });
+      .catch(function(){ dropBusy(); busy=false; send.disabled=false; addRetry('الشبكة قطعت. جرّب تاني.',function(){ post(body,false); }); });
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy) return;
+    var t=text.value.trim();
+    if(!t && !pending) return;
+    addUser(t,pending);
+    var body={convId:convId,text:t,image:pending};
+    text.value=''; text.style.height='auto';
+    pending=null; preview.hidden=true; file.value='';
+    post(body,true);
   });
 })();
 </script>
@@ -1236,4 +1249,4 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 })();
 </script>
 </body>
-                     </html>
+  </html>
