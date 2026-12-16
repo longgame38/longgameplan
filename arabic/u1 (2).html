@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة اللغة العربية — الوحدة الأولى: العلم والضمير</title>
+<style>
+:root{--ink:#221f1b;--muted:#6b6357;--line:#e5ded1;--bg:#fbf9f5;--accent:#0e4f4a;--gold:#a8843f;
+--u1:#1c5f5b;--u1s:#eef4f3;--u1l:#cfe0de;
+--u2:#2c6b4f;--u2s:#eef5f0;--u2l:#cfe3d6;
+--u3:#0e4f4a;--u3s:#e9f2f1;--u3l:#c6dcda;
+--u4:#8a6a2a;--u4s:#fbf3e3;--u4l:#ecd9b8;
+--uq:#1c5f5b;--uqs:#eef4f3;--uql:#cfe0de;
+--ue:#a15a1f;--ues:#fdf1e4;--uel:#f0d9bd}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,"Geeza Pro",serif;
+  font-size:17px;line-height:1.95;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:760px;margin:0 auto;padding:0 0 50px}
+a{color:var(--accent)}
+
+/* ---------- cover ---------- */
+.cover{padding:0 0 4px;--c:var(--accent);--cs:#eef5f3;--cl:#cfe2de}
+.cover .panel{background:var(--accent);color:#fff;border-bottom:6px solid var(--gold);
+  padding:26px 20px 22px;border-radius:0 0 18px 18px}
+.cover .kicker{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.72em;letter-spacing:.02em;
+  color:#a9cbc6;margin:0 0 10px}
+.cover h1{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:1.75em;line-height:1.3;
+  margin:0 0 6px;color:#fff;font-weight:700}
+.cover .sub{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:1.0em;margin:0 0 14px;color:#d9eae7}
+.cover .units{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.cover .units span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#eaf4f2;border-radius:999px;padding:3px 11px;font-size:.72em;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.cover .meta{color:#5f574c;font-size:.85em;margin:14px 0 0;padding:0 20px}
+.cover > .meta{color:#5f574c}
+.cover .dl{margin:12px 0 0;padding:0 20px}
+.cover .dl a{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;
+  padding:10px 18px;border-radius:10px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.9em}
+
+/* contents strip */
+.toc{margin:16px 20px 0;border:1px solid var(--line);border-radius:12px;background:#fff;
+  padding:12px 16px}
+.toc .h{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.78em;color:var(--muted);
+  margin:0 0 8px;letter-spacing:.02em}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin:0 0 5px;padding-right:26px;position:relative;font-size:.94em}
+.toc li::before{content:counter(t);position:absolute;right:0;top:2px;width:18px;height:18px;
+  border-radius:50%;background:var(--gold);color:#fff;font-size:.66em;text-align:center;line-height:18px;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #c9bfae}
+.toc .pg{float:left;color:var(--muted);font-size:.85em}
+
+/* legend */
+.legend{margin:14px 20px 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 15px}
+.legend .h{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.76em;color:var(--muted);margin:0 0 7px}
+.legend ul{list-style:none;margin:0;padding:0}
+.legend li{margin:0 0 5px;font-size:.9em;padding-right:18px;position:relative}
+.legend li i{position:absolute;right:0;top:6px;width:10px;height:10px;border-radius:3px;display:block}
+
+/* ---------- unit sections ---------- */
+.unit{border-inline-start:5px solid var(--c);padding-inline-start:13px;margin:0 0 4px}
+.u1{--c:var(--u1);--cs:var(--u1s);--cl:var(--u1l)}
+.u2{--c:var(--u2);--cs:var(--u2s);--cl:var(--u2l)}
+.u3{--c:var(--u3);--cs:var(--u3s);--cl:var(--u3l)}
+.u4{--c:var(--u4);--cs:var(--u4s);--cl:var(--u4l)}
+.uq{--c:var(--uq);--cs:var(--uqs);--cl:var(--uql)}
+.ue{--c:var(--ue);--cs:var(--ues);--cl:var(--uel)}
+.body{padding:0 20px}
+
+h2{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:1.16em;line-height:1.45;
+  margin:26px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--cl);color:var(--c)}
+h2 .chip{display:inline-block;background:var(--c);color:#fff;border-radius:999px;
+  font-size:.58em;padding:2px 11px;line-height:1.7;font-weight:600;vertical-align:middle;margin-inline-end:9px}
+h2 svg.ico{width:19px;height:19px;color:var(--c);opacity:.95;vertical-align:-2px;margin-inline-end:9px}
+h3{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:1em;margin:17px 0 7px;color:#1b1a17}
+h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);
+  margin-inline-end:8px;vertical-align:middle}
+h4{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.96em;margin:14px 0 5px;color:var(--c)}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 11px;padding-inline-start:20px}
+li{margin:0 0 6px}
+b{color:#141210}
+.small{font-size:.85em;color:var(--muted)}
+.src{display:inline-block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.6em;
+  background:#f1ece1;color:#6b6357;border:1px solid #e5ded1;border-radius:999px;padding:0 8px;
+  vertical-align:middle;margin-inline-start:6px;white-space:nowrap}
+.lead{font-size:1.02em;color:#3a352d}
+
+/* numbered recall lists */
+ol.num{list-style:none;counter-reset:n;padding-inline-start:0}
+ol.num>li{counter-increment:n;position:relative;padding-right:30px;margin:0 0 7px}
+ol.num>li::before{content:counter(n);position:absolute;right:0;top:3px;width:21px;height:21px;
+  border-radius:50%;background:var(--c);color:#fff;font-size:.68em;text-align:center;line-height:21px;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.93em}
+th{background:var(--cs);color:var(--c);border-bottom:2px solid var(--cl);padding:7px 9px;text-align:right;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.95em;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fdfcf9}
+
+/* boxes */
+.memo,.key{background:var(--cs);border:1px solid var(--cl);border-radius:12px;padding:12px 14px;margin:12px 0}
+.memo .tag,.key .tag{display:inline-block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.64em;
+  background:var(--c);color:#fff;border-radius:999px;padding:1px 9px;margin-inline-end:8px;vertical-align:middle}
+.trap{background:var(--ues);border:1px solid var(--uel);border-inline-start:4px solid var(--ue);
+  border-radius:10px;padding:12px 14px;margin:12px 0}
+.trap ul{list-style:none;padding-inline-start:0;margin:0}
+.trap li{position:relative;padding-right:21px;margin:0 0 7px}
+.trap li::before{content:"×";position:absolute;right:0;top:-1px;color:#b3261e;font-weight:700;
+  font-family:"DejaVu Sans",sans-serif;font-size:1.05em}
+
+code{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:.85em;background:#f1ece1;
+  padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed;display:inline-block}
+pre{direction:ltr;text-align:left;font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:.78em;
+  line-height:1.65;background:#1d2b2a;color:#ece7dc;border-inline-start:4px solid var(--gold);
+  padding:11px 13px;border-radius:9px;white-space:pre-wrap;word-break:break-word;margin:11px 0}
+pre code{background:none;color:inherit;padding:0;font-size:1em}
+
+/* definitions */
+.defs{columns:2;column-gap:22px;font-size:.9em;line-height:1.62;margin:6px 0 0}
+.defs p{margin:0 0 5px;padding-bottom:4px;border-bottom:1px dotted var(--line);break-inside:avoid}
+.defs b{color:var(--c)}
+
+/* Q&A */
+.qa{margin:0 0 4px;font-weight:600}
+.qa .n{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;
+  font-size:.68em;text-align:center;line-height:20px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;
+  margin-inline-end:8px;vertical-align:1px;font-weight:400}
+.ans{margin:0 0 12px;color:#0a4a45}
+hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
+footer{padding:0 20px}
+
+@media print{
+  @page{size:A5;margin:12mm 11mm}
+  body{background:#fff;font-size:10.3pt;line-height:1.9}
+  main{max-width:none;padding:0}
+  .cover .panel{margin:0 0 7px;padding:11px 12px 10px;border-radius:0 0 12px 12px}
+  .cover h1{font-size:14pt;line-height:1.22;overflow-wrap:break-word}
+  .cover .sub{font-size:8.8pt;margin:0 0 8px}
+  .cover .kicker{font-size:6.8pt;margin:0 0 6px}
+  .cover .units span{font-size:7pt;padding:1px 7px}
+  .cover .meta,.cover .dl{font-size:7.4pt;padding:0;margin:7px 0 0}
+  .toc{margin:7px 0 0;padding:7px 10px}
+  .legend{margin:6px 0 0;padding:7px 10px}
+  .legend li{font-size:7.9pt;margin-bottom:1px}
+  .toc li{font-size:8.2pt;margin-bottom:2px;padding-right:22px}
+  .body{padding:0}
+  h2{font-size:12pt;margin:14px 0 7px;padding-bottom:4px;gap:7px}
+  h2 svg.ico{width:15px;height:15px}
+  h3{font-size:10.1pt;margin:10px 0 4px}
+  p{margin:0 0 5px}
+  ul,ol{margin:0 0 6px;padding-inline-start:15px}
+  li{margin:0 0 3px}
+  ol.num>li{padding-right:22px;margin:0 0 3px}
+  ol.num>li::before{width:15px;height:15px;line-height:15px;font-size:.6em;top:2px}
+  table{font-size:9.1pt;margin:6px 0 9px}
+  th,td{padding:4px 6px}
+  .memo,.key,.trap{padding:8px 10px;margin:8px 0}
+  .memo ul{padding-inline-start:14px}
+  .src{font-size:7pt}
+  pre{font-size:8pt;padding:7px 9px;margin:7px 0}
+  .defs{font-size:9pt;line-height:1.58;column-gap:7mm}
+  .defs p{margin:0 0 3px;padding-bottom:2px}
+  .dl{display:none}
+  table,.memo,.key,.trap,pre,.defs p,.cover{page-break-inside:avoid}
+  .cover{page-break-after:always}
+  h2,h3{page-break-after:avoid}
+}
+
+/* wide tables: keep them readable on phones instead of squeezing columns */
+.tw { overflow-x: visible; }
+@media screen {
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .tw table { border-radius: 4px; }
+}
+@media screen and (max-width: 620px) {
+  .tw table { min-width: 540px; }
+}
+
+/* ---------- answer model ---------- */
+.jump{margin:10px 0 0;padding:0 20px}
+.jump a{display:inline-block;border:1px solid var(--gold);color:var(--accent);background:#fff;
+  border-radius:999px;padding:6px 14px;font-size:.82em;text-decoration:none;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.am{margin:0 0 7px;font-size:.95em;line-height:1.75}
+.am .n{display:inline-block;min-width:21px;height:21px;border-radius:50%;background:var(--c);color:#fff;
+  font-size:.64em;text-align:center;line-height:21px;margin-inline-end:7px;vertical-align:1px;
+  font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.am .qref{display:block;color:var(--muted);font-size:.8em;line-height:1.6;margin:0 0 2px}
+h3 .rng{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:.68em;color:var(--muted);font-weight:400}
+.cover .dl{display:flex;flex-wrap:wrap;gap:8px}
+.cover .dl a.alt{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+@media print{
+  #answers{page-break-before:always}
+  .am{font-size:9.2pt}
+  h3 .rng{font-size:7.5pt}
+}
+.opt{margin:0 0 12px;font-size:.92em;color:#3d3830;line-height:1.8}
+@media print{.opt{font-size:9.4pt;margin:0 0 9pt}}
+@media print{
+  .cover .dl{display:none}
+}
+
+/* ================= colour interior ================= */
+body{background:#fdfbf5}
+@media print{ body{background:#fdfbf6} }
+
+/* filled band behind every section heading */
+h2{background:var(--c);color:#fff;border:0;border-radius:9px;padding:7px 12px;
+  margin:18px 0 11px;line-height:1.4}
+h2 .chip{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.42)}
+h2 svg.ico{color:#fff;opacity:1}
+h3{background:var(--cs);color:var(--c);border-inline-start:4px solid var(--c);
+  border-radius:6px;padding:4px 10px;margin:14px 0 8px}
+h3::before{background:var(--c)}
+h4{color:var(--c)}
+
+/* the unit colour runs down the page */
+.unit{border-inline-start-width:6px}
+li::marker{color:var(--c)}
+
+/* tables: coloured header row + zebra */
+table{border:1px solid var(--cl);border-radius:8px;overflow:hidden}
+th{background:var(--c);color:#fff;border-bottom:0}
+td{border-bottom:1px solid var(--cl)}
+tbody tr:nth-child(odd) td{background:#fffdf9}
+tbody tr:nth-child(even) td{background:var(--cs)}
+tbody tr:last-child td{border-bottom:0}
+
+/* key terms: soft tint behind the word only */
+b{background:var(--cs);border-radius:3px;padding:0 3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* boxes */
+.memo,.key{background:var(--cs);border:1px solid var(--cl);border-inline-start:5px solid var(--c)}
+.trap{border-inline-start:5px solid var(--ue)}
+
+/* keep the same pagination as the flat design */
+@media print{
+  body{line-height:1.85}
+  h2{padding:5px 10px;margin:12px 0 8px}
+  h3{padding:3px 9px;margin:10px 0 6px}
+  p{margin:0 0 8px}
+  table{margin:6px 0 9px}
+  th,td{padding:4px 7px}
+}
+@media print{
+  .doc-u4 th,.doc-u4 td{padding:3px 6px}
+  .doc-u4 table{font-size:8.9pt;margin:5px 0 8px}
+  .doc-u4 h2{margin:10px 0 7px}
+  .doc-u4 h3{margin:9px 0 5px}
+}
+@media print{
+  #answers .am{font-size:8.9pt;margin:0 0 5px}
+  #answers .am .qref{font-size:.72em;line-height:1.45}
+  #answers h3{margin:8px 0 5px}
+}
+
+
+/* ---------- web dressing: PDF download cards ---------- */
+.dlcard{margin:14px 20px 0}
+.dlcard>a{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--gold);
+border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--accent);
+box-shadow:0 2px 10px rgba(168,132,63,.10)}
+.dlcard>a:hover{border-color:#8f6f2e;box-shadow:0 3px 14px rgba(168,132,63,.16)}
+.dlcard-ico{flex:0 0 auto;width:40px;height:40px;border-radius:11px;background:var(--gold);color:#fff;
+display:flex;align-items:center;justify-content:center}
+.dlcard-tx{display:block;min-width:0}
+.dlcard-tx b{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:15.5px;
+color:var(--accent);line-height:1.45}
+.dlcard-tx small{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px;
+color:var(--muted);margin-top:2px;line-height:1.55}
+
+/* two-button card (questions pack) */
+.dlcard-group{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px 8px;
+box-shadow:0 2px 10px rgba(168,132,63,.10)}
+.dlcard-head{display:flex;align-items:center;gap:10px;margin:0 0 6px;
+font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:14px;font-weight:700;color:var(--accent)}
+.dlcard-head .dlcard-ico{width:32px;height:32px;border-radius:9px}
+.dlrow{display:flex;align-items:center;gap:10px;padding:9px 2px;text-decoration:none;color:var(--accent)}
+a.dlrow+a.dlrow{border-top:1px solid var(--line)}
+.dlrow .dlcard-ico{width:32px;height:32px;border-radius:9px;background:var(--uqs,#eef4f3);color:var(--accent)}
+.dlrow.alt .dlcard-ico{background:var(--gold);color:#fff}
+.dlrow b{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:15px;line-height:1.45;color:var(--accent)}
+.dlrow small{display:block;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px;color:var(--muted);line-height:1.55}
+.dlrow:hover b{text-decoration:underline}
+
+.dlcard-end{margin:30px 20px 0;padding-top:20px;border-top:2px solid var(--gold)}
+.dlcard-lead{font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:13px;color:var(--muted);margin:0 0 10px}
+
+/* ---------- phone ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;line-height:1.88}
+  .cover .panel{padding:22px 16px 18px;border-radius:0 0 14px 14px}
+  .cover h1{font-size:1.52em}
+  .cover .sub{font-size:.95em}
+  .cover .meta{padding:0 16px;margin-top:12px;font-size:.82em}
+  .toc,.legend{margin-inline:16px}
+  .toc{padding:11px 13px}
+  .toc li{font-size:.92em}
+  .body{padding:0 16px}
+  .dlcard{margin:12px 16px 0}
+  .dlcard-end{margin:26px 16px 0}
+  .dlcard-tx b{font-size:15px}
+  .dlcard-group{padding:9px 10px 6px}
+  .dlrow b{font-size:14.5px}
+  .defs{columns:1}
+  table{font-size:.88em}
+  th,td{padding:6px 7px}
+  h2{font-size:1.1em;margin:22px 0 8px}
+  pre{font-size:.74em}
+  ul,ol{padding-inline-start:17px}
+}
+
+@media print{ .dlcard{display:none} }
+</style>
+<style id="bg-layer">
+/* ---------- shared background: deep navy, warm glow, paper sheets ---------- */
+@media screen{
+:root{--gutter:10px}
+html{background:linear-gradient(90deg,#0e4f4a 0%,#1c5f5b 42%,#a8843f 100%) top/100% 5px no-repeat,#10203a}
+body{
+  background-color:#16304c;
+  background-image:
+    url("data:image/png;base64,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"),
+    radial-gradient(circle 340px at 88% 34px, rgba(198,160,88,.22), rgba(198,160,88,0) 100%),
+    radial-gradient(circle 300px at 5% 240px, rgba(36,142,130,.24), rgba(36,142,130,0) 100%),
+    radial-gradient(1200px 680px at 90% -12%, rgba(48,116,168,.44), rgba(48,116,168,0) 66%),
+    radial-gradient(1000px 620px at -4% -8%, rgba(24,98,92,.40), rgba(24,98,92,0) 62%),
+    radial-gradient(980px 640px at 50% 112%, rgba(16,46,72,.70), rgba(16,46,72,0) 72%),
+    radial-gradient(130% 110% at 50% 38%, rgba(0,0,0,0) 40%, rgba(0,0,0,.30) 100%),
+    linear-gradient(178deg,#1b3a5c 0%,#152c47 46%,#10203a 100%);
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-size:64px 64px,auto,auto,auto,auto,auto,auto,auto;
+  background-attachment:scroll;
+}
+/* the documents are light paper sheets on the dark desk */
+main{max-width:760px;margin:14px auto 0;background:#fffdf8;border-radius:20px;
+  overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.9) inset}
+body{padding:0 var(--gutter) 40px}
+.crumb{max-width:760px;margin:14px auto 0;padding:0 10px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px}
+.crumb a{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;
+padding:5px 12px;text-decoration:none;font-weight:600;color:#e7eef4}
+@media (min-width:700px){:root{--gutter:22px}body{padding:0 var(--gutter) 46px}main{margin:22px auto 0}}
+@media (min-width:1000px){main{max-width:800px}}
+}
+@media screen{
+/* text that sits straight on the navy (schedule page) */
+body>h2{color:#eef3f8}
+body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
+.motto{color:#f2dcaa}
+.sp-intro-low{color:#bccbd8}
+.sp-caption{color:#a2b3c2}
+.sp-sources li{color:#ccd8e2}
+.sp-closing{color:#a2b3c2;border-top-color:rgba(201,161,92,.55)}
+.sp-legend li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17)}
+.sp-legend-name{color:#eaf0f6}
+.sp-legend-hours{color:#adbfcd}
+.sp-dot{box-shadow:0 0 0 2px rgba(255,255,255,.10)}
+.sp-note-box{border-inline-start-color:rgba(201,161,92,.55)}
+.sp-note-box h3{color:#eef3f8}
+.sp-note-box p{color:#bccbd8}
+/* lift on the dark ground */
+.hero-panel{box-shadow:0 0 0 1px rgba(122,198,188,.18),0 30px 70px rgba(0,0,0,.60),0 2px 0 rgba(255,255,255,.06) inset}
+.rev-card,.subj-card{box-shadow:0 16px 38px rgba(0,0,0,.38)}
+.sp-day{box-shadow:0 14px 32px rgba(0,0,0,.32)}
+.sp-facts{box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.today{box-shadow:0 16px 36px rgba(0,0,0,.40)}
+.empty-card{background:rgba(255,255,255,.97);box-shadow:0 16px 38px rgba(0,0,0,.30)}
+.rev-grid>.rev-card:only-child{grid-column:1/-1}
+/* hub covers: one readable cover treatment for every subject colour */
+.hub-kicker{color:rgba(255,255,255,.95)}
+.hub-sub{color:rgba(255,255,255,.97)}
+.hub-chips li{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.30)}
+}
+</style>
+
+<style id="ar-u1-print">
+.printmap{display:none}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  body{font-size:11.6pt;line-height:1.85;background:#fff}
+  main{max-width:none;padding:0}
+  .crumb{display:none}
+  .cover{padding:0;page-break-inside:avoid;break-inside:avoid;min-height:240mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always}
+  .cover .panel{border-radius:0 0 14px 14px;padding:20px 18px 16px}
+  .cover h1{font-size:20pt}
+  .cover .sub{font-size:11pt}
+  .cover .units span{font-size:8.4pt}
+  .cover .meta{font-size:9pt;padding:0 2px;margin:10px 0 0}
+  .cover .dl{display:none}
+  .toc{margin:10px 0 0;page-break-inside:auto;break-inside:auto}
+  .toc li{font-size:10pt;margin-bottom:3px}
+  section.unit{border-inline-start-width:0;page-break-inside:auto}
+  h2{background:#0e4f4a!important;color:#fff!important;padding:6px 11px;border-radius:8px;
+     font-size:13.5pt;margin:14px 0 8px;page-break-after:avoid;break-after:avoid}
+  p{orphans:3;widows:3}
+  table{font-size:9.6pt;page-break-inside:auto;margin:6px 0 10px}
+  tr,th,td{page-break-inside:avoid;break-inside:avoid}
+  ol li{page-break-inside:avoid}
+  .dlcard{display:none}
+  .keep{page-break-inside:avoid;break-inside:avoid}
+  .printmap{display:block;margin:16px 0 0;padding:0 2px}
+  .printmap p{margin:0 0 6px;font-size:11pt}
+  .printmap ul{margin:0;padding-inline-start:18px}
+  .printmap li{font-size:9.6pt;line-height:1.8;margin-bottom:4px}
+  .printmap .small{font-size:8.6pt;color:#6b6357}
+  hr{margin:12px 0}
+}
+</style>
+</head>
+<body>
+<p class="crumb"><a href="../">→ اللغة العربية</a></p>
+
+
+
+
+
+
+
+<main>
+<section class="cover">
+  <div class="panel">
+    <p class="kicker">اللغة العربية · الوحدة الأولى · تانية بكالوريا</p>
+    <h1>العلم والضمير — مراجعة مركزة</h1>
+    <p class="sub">الدروس الثلاثة والنحو اللي فيها، في ورقة واحدة</p>
+    <p class="units"><span>الدرس الأول: العلم بين القانون والضمير</span><span>الدرس الثاني: الخلق جوهر الفضيلة</span><span>الدرس الثالث: العلم نور</span><span>نحو: الأسماء الخمسة</span></p>
+  </div>
+  <p class="meta">الجزء الأول — من صفحة 8 إلى 50 · إعداد المساعد · مراجعة من كتاب الوزارة</p>
+  <p class="dl"><a href="arabic-u1.pdf" download>تحميل الورقة PDF</a></p>
+  <div class="printmap">
+    <p><b>الورقة فيها</b></p>
+    <ul>
+      <li>الدرس الأول — العلم بين القانون والضمير: الأفكار الثمانية في ترتيبها، زاوية الرؤية، نموذج الفقرة الحِجاجية · ص 8</li>
+      <li>الدرس الثاني — الخلق جوهر الفضيلة: الأفكار الأربعة والتدرّج · ص 26</li>
+      <li>الدرس الثالث — العلم نور: النص الشعري وما يُسأل عنه · ص 41</li>
+      <li>النحو — الأسماء الخمسة: القاعدة والشروط الستة والأخطاء الشائعة · ص 21 و37 و50</li>
+      <li>المفردات، وستة أسئلة تدريب بإجاباتها وتعليلها</li>
+    </ul>
+    <p class="small">الورقة مراجعة، والنصوص الكاملة في كتاب الوزارة.</p>
+  </div>
+</section>
+
+<div class="toc">
+  <p class="h">الورقة فيها</p>
+  <ol>
+    <li>كيف تُسأل الوحدة</li>
+    <li>الدرس الأول: الأفكار الثمانية وزاوية الرؤية</li>
+    <li>الدرس الثاني: الأفكار الأربعة والتدرّج</li>
+    <li>الدرس الثالث: النص الشعري وما يُسأل عنه</li>
+    <li>النحو: الأسماء الخمسة — القاعدة والشروط والأخطاء</li>
+    <li>المفردات اللي بتتسأل</li>
+    <li>ستة أسئلة تدريب بإجاباتها وتعليلها</li>
+  </ol>
+</div>
+
+<section class="unit" style="--c:var(--u1);--cs:var(--u1s);--cl:var(--u1l)">
+<div class="unit-head"><h2>1 · كيف تُسأل الوحدة</h2></div>
+<p>ورقة العربي نصفها اختيار من متعدد ونصفها مقالي، والأسئلة من الكتاب المدرسي نفسه. وأربع حاجات بتتكرر في أسئلة الوحدة دي:</p>
+<div class="keep"><table>
+<tr><th>نوع السؤال</th><th>إيه اللي بيتقاس فيه</th></tr>
+<tr><td>المفردات ومضادها</td><td>المضاد هو الأصعب، لأن الفخ دايمًا يحطّ مرادف مكان المضاد.</td></tr>
+<tr><td>ترتيب الأفكار</td><td>كل نص مبني على تسلسل، والتسلسل نفسه بيتسأل: «ثم يليها مباشرةً…».</td></tr>
+<tr><td>زاوية الرؤية ونوع الخطاب</td><td>الدرس الأول والثاني فيهم نفس القيمة بعدستين مختلفتين، والامتحان بيختبر التفرقة.</td></tr>
+<tr><td>الصور والموسيقى</td><td>في النص الشعري بس: الصورة الفنية، والعاطفة، والموسيقى.</td></tr>
+</table></div>
+</section>
+
+<section class="unit" style="--c:var(--u2);--cs:var(--u2s);--cl:var(--u2l)">
+<div class="unit-head"><h2>2 · الدرس الأول: العلم بين القانون والضمير</h2></div>
+<p>نص معلوماتي حِجاجي. بنيته ثمانية عناوين، وترتيبها هو اللي بيحلّ أسئلة التسلسل والبناء المنطقي:</p>
+<table>
+<tr><th>#</th><th>العنوان</th><th>مضمونه</th></tr>
+<tr><td>1</td><td>قوة غير مسبوقة</td><td>ما عرف الإنسان قوة تُضاهي قوة العلم، وفي العصر الحديث تضاعفت على نحو غير مسبوق.</td></tr>
+<tr><td>2</td><td>سؤال أخلاقي</td><td>هل كل ما يستطيع العلم فعله ينبغي أن يُفعَل؟ القدرة لا تعني الإباحة.</td></tr>
+<tr><td>3</td><td>وجهان للقوة</td><td>منافع (الطب · الطاقة · الذكاء الاصطناعي) مقابل مخاطر في التقنيات نفسها.</td></tr>
+<tr><td>4</td><td>أخلاقيات البحث العلمي</td><td>الأمانة والنزاهة واحترام الإنسان وعدم التلاعب بالنتائج.</td></tr>
+<tr><td>5</td><td>أخلاقيات التقدم التكنولوجي</td><td>اتساع المفهوم ليشمل البيئة والعدالة الاجتماعية وحقوق الأفراد.</td></tr>
+<tr><td>6</td><td>القانون أم الضمير؟</td><td>عرض الرأي المخالف ثم تقييده: القانون إطار خارجي لا يراقب النوايا.</td></tr>
+<tr><td>7</td><td>علاقة تكامل</td><td>تكامل لا تعارض — القانون الحد الأدنى، والضمير ما هو أسمى.</td></tr>
+<tr><td>8</td><td>التحدي الحقيقي</td><td>ليس إنتاج مزيد من الاكتشافات، بل تربية وعي علمي وأخلاقي معًا.</td></tr>
+</table>
+<p><b>زاوية الرؤية:</b> أخلاقية قانونية. الكاتب ما بيشرحش العلم نفسه — مافيش في النص معادلة ولا تفصيل تقني — هو بيسأل عن حدود استخدامه وبيوازن بين ضابطين: القانون والضمير.</p>
+<p><b>الفكرة الرئيسة في جملة:</b> قيمة العلم لا تُقاس بقدرته على الإنجاز وحدها، بل بمدى خضوعه لميزان الضمير والمسئولية.</p>
+<p><b>نموذج الفقرة الحِجاجية</b> اللي الكتاب بيعلّمهولك — ولاحظ إنه نفس ترتيب النص: عرض الواقع ⟸ طرح سؤال ⟸ أمثلة على الوجهين ⟸ عرض الرأي المخالف وتقييده ⟸ الحل.</p>
+</section>
+
+<section class="unit" style="--c:var(--u3);--cs:var(--u3s);--cl:var(--u3l)">
+<div class="unit-head"><h2>3 · الدرس الثاني: الخلق جوهر الفضيلة</h2></div>
+<p>نص أخلاقي وِجداني، وأربع أفكار بترتيبها:</p>
+<div class="keep"><table>
+<tr><th>#</th><th>الفكرة</th><th>مضمونها</th></tr>
+<tr><td>1</td><td>الخُلق مسئولية داخلية</td><td>الخُلق شعور المرء بأنه مسئول أمام ضميره، وأربعة معايير: الكريم · العفيف · الصادق · الرحيم.</td></tr>
+<tr><td>2</td><td>الضمير قبل الخوف</td><td>رفض أن يكون الزاجر خوفًا من العقاب أو من قانون الدولة؛ الضمير هو القائد والمَنار.</td></tr>
+<tr><td>3</td><td>صور حية للخُلق</td><td>الدمعة (رحمة) · العَرَق (حياء) · الصرخة (شجاعة).</td></tr>
+<tr><td>4</td><td>جوهر الفضيلة</td><td>القاعدة الجامعة: أداء الواجب لذاته، والفضيلة خالصة بلا طمع ولا خوف ولا مَحمَدة ولا مَذَمَّة.</td></tr>
+</table></div>
+<p><b>التدرّج:</b> تعريف ⟸ نفي البديل ⟸ تصوير ⟸ تقرير. وده سؤال مباشر في «هيا نحلل».</p>
+<p><b>الفرق عن الدرس الأول:</b> القيمة واحدة تقريبًا، لكن الزاوية هنا وِجدانية (الضمير من الداخل) وهناك أخلاقية قانونية (الضمير في مواجهة القانون).</p>
+</section>
+
+<section class="unit" style="--c:var(--u4);--cs:var(--u4s);--cl:var(--u4l)">
+<div class="unit-head"><h2>4 · الدرس الثالث: العلم نور — نص شعري</h2></div>
+<p>قصيدة في نفس الوحدة، في الكتاب من صفحة 41. النص الشعري بيتسأل بأربع طرق، وهي مختلفة عن أسئلة النثر:</p>
+<div class="keep"><table>
+<tr><th>اللي بيتسأل</th><th>إزاي تجاوب</th></tr>
+<tr><td>الصورة الفنية</td><td>حدّد المشبَّه والمشبَّه به، وبعدين قل هي تشبيه ولا استعارة ولا كناية، وليه.</td></tr>
+<tr><td>العاطفة</td><td>عاطفة إيجابية (اعتزاز · إعجاب · أمل) وحدّد البيت اللي بيدل عليها.</td></tr>
+<tr><td>الموسيقى</td><td>الوزن والقافية، والتكرار، والجناس — والصدق الفني.</td></tr>
+<tr><td>الفكرة</td><td>الفكرة العامة، وعلاقتها بعنوان الوحدة «العلم والضمير».</td></tr>
+</table></div>
+<p class="small">أبيات القصيدة في كتابك، وما بنعيدش نشرها هنا. الورقة دي بتقولك إزاي تتسأل، مش بديل عن قراءة النص.</p>
+</section>
+
+<section class="unit" style="--c:var(--uq);--cs:var(--uqs);--cl:var(--uql)">
+<div class="unit-head"><h2>5 · النحو: الأسماء الخمسة</h2></div>
+<p>الكتاب بيوزّعها على ثلاث محطات في نفس الوحدة: قاعدة (ص 21)، تابع (ص 37)، تطبيق (ص 50).</p>
+<p><b>هي:</b> أبٌ · أخٌ · حمٌ · فو · ذو (بمعنى صاحب). «فو» معناها الفم، و«حم» قريب الزوج. وأشهر غلط إن الطالب يفتكر «وجه» منها — اللي منها «فو» مش «وجه».</p>
+<div class="keep"><table>
+<tr><th>الحالة</th><th>العلامة</th><th>مثال</th></tr>
+<tr><td>رفع</td><td>الواو</td><td>حضَرَ أبو الباحثِ</td></tr>
+<tr><td>نصب</td><td>الألف</td><td>رأيتُ أخا الباحثِ</td></tr>
+<tr><td>جر</td><td>الياء</td><td>مررتُ بـذي عِلمٍ</td></tr>
+</table></div>
+<p>احفظها بالترتيب و · ا · ي — رفع ونصب وجر.</p>
+<table>
+<tr><th>الشرط</th><th>لو اتخالف يحصل إيه؟</th></tr>
+<tr><td>1) أن تكون مفردة (مش مثنى ولا جمع)</td><td>المثنى بيتعرب إعراب المثنى، والجمع إعراب جمعه.</td></tr>
+<tr><td>2) أن تكون مكبَّرة (غير مصغَّرة)</td><td>«أُبَيّ» بتتعرب بالحركات.</td></tr>
+<tr><td>3) أن تكون مضافة</td><td>لو مقطوعة عن الإضافة بتتعرب بالحركات.</td></tr>
+<tr><td>4) أن تُضاف لغير ياء المتكلم</td><td>«أخي» بتتعرب بحركة مقدَّرة — وده أشهر فخ في الدرس.</td></tr>
+<tr><td>5) خلوّ «فو» من الميم</td><td>«فم» بتتعرب بالحركات.</td></tr>
+<tr><td>6) أن تكون «ذو» بمعنى صاحب</td><td>«ذو» الموصولة (بمعنى الذي) مبنية.</td></tr>
+</table>
+<p><b>الأخطاء الشائعة:</b> إعراب «أخي» بالياء (الصواب: كسرة مقدَّرة لأنها مضافة لياء المتكلم) · عدّ «وجه» من الأسماء الخمسة · إعراب «فم» بالحروف · ظنّ إن أي كلمة مضافة تتعرب بالحروف — الإضافة شرط مش سبب · إعراب «أغزرُنا» بالواو (اسم تفضيل مضاف لضمير، بيتعرب بالحركات).</p>
+<p><b>تدريب محلول:</b> «إنَّ أبا الباحثِ حريصٌ على الأمانة» — «أبا»: اسم «إنَّ» منصوب، وعلامة نصبه الألف لأنه من الأسماء الخمسة، وهو مضاف، و«الباحثِ» مضاف إليه مجرور بالكسرة.</p>
+<p><b>وتدريب الفخ:</b> «استمعتُ إلى أخي باهتمام» — «أخي» من الأسماء الخمسة فعلًا، لكنها مضافة لياء المتكلم، فبتتعرب بكسرة مقدَّرة مش بالياء.</p>
+</section>
+
+<section class="unit" style="--c:var(--ue);--cs:var(--ues);--cl:var(--uel)">
+<div class="unit-head"><h2>6 · المفردات اللي بتتسأل</h2></div>
+<table>
+<tr><th>الكلمة</th><th>معناها</th><th>مضادها</th></tr>
+<tr><td>النزاهة</td><td>الأمانة والصِّدق</td><td>الفساد</td></tr>
+<tr><td>الانحراف</td><td>المَيْل عن الطريق الصحيح</td><td>الاستقامة</td></tr>
+<tr><td>تُضاهي</td><td>تُساوي أو تُماثِل</td><td>تختلف</td></tr>
+<tr><td>مُباحًا</td><td>مسموحًا به</td><td>ممنوعًا</td></tr>
+<tr><td>مَحمَدة</td><td>طلب الحمد والثناء من الناس</td><td>—</td></tr>
+<tr><td>مَذَمَّة</td><td>ما يُوجب الذمّ</td><td>—</td></tr>
+</table>
+<p class="small">الفخ في أسئلة الأضداد إن الاختيار الغلط بيكون مرادف مش مضاد — زي «مُتاح» مع «مُباح».</p>
+</section>
+
+<section class="unit" style="--c:var(--u1);--cs:var(--u1s);--cl:var(--u1l)">
+<div class="unit-head"><h2>7 · ستة أسئلة تدريب</h2></div>
+<p>اختار قبل ما تقرا الإجابة — التصحيح بعد الاختيار بيثبت أضعاف القراءة.</p>
+<ol>
+<li><b>الفكرة الرئيسة لنص «العلم بين القانون والضمير»:</b> (أ) العلم خطر بطبيعته (ب) قيمة العلم تتحدد بمدى خضوعه لميزان الضمير والمسئولية (ج) القانون وحده يكفي (د) التكنولوجيا أخطر من العلم القديم.<br><span class="small">الصواب (ب). «العلم خطر بطبيعته» يناقض النص — الكاتب بيقول «هذه الأمثلة لا تُدين العِلم في ذاته». و«القانون وحده يكفي» رأي مخالف قيَّده ولم يتبنَّه.</span></li>
+<li><b>زاوية الرؤية في نفس النص:</b> (أ) علمية بحتة (ب) اقتصادية (ج) أخلاقية قانونية (د) تاريخية.<br><span class="small">الصواب (ج). مافيش معادلة ولا تفصيل تقني في النص؛ السؤال عن حدود الاستخدام والتوازن بين القانون والضمير.</span></li>
+<li><b>العلاقة بين القانون والضمير عند الكاتب:</b> (أ) تطابق تام (ب) انفصال (ج) تعارض وتنافُس (د) تكامل.<br><span class="small">الصواب (د). الفكرة السابعة بالنص: تكامل لا تعارض؛ والقانون إطار خارجي لا يراقب النوايا، فهو ضروري وغير كافٍ.</span></li>
+<li><b>مضاد «النزاهة»:</b> (أ) الفساد (ب) الانحراف (ج) الإهمال (د) الجهل.<br><span class="small">الصواب (أ). الانحراف قريبة في الجوّ بعيدة في الضبط، ومضادها الاستقامة.</span></li>
+<li><b>معنى «تُضاهي»:</b> (أ) تُخالِف (ب) تُساوي أو تُماثِل (ج) تَسبِق (د) تَضعُف.<br><span class="small">الصواب (ب). والسياق بيساعد: «لم يعرف الإنسان قوة تُضاهي قوة العِلم».</span></li>
+<li><b>ترتيب أفكار النص يبدأ بـ«قوة غير مسبوقة» ثم يليها مباشرةً:</b> (أ) أخلاقيات البحث العلمي (ب) التحدي الحقيقي (ج) وجهان للقوة (د) سؤال أخلاقي.<br><span class="small">الصواب (د). الترتيب: قوة غير مسبوقة ⟸ سؤال أخلاقي ⟸ وجهان للقوة ⟸ أخلاقيات البحث ⟸ أخلاقيات التقدم ⟸ القانون أم الضمير ⟸ تكامل ⟸ التحدي الحقيقي.</span></li>
+</ol>
+</section>
+
+<hr>
+<p class="small">المصدر: كتاب اللغة العربية — الصف الثاني بكالوريا، الجزء الأول (وزارة التربية والتعليم والتعليم الفني، 2026)، الوحدة الأولى «العلم والضمير»، من صفحة 8 إلى 50. العناوين وترتيب الأفكار والشروط النحوية من الكتاب؛ والصياغة والجداول من إعداد المساعد. أبيات القصيدة ونصوص الدروس في كتابك، والورقة دي مراجعة مش بديل عن النص.</p>
+</section>
+
+<section class="dlcard dlcard-end" aria-label="تحميل الملف"><p class="dlcard-lead">وصلت لآخر الورقة — خد الملف معاك</p><a href="arabic-u1.pdf" download><span class="dlcard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg></span><span class="dlcard-tx"><b>تحميل الورقة PDF</b><small>الوحدة الأولى كاملة · جاهز للتابلت أو الطبع</small></span></a></section>
+</main>
+</body>
+</html>
