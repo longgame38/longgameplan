@@ -160,8 +160,19 @@ app.get('/api/health', async (req, res) => {
 app.get('/api/models', async (req, res) => {
   try { res.json(await listModels(req.query.provider || 'all')); } catch (e) { res.status(500).json({ error: String(e.message) }); }
 });
+async function isPermanent(req) {
+  try {
+    const s = A.sessionOf(req);
+    if (!s) return false;
+    const all = await A.store.all();
+    const rec = all.find(c => c.id === s.id);
+    return !!(rec && rec.permanent && rec.active);
+  } catch (e) { return false; }
+}
+
 app.get('/api/quota', async (req, res) => {
   const used = await usedToday(identity(req));
+  if (await isPermanent(req)) return res.json({ used, left: null, cap: null, unlimited: true });
   res.json({ used, left: Math.max(0, CAP - used), cap: CAP });
 });
 app.post('/api/ask', async (req, res) => {
@@ -174,8 +185,9 @@ app.post('/api/ask', async (req, res) => {
   let conv = id ? convs.get(id) : null;
   if (conv && conv.key !== key) conv = null;
   if (!conv) {
+    const unlimited = await isPermanent(req);
     const usedNow = await usedToday(key);
-    if (usedNow >= CAP) return res.status(429).json({ error: 'limit', message: 'خلصت مسموحك النهارده. بيتجدد بكرة الصبح.', used: usedNow, cap: CAP });
+    if (!unlimited && usedNow >= CAP) return res.status(429).json({ error: 'limit', message: 'خلصت مسموحك النهارده. بيتجدد بكرة الصبح.', used: usedNow, cap: CAP });
     id = newId(); conv = { key, day: dayKey(), turns: [], last: Date.now() }; convs.set(id, conv);
   } else if (conv.turns.length >= MAX_TURNS * 2) {
     return res.status(429).json({ error: 'long', message: 'المحادثة دي طوّلت. ابدأ مسألة جديدة.', cap: CAP, left: Math.max(0, CAP - await usedToday(key)) });
