@@ -1,0 +1,127 @@
+// Ordered fallback Gemini -> Groq -> OpenRouter, with conversation history support.
+'use strict';
+const KEY = {
+  gemini: process.env.GEMINI_API_KEY,
+  groq: process.env.GROQ_API_KEY,
+  openrouter: process.env.OPENROUTER_API_KEY
+};
+const ORDER = ['gemini', 'groq', 'openrouter'];
+
+const SYS = [
+  'أنت مدرّس تانية بكالوريا في مصر (مسار الهندسة وعلوم الحاسب). بترد على الطالب بالعامية المصرية البسيطة.',
+  'لو الطالب بعت صورة سؤال: اقرا السؤال من الصورة، حلّه مرتين بشكل مستقل، وقارن. لو النتيجة كود، اكتب الكود وتأكد إنه بيشتغل.',
+  'لو الطالب بيسأل سؤال متابعة (ليه؟ / لو الرقم اتغير؟ / طريقة تانية)، استخدم نفس المسألة اللي فوق وكمل عليها من غير ما تعيد من الأول.',
+  'رجّع JSON فقط بالشكل ده: {"answer": "...", "steps": ["..."], "confidence": 0..1}',
+  'answer: الإجابة النهائية قصيرة وواضحة. steps: خطوات الحل واحدة واحدة. confidence: رقم من 0 لـ 1.'
+].join('\n');
+
+function imgPart(dataUrl) {
+  const m = /^data:(image\/[a-z+]+);base64,(.+)$/i.exec(dataUrl || '');
+  return m ? { mime: m[1], b64: m[2] } : { mime: 'image/jpeg', b64: String(dataUrl || '').replace(/^data:[^,]*,/, '') };
+}
+
+function parseJson(text) {
+  const m = /\{[\s\S]*\}/.exec(text || '');
+  if (!m) return null;
+  try { return JSON.parse(m[0]); } catch (e) { return null; }
+}
+
+function historyText(history) {
+  if (!Array.isArray(history) || !history.length) return '';
+  return history.map(function (t) {
+    const who = t.role === 'user' ? 'الطالب' : 'المدرّس';
+    return who + ': ' + String(t.text || '').slice(0, 1200);
+  }).join('\n');
+}
+
+function userText(input) {
+  const h = historyText(input.history);
+  const q = input.text ? 'سؤال الطالب: ' + String(input.text).slice(0, 2000) : 'حل السؤال اللي في الصورة.';
+  return (h ? 'المحادثة لحد دلوقتي:\n' + h + '\n\n' : '') + q;
+}
+
+function classify(name, status) {
+  if (status === 429) return Object.assign(new Error(name + ' exhausted'), { kind: 'exhausted' });
+  if (status === 401 || status === 403) return Object.assign(new Error(name + ' invalid'), { kind: 'invalid' });
+  return new Error(name + ' ' + status);
+}
+
+async function askGemini(input) {
+  const parts = [{ text: SYS + '\n\n' + userText(input) }];
+  if (input.image) { const p = imgPart(input.image); parts.push({ inline_data: { mime_type: p.mime, data: p.b64 } }); }
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + KEY.gemini;
+  const r = await fetch(url, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 1400 } })
+  });
+  if (!r.ok) throw classify('gemini', r.status);
+  const j = await r.json();
+  return (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || [])
+    .map(function (p) { return p.text || ''; }).join('');
+}
+
+async function askGroq(input) {
+  const content = [{ type: 'text', text: SYS + '\n\n' + userText(input) }];
+  if (input.image) { const p = imgPart(input.image); content.push({ type: 'image_url', image_url: { url: 'data:' + p.mime + ';base64,' + p.b64 } }); }
+  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.groq },
+    body: JSON.stringify({ model: 'meta-llama/llama-4-scout-17b-16e-instruct', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+  });
+  if (!r.ok) throw classify('groq', r.status);
+  const j = await r.json();
+  return (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+}
+
+async function askOpenRouter(input) {
+  const content = [{ type: 'text', text: SYS + '\n\n' + userText(input) }];
+  if (input.image) { const p = imgPart(input.image); content.push({ type: 'image_url', image_url: { url: 'data:' + p.mime + ';base64,' + p.b64 } }); }
+  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.openrouter },
+    body: JSON.stringify({ model: 'google/gemma-3-27b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+  });
+  if (!r.ok) throw classify('openrouter', r.status);
+  const j = await r.json();
+  return (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+}
+
+const CALL = { gemini: askGemini, groq: askGroq, openrouter: askOpenRouter };
+
+async function solveWithFallback(input) {
+  const errors = [];
+  for (const name of ORDER) {
+    if (!KEY[name]) { errors.push(name + ': missing'); continue; }
+    try {
+      const raw = await CALL[name](input);
+      const parsed = parseJson(raw);
+      if (!parsed) throw new Error(name + ': unparseable answer');
+      return {
+        answer: parsed.answer || '',
+        steps: Array.isArray(parsed.steps) ? parsed.steps : [],
+        confidence: typeof parsed.confidence === 'number' ? parsed.confidence : null,
+        provider: name
+      };
+    } catch (e) {
+      errors.push(name + ': ' + e.message);
+    }
+  }
+  throw new Error('all providers failed: ' + errors.join(' | '));
+}
+
+async function providerHealth() {
+  const out = {};
+  for (const name of ORDER) {
+    if (!KEY[name]) { out[name] = 'missing'; continue; }
+    try {
+      let r;
+      if (name === 'gemini') r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + KEY[name]);
+      else if (name === 'groq') r = await fetch('https://api.groq.com/openai/v1/models', { headers: { authorization: 'Bearer ' + KEY[name] } });
+      else r = await fetch('https://openrouter.ai/api/v1/key', { headers: { authorization: 'Bearer ' + KEY[name] } });
+      out[name] = r.ok ? 'live' : (r.status === 429 ? 'exhausted' : ((r.status === 401 || r.status === 403) ? 'invalid' : 'error ' + r.status));
+    } catch (e) { out[name] = 'unreachable'; }
+  }
+  return out;
+}
+
+module.exports = { solveWithFallback, providerHealth, ORDER };
