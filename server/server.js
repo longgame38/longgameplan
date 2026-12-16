@@ -47,10 +47,15 @@ app.post('/api/login', async (req, res) => {
     if (!rec || !rec.active) {
       return res.status(401).json({ error: 'bad_code', message: 'الكود ده مش شغال. اتأكد منه أو كلّم مستر عمر.' });
     }
-    const c = A.mint(A.COOKIE, { id: rec.id, label: rec.label || '' }, 30);
+    if (A.isExpired(rec)) {
+      return res.status(401).json({ error: 'expired', message: 'الشهر بتاع الكود ده خلص. كلّم مستر عمر يجددلك كود جديد.' });
+    }
+    const started = await A.startMonth(rec);
+    const left = A.daysLeft(started);
+    const c = A.mint(A.COOKIE, { id: rec.id, label: rec.label || '' }, Math.max(1, left));
     A.setCookie(res, c);
     A.touch(rec.id);
-    res.json({ ok: true, next: safeNext(req.body && req.body.next) });
+    res.json({ ok: true, next: safeNext(req.body && req.body.next), days_left: left });
   } catch (e) {
     res.status(500).json({ error: 'store', message: 'في مشكلة مؤقتة. جرّب تاني.' });
   }
@@ -73,7 +78,20 @@ app.use(async (req, res, next) => {
   if (req.path === '/admin' || req.path.startsWith('/api/admin')) return res.redirect('/welcome');
 
   const s = A.sessionOf(req);
-  if (s && await A.codeStillActive(s)) return next();
+  if (s) {
+    const st = await A.codeState(s);
+    if (st === 'ok') return next();
+    if (st === 'expired') {
+      if (req.path.startsWith('/api/')) return res.status(401).json({ error: 'expired', message: 'الشهر بتاع الكود ده خلص. كلّم مستر عمر يجددلك كود جديد.' });
+      A.clearCookie(res, A.COOKIE);
+      return res.redirect('/welcome?expired=1');
+    }
+    if (st === 'inactive') {
+      if (req.path.startsWith('/api/')) return res.status(401).json({ error: 'inactive', message: 'الكود ده متوقف. كلّم مستر عمر.' });
+      A.clearCookie(res, A.COOKIE);
+      return res.redirect('/welcome?blocked=1');
+    }
+  }
   if (req.path.startsWith('/api/')) return res.status(401).json({ error: 'locked', message: 'لازم كود الدخول الأول.' });
   return res.redirect('/welcome?next=' + encodeURIComponent(req.originalUrl));
 });
@@ -90,6 +108,10 @@ app.get('/api/admin/codes', async (req, res) => {
       codes: all.map(c => ({
         id: c.id, code: c.code, label: c.label, active: !!c.active,
         created_at: c.created_at, last_used_at: c.last_used_at,
+        first_used_at: c.first_used_at || null,
+        expires_at: A.expiresAt(c) ? A.expiresAt(c).toISOString() : null,
+        days_left: A.daysLeft(c),
+        state: !c.active ? 'blocked' : (A.isExpired(c) ? 'expired' : (c.first_used_at ? 'running' : 'unused')),
         link: base + '/welcome?code=' + encodeURIComponent(c.code)
       }))
     });
