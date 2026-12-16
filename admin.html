@@ -118,6 +118,22 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
     try{ var d=new Date(iso); return 'آخر دخول '+d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); }
     catch(e){ return 'آخر دخول '+iso; }
   }
+  function endText(c){
+    if(!c.active) return 'موقوف';
+    if(c.state==='expired') return 'الشهر خلص — محتاج كود جديد';
+    if(c.expires_at){
+      var d=new Date(c.expires_at);
+      var day=d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+      return 'باقي '+c.days_left+' يوم · بينتهي '+day;
+    }
+    return 'العد يبدأ أول دخول';
+  }
+  function stateText(c){
+    if(!c.active) return 'موقوف';
+    if(c.state==='expired') return 'خلص';
+    if(c.state==='unused') return 'لسه ما دخلش';
+    return 'شغال';
+  }
   function render(data){
     last=data;
     if(!data.codes.length){ list.innerHTML='<div class="empty">مفيش حد لسه. اكتب اسم فوق واضغط «أضف حد».</div>'; return; }
@@ -125,11 +141,11 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
     data.codes.forEach(function(c){
       var it=document.createElement('div'); it.className='item';
       it.innerHTML =
-        '<div class="who2"><b>'+esc(c.label)+'</b><span>'+esc(when(c.last_used_at))+'</span></div>'+
+        '<div class="who2"><b>'+esc(c.label)+'</b><span>'+esc(when(c.last_used_at))+'</span><span class="exp">'+esc(endText(c))+'</span></div>'+
         '<span class="code">'+esc(c.code)+'</span>'+
         '<button class="copy" data-copy="'+esc(c.code)+'" data-msg="الكود اتنسخ">الكود</button>'+
         '<button class="copy" data-copy="'+esc(c.link)+'" data-msg="اللينك اتنسخ">اللينك</button>'+
-        '<span class="state'+(c.active?'':' off')+'">'+(c.active?'شغال':'موقوف')+'</span>'+
+        '<span class="state'+((c.active && c.state!=='expired')?'':' off')+'">'+esc(stateText(c))+'</span>'+
         '<span class="sw"><input type="checkbox" '+(c.active?'checked':'')+' data-id="'+esc(c.id)+'" aria-label="اقفل أو افتح كود '+esc(c.label)+'"><i></i></span>';
       list.appendChild(it);
     });
