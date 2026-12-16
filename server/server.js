@@ -23,8 +23,9 @@ const convs = new Map();
 const dayKey = () => new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
 function identity(req) {
   const device = String(req.get('x-device') || '').slice(0, 64);
-  const ip = String(req.ip || req.socket.remoteAddress || '');
-  return crypto.createHash('sha256').update(ip + '|' + device).digest('hex').slice(0, 32);
+  const s = A.sessionOf(req);
+  const base = (s && s.id) ? ('code:' + s.id) : ('ip:' + String(req.ip || req.socket.remoteAddress || ''));
+  return crypto.createHash('sha256').update(base + '|' + device).digest('hex').slice(0, 32);
 }
 async function usedToday(key) {
   try { return await A.usage.get(key, dayKey()); }
