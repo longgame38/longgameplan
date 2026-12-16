@@ -75,7 +75,7 @@ function newCode() {
 function normalise(code) {
   return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
-async function createCode(label) {
+async function createCode(label, permanent) {
   const rec = {
     id: crypto.randomBytes(9).toString('hex'),
     code: newCode(),
@@ -83,7 +83,8 @@ async function createCode(label) {
     active: true,
     created_at: new Date().toISOString(),
     last_used_at: null,
-    first_used_at: null
+    first_used_at: null,
+    permanent: !!permanent
   };
   return store.add(rec);
 }
@@ -100,6 +101,7 @@ async function touch(id) {
 /* ---------------- code lifetime: one month from first successful login ---------------- */
 const VALID_DAYS = Number(process.env.CODE_VALID_DAYS || 30);
 function expiresAt(rec) {
+  if (rec && rec.permanent) return null;
   if (!rec || !rec.first_used_at) return null;
   const t = new Date(rec.first_used_at).getTime();
   if (isNaN(t)) return null;
@@ -110,6 +112,7 @@ function isExpired(rec) {
   return !!(e && e.getTime() <= Date.now());
 }
 function daysLeft(rec) {
+  if (rec && rec.permanent) return null;
   const e = expiresAt(rec);
   if (!e) return VALID_DAYS;
   return Math.max(0, Math.ceil((e.getTime() - Date.now()) / 864e5));
