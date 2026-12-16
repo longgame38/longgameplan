@@ -28,7 +28,9 @@ function fileStore() {
     },
     async remove(id) {
       const db = read(); db.codes = db.codes.filter(x => x.id !== id); write(db); return true;
-    }
+    },
+    async softDelete(id) { return this.patch(id, { deleted_at: new Date().toISOString() }); },
+    async restore(id) { return this.patch(id, { deleted_at: null }); }
   };
 }
 
@@ -58,6 +60,16 @@ function supabaseStore() {
       const r = await fetch(url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: h });
       if (!r.ok) throw new Error('supabase delete ' + r.status);
       return true;
+    },
+    async softDelete(id) {
+      const r = await fetch(url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: Object.assign({ prefer: 'return=representation' }, h), body: JSON.stringify({ deleted_at: new Date().toISOString() }) });
+      if (!r.ok) throw new Error('supabase soft delete ' + r.status);
+      return (await r.json())[0] || null;
+    },
+    async restore(id) {
+      const r = await fetch(url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: Object.assign({ prefer: 'return=representation' }, h), body: JSON.stringify({ deleted_at: null }) });
+      if (!r.ok) throw new Error('supabase restore ' + r.status);
+      return (await r.json())[0] || null;
     }
   };
 }
@@ -179,6 +191,7 @@ async function codeState(session) {
   const all = await store.all();
   const rec = all.find(c => c.id === session.id);
   if (!rec) return 'none';
+  if (rec.deleted_at) return 'deleted';
   if (!rec.active) return 'inactive';
   if (isExpired(rec)) return 'expired';
   return 'ok';
@@ -187,6 +200,33 @@ async function codeStillActive(session) {
   return (await codeState(session)) === 'ok';
 }
 
+
+/* ---------------- audit trail: every change to a code ---------------- */
+function audit(event, rec, note) {
+  const row = {
+    code_id: rec && rec.id ? rec.id : null,
+    code: rec && rec.code ? rec.code : null,
+    label: rec && rec.label ? rec.label : null,
+    event: String(event || '').slice(0, 40),
+    note: note ? String(note).slice(0, 200) : null,
+    at: new Date().toISOString()
+  };
+  try {
+    if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) {
+      const url = process.env.SUPABASE_URL.replace(/\/$/, '');
+      const key = process.env.SUPABASE_SERVICE_KEY;
+      fetch(url + '/rest/v1/code_events', {
+        method: 'POST',
+        headers: { apikey: key, authorization: 'Bearer ' + key, 'content-type': 'application/json' },
+        body: JSON.stringify(row)
+      }).catch(() => {});
+    } else {
+      const p = path.join(DATA, 'code_events.jsonl');
+      fs.mkdirSync(DATA, { recursive: true });
+      fs.appendFile(p, JSON.stringify(row) + '\n', () => {});
+    }
+  } catch (e) { /* auditing never breaks the request */ }
+}
 
 /* ---------------- daily usage (survives restarts) ---------------- */
 function supabaseUsage() {
@@ -240,4 +280,4 @@ function fileUsage() {
 
 const usage = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseUsage() : fileUsage();
 
-module.exports = { store, usage, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, codeState, expiresAt, isExpired, daysLeft, startMonth, VALID_DAYS, COOKIE, ADMIN_COOKIE, normalise };
+module.exports = { store, usage, audit, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, codeState, expiresAt, isExpired, daysLeft, startMonth, VALID_DAYS, COOKIE, ADMIN_COOKIE, normalise };
