@@ -266,6 +266,44 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 .hub-chips li{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.30)}
 }
 </style>
+<style id="sol-nav">
+.sol-band{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:26px 28px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+@media (max-width:700px){.sol-band{grid-template-columns:1fr;gap:18px;padding:22px 20px}}
+.sol-band h3{margin:0 0 8px;font-family:var(--v-sans);font-size:19px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-band p{margin:0;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:62ch}
+.sol-band-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.sol-band-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+  background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 11px}
+.sol-hub{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:24px 26px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c;margin:22px 0 0}
+@media (max-width:700px){.sol-hub{grid-template-columns:1fr;gap:16px;padding:20px 18px}}
+.sol-hub h3{margin:0 0 7px;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-hub p{margin:0;font-size:14px;line-height:1.85;color:var(--v-ink2);max-width:58ch}
+</style>
+<style id="safari-fix">
+.stats-row,.stat,.doc-card,.subj-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{
+  background-color:#fffdf8!important;color:#221f1b!important}
+.stats-row,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{background-image:none!important}
+.stat-n{color:#0e4f4a!important}
+.stat-l{color:#6b6357!important}
+.doc-k,.sol-tag{color:#0e4f4a!important}
+.doc-t,.sol-t,.sol-hub h3,.sol-band h3,.hub-empty h2,.empty-card h2{color:#221f1b!important}
+.doc-s,.subj-desc,.sol-m,.sol-hub p,.sol-band p,.hub-empty p,.empty-card p{color:#5f574c!important}
+.subj-band{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#0e4f4a)!important}
+.subj-card.is-empty .subj-band{background-image:linear-gradient(150deg,#6d6659,#5c564b)!important;background-color:#6d6659!important}
+.hub-hero{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#3b3550)!important}
+.hub-hero h1,.hub-hero .hub-sub,.hub-hero .hub-kicker,.subj-name,.subj-meta{color:#fff!important}
+.hub-chips li,.hero-micro li{color:#fff!important}
+/* the signature stays gold everywhere: hero, subject pages, footer */
+.sign-name,.sign--light .sign-name{color:#f6dfae!important}
+.sign--light .sign-note{color:#9fd0c8!important}
+.sign-rule,.sign--light .sign-rule{background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))!important}
+.sign-mark,.sign--light .sign-mark{color:#0e4f4a!important;background:linear-gradient(160deg,#f8e3b4,#c9a15c)!important}
+.foot-logo{color:#f4d79a!important}
+</style>
 </head>
 <body>
 <p class="crumb"><a href="../">→ الجدول</a></p>
@@ -281,6 +319,12 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 <div class="sec-head"><span class="sec-k">الملفات</span><h2 class="sec-h">اللي متاح في القسم ده</h2></div>
 <div class="hub-empty" style="--c:#24557f"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2.5h6.5A1.5 1.5 0 0 1 20 8v10.5A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5Z"/><path d="M8 12h8M8 15.5h5"/></svg></span><p>القسم مبني بنفس تصميم الموقع ومستني الملفات. أول ما تنزل هتلاقي هنا صفحة لكل ملف وزرار تحميل PDF، بنفس شكل قسم البرمجة والتاريخ.</p><p>ارجع للجدول في أي وقت — جلسات المادة موجودة في الخطة اليومية.</p></div>
 
+<!-- SOLNAV:hub --><div class="sol-hub">
+  <div><h3>عندك سؤال في المادة دي؟</h3>
+  <p>صوّر السؤال أو الواجب وابعته على تليجرام، والحل ينزل في أرشيف الحلول بالخطوات وبصورة السؤال الأصلية، وبصفحة تطبعها.</p></div>
+  <a class="btn btn-gold btn-sm" href="../solutions/">افتح الحلول</a>
+</div>
+<!-- /SOLNAV:hub -->
 <section class="closing"><h2>ارجع للخطة وكمّل يومك</h2><p>الملفات دي مذاكرة، لكن الترتيب في الجدول. ارجع للصفحة الرئيسية وشوف جلسات النهارده.</p><div><a class="btn btn-gold" href="../#today">جلسات النهارده</a><a class="btn btn-ghost" href="../">الجدول كامل</a></div></section>
 </div>
 <footer class="site-foot">
@@ -299,10 +343,71 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
       <li><a href="../programming/short/">المراجعة المركزة</a></li>
       <li><a href="../programming/questions/">بنك الأسئلة</a></li>
       <li><a href="../programming/review/">المراجعة الكاملة</a></li>
+      <li><a href="../solutions/">الحلول بالخطوات</a></li>
       <li><a href="../history/sharh/">شرح التاريخ</a></li>
     </ul></div>
   </div>
   <div class="wrap foot-bottom"><p>الترم الأول ٢٠٢٦/٢٠٢٧ · تانية بكالوريا · علاماتك بتتحفظ على جهازك والصفحة شغالة أوفلاين</p></div>
 </footer>
+<style id="motion">
+@media (prefers-reduced-motion: no-preference){
+  html.js-motion .rv{opacity:0;transform:translateY(16px);
+    transition:opacity .55s cubic-bezier(.22,.68,.24,1),transform .55s cubic-bezier(.22,.68,.24,1);
+    transition-delay:var(--rv-d,0ms)}
+  html.js-motion .rv.in{opacity:1;transform:none}
+  .btn,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.rev-card{
+    transition:transform .22s cubic-bezier(.22,.68,.24,1),box-shadow .22s ease,background .18s ease,color .18s ease}
+  .subj-card:hover,.doc-card:hover,.sol-card:hover,.sol-how-card:hover{transform:translateY(-3px);
+    box-shadow:0 22px 48px rgba(0,0,0,.42)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .sp-bar>span{transition:width .7s cubic-bezier(.22,.68,.24,1)}
+  .stat-n.is-counting{opacity:.6}
+}
+@media (prefers-reduced-motion: reduce){
+  html.js-motion .rv{opacity:1!important;transform:none!important}
+}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  d.classList.add('js-motion');
+  var sel='.stats-row,.sec-head,.today-band .today,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-empty,.sol-band,.sol-hub,.closing';
+  var targets=[].slice.call(document.querySelectorAll(sel));
+  targets.forEach(function(el){
+    el.classList.add('rv');
+    var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList&&c.classList.contains('rv');}):[];
+    var i=sibs.indexOf(el); if(i<0) i=0;
+    el.style.setProperty('--rv-d', Math.min(i,4)*70+'ms');
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  targets.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); },2500);
+
+  var stats=[].slice.call(document.querySelectorAll('.stats-row .stat-n'));
+  if(stats.length && !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var toAr=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+    var run=function(){
+      stats.forEach(function(el){
+        var m=/(\\d+)/.exec(el.textContent); if(!m) return;
+        var to=parseInt(m[1],10), t0=null, dur=650;
+        el.classList.add('is-counting');
+        var step=function(ts){
+          if(!t0) t0=ts;
+          var p=Math.min(1,(ts-t0)/dur), v=Math.round(to*(1-Math.pow(1-p,3)));
+          el.textContent=String(v);
+          if(p<1){ requestAnimationFrame(step); } else { el.textContent=String(to); el.classList.remove('is-counting'); }
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(); sio.disconnect(); } }); },{threshold:0.3});
+    sio.observe(stats[0].closest('.stats-row'));
+  }
+})();
+</script>
 </body>
 </html>
