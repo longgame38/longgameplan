@@ -4,7 +4,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const path = require('path');
-const { solveWithFallback, providerHealth } = require('./providers');
+const { solveWithFallback, providerHealth, listModels } = require('./providers');
 
 const app = express();
 const ROOT = process.env.SITE_ROOT || path.resolve(__dirname, '..');
@@ -34,6 +34,11 @@ function newId() { return crypto.randomBytes(9).toString('hex'); }
 app.get('/api/health', async function (req, res) {
   try { res.json(await providerHealth()); }
   catch (e) { res.status(500).json({ error: 'health check failed' }); }
+});
+
+app.get('/api/models', async function (req, res) {
+  try { res.json(await listModels(req.query.provider || 'all')); }
+  catch (e) { res.status(500).json({ error: String(e && e.message) }); }
 });
 
 app.get('/api/quota', function (req, res) {
