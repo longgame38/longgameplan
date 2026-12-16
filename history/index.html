@@ -205,6 +205,10 @@ background:#f4efe4;color:var(--c);margin:0 0 14px}
 .hub-empty p{margin:0 auto;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:48ch}
 .hub-empty p+p{margin-top:9px;font-size:12.5px;color:#8b8375}
 .hub-back{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.doc-actions{align-items:center}
+.doc-dl{font-family:var(--v-sans);font-size:12.5px;font-weight:600;color:var(--v-ink3);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--v-ink3) 35%,transparent);padding:2px 1px}
+.doc-dl:hover{color:var(--v-ink);border-bottom-color:currentColor}
+.src-note{margin:26px 0 0;font-size:12px;line-height:1.9;color:#7b7466;border-top:1px solid #e8e1d4;padding-top:14px}
 </style>
 <style id="bg-layer">
 /* ---------- shared background: deep navy, warm glow, paper sheets ---------- */
@@ -313,25 +317,24 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
   <div class="sign sign--light"><span class="sign-mark">EO</span><span class="sign-body"><span class="sign-name">Eng.Omar</span><span class="sign-rule"></span><span class="sign-note">مادة · الترم الأول</span></span></div>
   <h1>التاريخ</h1>
   <p class="hub-sub">شرح التاريخ الوطني للوحدة الأولى والثانية كامل، وورقة الحل لأسئلة كتاب الوزارة (١٣٤ سؤالًا بنموذج إجابة) — كل ملف بصفحة وملف PDF.</p>
-  <ul class="hub-chips"><li>الشرح ٣٤ صفحة</li><li>الحل ٨٣ صفحة</li><li>خرائط ومصطلحات</li></ul>
-</header>
-<div class="stats hub-stats" style="margin-top:22px"><div class="stats-row"><div class="stat"><span class="stat-n">2</span><span class="stat-l">ملف</span></div><div class="stat"><span class="stat-n">117</span><span class="stat-l">صفحة</span></div><div class="stat"><span class="stat-n">PDF</span><span class="stat-l">جاهز للتابلت أو الطبع</span></div></div></div>
+  </header>
+
 <div class="sec-head"><span class="sec-k">الملفات</span><h2 class="sec-h">اللي متاح في القسم ده</h2></div>
 <div class="doc-grid"><article class="doc-card" style="--c:#8a6a2a">
-      <div class="doc-top"><span class="doc-k">الشرح</span><span class="doc-pages">٣٤ صفحة</span></div>
+      <div class="doc-top"><span class="doc-k">الشرح · ٣٤ صفحة</span></div>
       <h2 class="doc-t">الوحدة الأولى والثانية — شرح كامل</h2>
       <p class="doc-s">الوحدتان كاملتين من كتاب الوزارة، مع خريطة التواريخ من ١٧٩٨ إلى ١٩٥٦، والمصطلحات، وصور الشخصيات، وطريقة الإجابة عن كل نوع سؤال.</p>
       <div class="doc-actions">
         <a class="btn btn-primary btn-sm" href="sharh/">افتح الشرح</a>
-        <a class="btn btn-paper btn-sm" href="sharh/history-sharh.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> تحميل PDF</a>
+        <a class="doc-dl" href="sharh/history-sharh.pdf" download>تحميل PDF</a>
       </div>
     </article><article class="doc-card" style="--c:#8a6a2a">
-      <div class="doc-top"><span class="doc-k">الحل</span><span class="doc-pages">٨٣ صفحة</span></div>
+      <div class="doc-top"><span class="doc-k">الحل · ٨٣ صفحة</span></div>
       <h2 class="doc-t">أسئلة كتاب الوزارة بإجاباتها</h2>
       <p class="doc-s">١٣٤ سؤالًا بنموذج إجابة، على الوحدتين الأولى والثانية، مرتبة ورا الدروس — تحل وتصحح لنفسك.</p>
       <div class="doc-actions">
         <a class="btn btn-primary btn-sm" href="hal/">افتح الحل</a>
-        <a class="btn btn-paper btn-sm" href="hal/history-hal.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> تحميل PDF</a>
+        <a class="doc-dl" href="hal/history-hal.pdf" download>تحميل PDF</a>
       </div>
     </article></div>
 
