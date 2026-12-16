@@ -128,6 +128,16 @@ app.post('/api/admin/codes', async (req, res) => {
   } catch (e) { res.status(500).json({ error: String(e.message) }); }
 });
 
+app.post('/api/admin/codes/:id/delete', async (req, res) => {
+  try {
+    const all = await A.store.all();
+    const rec = all.find(c => c.id === req.params.id);
+    if (!rec) return res.status(404).json({ error: 'not_found' });
+    await A.store.remove(rec.id);
+    res.json({ ok: true, id: rec.id, code: rec.code, label: rec.label });
+  } catch (e) { res.status(500).json({ error: String(e.message) }); }
+});
+
 app.post('/api/admin/codes/:id/toggle', async (req, res) => {
   try {
     const all = await A.store.all();
