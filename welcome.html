@@ -82,6 +82,9 @@ padding:11px 13px;font-size:13.5px;line-height:1.8}
       .catch(function(){ b.disabled=false; e.textContent='الشبكة قطعت. جرّب تاني.'; e.classList.add('show'); });
   }
   f.addEventListener('submit',function(ev){ ev.preventDefault(); send(); });
+  var q=new URLSearchParams(location.search);
+  if(q.get('expired')){ e.textContent='الشهر بتاع الكود ده خلص. كلّم مستر عمر يجددلك كود جديد.'; e.classList.add('show'); }
+  else if(q.get('blocked')){ e.textContent='الكود ده متوقف. كلّم مستر عمر.'; e.classList.add('show'); }
   if(pre){ c.value=fmt(pre); send(); }
   else c.focus();
 })();
