@@ -124,4 +124,31 @@ async function providerHealth() {
   return out;
 }
 
-module.exports = { solveWithFallback, providerHealth, ORDER };
+
+async function listModels(name) {
+  const out = { gemini: [], groq: [], openrouter: [] };
+  if (name === 'gemini' || name === 'all') {
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + KEY.gemini + '&pageSize=100');
+      const j = await r.json();
+      out.gemini = (j.models || []).map(function (m) { return m.name; }).filter(function (n) { return /flash|pro/.test(n); });
+    } catch (e) { out.gemini = ['error ' + e.message]; }
+  }
+  if (name === 'groq' || name === 'all') {
+    try {
+      const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { authorization: 'Bearer ' + KEY.groq } });
+      const j = await r.json();
+      out.groq = (j.data || []).map(function (m) { return m.id; });
+    } catch (e) { out.groq = ['error ' + e.message]; }
+  }
+  if (name === 'openrouter' || name === 'all') {
+    try {
+      const r = await fetch('https://openrouter.ai/api/v1/models');
+      const j = await r.json();
+      out.openrouter = (j.data || []).map(function (m) { return m.id; }).filter(function (n) { return /:free$/.test(n); }).slice(0, 40);
+    } catch (e) { out.openrouter = ['error ' + e.message]; }
+  }
+  return out;
+}
+
+module.exports = { solveWithFallback, providerHealth, listModels, ORDER };
