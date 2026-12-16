@@ -44,6 +44,8 @@ color:#241c0d;background:linear-gradient(160deg,#c9a15c,#a8843f);cursor:pointer;
 .who2 b{display:block;font-size:15px;color:var(--ink)}
 .who2 span{display:block;font-size:11.5px;color:var(--ink3);line-height:1.7}
 .who2 .exp{color:var(--gold)}
+.perm{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:13px;color:var(--ink2)}
+.perm input{width:18px;height:18px;accent-color:#0e4f4a}
 .del{border:1px solid #e2c4bd;background:#fdf0ee;color:#8c2f1e;border-radius:9px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .del.armed{background:#8c2f1e;color:#fff;border-color:#8c2f1e}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;letter-spacing:.1em;direction:ltr;
@@ -90,6 +92,7 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
         <input id="nm" type="text" placeholder="مثلاً: يوسف — تانية بكالوريا" autocomplete="off">
         <button class="btn" id="addBtn">أضف حد</button>
       </div>
+      <label class="perm"><input type="checkbox" id="perm"> <span>كود دايم (مش بينتهي)</span></label>
       <div class="newbox" id="newbox">
         <div style="font-size:13px;color:var(--ink2)">الكود بتاع <b id="nbName"></b> — ابعتهوله مع اللينك</div>
         <div class="big" id="nbCode"></div>
@@ -127,6 +130,7 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
   }
   function endText(c){
     if(!c.active) return 'موقوف';
+    if(c.permanent) return 'دايم — مش بينتهي';
     if(c.state==='expired') return 'الشهر خلص — محتاج كود جديد';
     if(c.expires_at){
       var d=new Date(c.expires_at);
@@ -137,6 +141,7 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
   }
   function stateText(c){
     if(!c.active) return 'موقوف';
+    if(c.permanent) return 'دايم';
     if(c.state==='expired') return 'خلص';
     if(c.state==='unused') return 'لسه ما دخلش';
     return 'شغال';
@@ -193,7 +198,7 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
     var label=nm.value.trim();
     if(!label){ nm.focus(); say('اكتب الاسم الأول'); return; }
     addBtn.disabled=true;
-    fetch('/api/admin/codes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({label:label})})
+    fetch('/api/admin/codes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({label:nm.value,permanent:document.getElementById('perm').checked})})
       .then(function(r){return r.json();})
       .then(function(j){
         addBtn.disabled=false;
