@@ -44,6 +44,8 @@ color:#241c0d;background:linear-gradient(160deg,#c9a15c,#a8843f);cursor:pointer;
 .who2 b{display:block;font-size:15px;color:var(--ink)}
 .who2 span{display:block;font-size:11.5px;color:var(--ink3);line-height:1.7}
 .who2 .exp{color:var(--gold)}
+.del{border:1px solid #e2c4bd;background:#fdf0ee;color:#8c2f1e;border-radius:9px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.del.armed{background:#8c2f1e;color:#fff;border-color:#8c2f1e}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;letter-spacing:.1em;direction:ltr;
 background:#f7f5ec;border:1px solid var(--line);border-radius:10px;padding:7px 11px;color:var(--em)}
 .copy{border:0;background:#eef3ee;color:var(--em);border-radius:9px;padding:8px 12px;font-size:12.5px;
@@ -147,11 +149,26 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
         '<button class="copy" data-copy="'+esc(c.code)+'" data-msg="الكود اتنسخ">الكود</button>'+
         '<button class="copy" data-copy="'+esc(c.link)+'" data-msg="اللينك اتنسخ">اللينك</button>'+
         '<span class="state'+((c.active && c.state!=='expired')?'':' off')+'">'+esc(stateText(c))+'</span>'+
+        '<button class="del" data-del="'+esc(c.id)+'">حذف</button>'+
         '<span class="sw"><input type="checkbox" '+(c.active?'checked':'')+' data-id="'+esc(c.id)+'" aria-label="اقفل أو افتح كود '+esc(c.label)+'"><i></i></span>';
       list.appendChild(it);
     });
     list.querySelectorAll('.copy').forEach(function(b){
       b.addEventListener('click',function(){ copy(b.getAttribute('data-copy'), b.getAttribute('data-msg')); });
+    });
+    list.querySelectorAll('.del').forEach(function(db){
+      db.addEventListener('click',function(){
+        if(db.getAttribute('data-armed')!=='1'){
+          db.setAttribute('data-armed','1'); db.textContent='تأكيد الحذف'; db.classList.add('armed');
+          setTimeout(function(){ if(db.getAttribute('data-armed')==='1'){ db.removeAttribute('data-armed'); db.textContent='حذف'; db.classList.remove('armed'); } },5000);
+          return;
+        }
+        var id=db.getAttribute('data-del'); db.disabled=true;
+        fetch('/api/admin/codes/'+encodeURIComponent(id)+'/delete',{method:'POST'})
+          .then(function(r){return r.json();})
+          .then(function(j){ if(j.ok){ say('اتحذف خلاص'); load(); } else { db.disabled=false; say('ما نفعش. جرّب تاني.'); } })
+          .catch(function(){ db.disabled=false; say('ما نفعش. جرّب تاني.'); });
+      });
     });
     list.querySelectorAll('.sw input').forEach(function(sw){
       sw.addEventListener('change',function(){
