@@ -155,6 +155,16 @@ function supabaseUsage() {
       return rows.length ? Number(rows[0].n) : 0;
     },
     async inc(identity, day) {
+      // atomic: one server-side upsert that does n = n + 1
+      const rpc = await fetch(url + '/rest/v1/rpc/usage_bump', {
+        method: 'POST', headers: h,
+        body: JSON.stringify({ p_identity: identity, p_day: day })
+      });
+      if (rpc.ok) {
+        const v = await rpc.json();
+        if (typeof v === 'number') return v;
+      }
+      // fallback (function not installed yet): read-then-write
       const cur = await this.get(identity, day);
       const next = cur + 1;
       const r = await fetch(url + '/rest/v1/' + table, {
