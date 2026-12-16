@@ -52,10 +52,11 @@ app.post('/api/login', async (req, res) => {
     }
     const started = await A.startMonth(rec);
     const left = A.daysLeft(started);
-    const c = A.mint(A.COOKIE, { id: rec.id, label: rec.label || '' }, Math.max(1, left));
+    const cookieDays = started.permanent ? 365 : Math.max(1, left);
+    const c = A.mint(A.COOKIE, { id: rec.id, label: rec.label || '' }, cookieDays);
     A.setCookie(res, c);
     A.touch(rec.id);
-    res.json({ ok: true, next: safeNext(req.body && req.body.next), days_left: left });
+    res.json({ ok: true, next: safeNext(req.body && req.body.next), days_left: left, permanent: !!started.permanent });
   } catch (e) {
     res.status(500).json({ error: 'store', message: 'في مشكلة مؤقتة. جرّب تاني.' });
   }
@@ -110,9 +111,10 @@ app.get('/api/admin/codes', async (req, res) => {
         id: c.id, code: c.code, label: c.label, active: !!c.active,
         created_at: c.created_at, last_used_at: c.last_used_at,
         first_used_at: c.first_used_at || null,
+        permanent: !!c.permanent,
         expires_at: A.expiresAt(c) ? A.expiresAt(c).toISOString() : null,
         days_left: A.daysLeft(c),
-        state: !c.active ? 'blocked' : (A.isExpired(c) ? 'expired' : (c.first_used_at ? 'running' : 'unused')),
+        state: !c.active ? 'blocked' : (A.isExpired(c) ? 'expired' : (c.permanent ? 'permanent' : (c.first_used_at ? 'running' : 'unused'))),
         link: base + '/welcome?code=' + encodeURIComponent(c.code)
       }))
     });
@@ -123,9 +125,10 @@ app.post('/api/admin/codes', async (req, res) => {
   try {
     const label = String((req.body && req.body.label) || '').trim();
     if (!label) return res.status(400).json({ error: 'label', message: 'اكتب اسم الشخص الأول.' });
-    const rec = await A.createCode(label);
+    const permanent = !!(req.body && req.body.permanent);
+    const rec = await A.createCode(label, permanent);
     const base = (process.env.PUBLIC_URL || (req.protocol + '://' + req.get('host'))).replace(/\/$/, '');
-    res.json({ ok: true, code: rec.code, label: rec.label, id: rec.id, link: base + '/welcome?code=' + encodeURIComponent(rec.code) });
+    res.json({ ok: true, code: rec.code, label: rec.label, id: rec.id, permanent: !!rec.permanent, link: base + '/welcome?code=' + encodeURIComponent(rec.code) });
   } catch (e) { res.status(500).json({ error: String(e.message) }); }
 });
 
