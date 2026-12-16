@@ -87,13 +87,20 @@ async function askOpenRouter(input) {
 }
 
 const CALL = { gemini: askGemini, groq: askGroq, openrouter: askOpenRouter };
+const TIMEOUTS = { gemini: 25000, groq: 20000, openrouter: 20000 };
+function withTimeout(promise, ms, name) {
+  return new Promise(function (resolve, reject) {
+    const t = setTimeout(function () { reject(new Error(name + ': timed out after ' + Math.round(ms / 1000) + 's')); }, ms);
+    promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+  });
+}
 
 async function solveWithFallback(input) {
   const errors = [];
   for (const name of ORDER) {
     if (!KEY[name]) { errors.push(name + ': missing'); continue; }
     try {
-      const raw = await CALL[name](input);
+      const raw = await withTimeout(CALL[name](input), TIMEOUTS[name] || 20000, name);
       const parsed = parseJson(raw);
       if (!parsed) throw new Error(name + ': unparseable answer');
       return {
