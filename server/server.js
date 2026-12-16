@@ -26,7 +26,10 @@ function identity(req) {
   const ip = String(req.ip || req.socket.remoteAddress || '');
   return crypto.createHash('sha256').update(ip + '|' + device).digest('hex').slice(0, 32);
 }
-function usedToday(key) { const t = dayKey(); let n = 0; convs.forEach(c => { if (c.key === key && c.day === t) n++; }); return n; }
+async function usedToday(key) {
+  try { return await A.usage.get(key, dayKey()); }
+  catch (e) { let n = 0; convs.forEach(c => { if (c.key === key && c.day === dayKey()) n++; }); return n; }
+}
 const newId = () => crypto.randomBytes(9).toString('hex');
 
 /* ---------------- access control ---------------- */
@@ -120,8 +123,8 @@ app.get('/api/health', async (req, res) => {
 app.get('/api/models', async (req, res) => {
   try { res.json(await listModels(req.query.provider || 'all')); } catch (e) { res.status(500).json({ error: String(e.message) }); }
 });
-app.get('/api/quota', (req, res) => {
-  const used = usedToday(identity(req));
+app.get('/api/quota', async (req, res) => {
+  const used = await usedToday(identity(req));
   res.json({ used, left: Math.max(0, CAP - used), cap: CAP });
 });
 app.post('/api/ask', async (req, res) => {
@@ -134,10 +137,11 @@ app.post('/api/ask', async (req, res) => {
   let conv = id ? convs.get(id) : null;
   if (conv && conv.key !== key) conv = null;
   if (!conv) {
-    if (usedToday(key) >= CAP) return res.status(429).json({ error: 'limit', message: 'خلصت مسموحك النهارده. بيتجدد بكرة الصبح.', used: usedToday(key), cap: CAP });
+    const usedNow = await usedToday(key);
+    if (usedNow >= CAP) return res.status(429).json({ error: 'limit', message: 'خلصت مسموحك النهارده. بيتجدد بكرة الصبح.', used: usedNow, cap: CAP });
     id = newId(); conv = { key, day: dayKey(), turns: [], last: Date.now() }; convs.set(id, conv);
   } else if (conv.turns.length >= MAX_TURNS * 2) {
-    return res.status(429).json({ error: 'long', message: 'المحادثة دي طوّلت. ابدأ مسألة جديدة.', cap: CAP, left: Math.max(0, CAP - usedToday(key)) });
+    return res.status(429).json({ error: 'long', message: 'المحادثة دي طوّلت. ابدأ مسألة جديدة.', cap: CAP, left: Math.max(0, CAP - await usedToday(key)) });
   }
   const history = conv.turns.slice(-8);
   let result;
@@ -149,7 +153,8 @@ app.post('/api/ask', async (req, res) => {
   conv.turns.push({ role: 'user', text: text || '[صورة سؤال]' });
   conv.turns.push({ role: 'assistant', text: result.answer });
   conv.last = Date.now();
-  res.json({ convId: id, answer: result.answer, steps: result.steps, confidence: result.confidence, provider: result.provider, used: usedToday(key), left: Math.max(0, CAP - usedToday(key)), cap: CAP });
+  const usedAfter = await A.usage.inc(key, dayKey());
+  res.json({ convId: id, answer: result.answer, steps: result.steps, confidence: result.confidence, provider: result.provider, used: usedAfter, left: Math.max(0, CAP - usedAfter), cap: CAP });
 });
 
 setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) => { if (c.last < cut) convs.delete(k); }); }, 10 * 60e3).unref();
