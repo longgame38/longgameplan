@@ -44,7 +44,7 @@ app.get('/welcome', (req, res) => res.sendFile(path.join(ROOT, 'welcome.html')))
 app.post('/api/login', async (req, res) => {
   try {
     const rec = await A.findByCode(req.body && req.body.code);
-    if (!rec || !rec.active) {
+    if (!rec || !rec.active || rec.deleted_at) {
       return res.status(401).json({ error: 'bad_code', message: 'الكود ده مش شغال. اتأكد منه أو كلّم مستر عمر.' });
     }
     if (A.isExpired(rec)) {
@@ -111,10 +111,12 @@ app.get('/api/admin/codes', async (req, res) => {
         id: c.id, code: c.code, label: c.label, active: !!c.active,
         created_at: c.created_at, last_used_at: c.last_used_at,
         first_used_at: c.first_used_at || null,
+        deleted_at: c.deleted_at || null,
+        deleted: !!c.deleted_at,
         permanent: !!c.permanent,
         expires_at: A.expiresAt(c) ? A.expiresAt(c).toISOString() : null,
         days_left: A.daysLeft(c),
-        state: !c.active ? 'blocked' : (A.isExpired(c) ? 'expired' : (c.permanent ? 'permanent' : (c.first_used_at ? 'running' : 'unused'))),
+        state: c.deleted_at ? 'deleted' : (!c.active ? 'blocked' : (A.isExpired(c) ? 'expired' : (c.permanent ? 'permanent' : (c.first_used_at ? 'running' : 'unused')))),
         link: base + '/welcome?code=' + encodeURIComponent(c.code)
       }))
     });
@@ -127,6 +129,7 @@ app.post('/api/admin/codes', async (req, res) => {
     if (!label) return res.status(400).json({ error: 'label', message: 'اكتب اسم الشخص الأول.' });
     const permanent = !!(req.body && req.body.permanent);
     const rec = await A.createCode(label, permanent);
+    A.audit('create', rec, permanent ? 'permanent' : 'monthly');
     const base = (process.env.PUBLIC_URL || (req.protocol + '://' + req.get('host'))).replace(/\/$/, '');
     res.json({ ok: true, code: rec.code, label: rec.label, id: rec.id, permanent: !!rec.permanent, link: base + '/welcome?code=' + encodeURIComponent(rec.code) });
   } catch (e) { res.status(500).json({ error: String(e.message) }); }
@@ -137,8 +140,20 @@ app.post('/api/admin/codes/:id/delete', async (req, res) => {
     const all = await A.store.all();
     const rec = all.find(c => c.id === req.params.id);
     if (!rec) return res.status(404).json({ error: 'not_found' });
-    await A.store.remove(rec.id);
-    res.json({ ok: true, id: rec.id, code: rec.code, label: rec.label });
+    await A.store.softDelete(rec.id);
+    A.audit('delete', rec);
+    res.json({ ok: true, id: rec.id, code: rec.code, label: rec.label, deleted: true });
+  } catch (e) { res.status(500).json({ error: String(e.message) }); }
+});
+
+app.post('/api/admin/codes/:id/restore', async (req, res) => {
+  try {
+    const all = await A.store.all();
+    const rec = all.find(c => c.id === req.params.id);
+    if (!rec) return res.status(404).json({ error: 'not_found' });
+    await A.store.restore(rec.id);
+    A.audit('restore', rec);
+    res.json({ ok: true, id: rec.id, code: rec.code, label: rec.label, deleted: false });
   } catch (e) { res.status(500).json({ error: String(e.message) }); }
 });
 
@@ -149,6 +164,7 @@ app.post('/api/admin/codes/:id/toggle', async (req, res) => {
     if (!rec) return res.status(404).json({ error: 'not_found' });
     const want = typeof req.body.active === 'boolean' ? req.body.active : !rec.active;
     await A.store.patch(rec.id, { active: want });
+    A.audit(want ? 'unblock' : 'block', rec);
     res.json({ ok: true, id: rec.id, active: want });
   } catch (e) { res.status(500).json({ error: String(e.message) }); }
 });
