@@ -213,13 +213,23 @@ app.post('/api/ask', async (req, res) => {
   try { result = await solveWithFallback({ image, text, history }); }
   catch (e) {
     if (!conv.turns.length) convs.delete(id);
-    return res.status(503).json({ error: 'providers', message: 'الخدمة مش متاحة دلوقتي. جرّب تاني بعد شوية.', detail: String((e && e.message) || e).slice(0, 400) });
+    console.error('[ask] all providers failed', new Date().toISOString(), String((e && e.message) || e).slice(0, 500));
+    return res.status(503).json({
+      error: 'providers',
+      retry: true,
+      message: 'السؤال وصل بس الإجابة اتأخرت. دوس «ابعت» تاني وهيكمّل.',
+      detail: String((e && e.message) || e).slice(0, 400)
+    });
   }
   conv.turns.push({ role: 'user', text: text || '[صورة سؤال]' });
   conv.turns.push({ role: 'assistant', text: result.answer });
   conv.last = Date.now();
   const usedAfter = await A.usage.inc(key, dayKey());
-  res.json({ convId: id, answer: result.answer, steps: result.steps, confidence: result.confidence, provider: result.provider, used: usedAfter, left: Math.max(0, CAP - usedAfter), cap: CAP });
+  const unlimitedNow = await isPermanent(req);
+  const quota = unlimitedNow
+    ? { used: usedAfter, left: null, cap: null, unlimited: true }
+    : { used: usedAfter, left: Math.max(0, CAP - usedAfter), cap: CAP };
+  res.json(Object.assign({ convId: id, answer: result.answer, steps: result.steps, confidence: result.confidence, provider: result.provider }, quota));
 });
 
 setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) => { if (c.last < cut) convs.delete(k); }); }, 10 * 60e3).unref();
