@@ -176,6 +176,34 @@ app.get('/api/verse', (req, res) => {
   res.json(DHIKR.randomVerse());
 });
 
+/* ---------------- salawat counter (tied to the person's code) ---------------- */
+app.get('/api/tasbih', async (req, res) => {
+  res.set('cache-control', 'no-store');
+  try {
+    const s = A.sessionOf(req);
+    if (!s || !s.id) return res.json({ today: 0, total: 0 });
+    const row = await A.tasbih.get('code:' + s.id);
+    const today = row && row.day === dayKey() ? Number(row.day_n || 0) : 0;
+    res.json({ today: today, total: Number((row && row.total) || 0) });
+  } catch (e) {
+    res.json({ today: 0, total: 0, offline: true });
+  }
+});
+
+app.post('/api/tasbih', async (req, res) => {
+  res.set('cache-control', 'no-store');
+  try {
+    const s = A.sessionOf(req);
+    if (!s || !s.id) return res.status(401).json({ error: 'no_session' });
+    const raw = Number((req.body && req.body.n) || 1);
+    const n = Math.max(1, Math.min(50, Math.floor(isFinite(raw) ? raw : 1)));
+    const out = await A.tasbih.bump('code:' + s.id, dayKey(), n);
+    res.json({ today: out.today, total: out.total });
+  } catch (e) {
+    res.status(503).json({ error: 'store' });
+  }
+});
+
 /* ---------------- solver API (session required by the gate above) ---------------- */
 app.get('/api/health', async (req, res) => {
   try { res.json(await providerHealth()); } catch (e) { res.status(500).json({ error: 'health check failed' }); }

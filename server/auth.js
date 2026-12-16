@@ -278,6 +278,63 @@ function fileUsage() {
   };
 }
 
+
+/* ---------------- salawat counter: one row per person (their code) ---------------- */
+function supabaseTasbih() {
+  const url = process.env.SUPABASE_URL.replace(/\/$/, '');
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  const table = process.env.SUPABASE_TASBIH_TABLE || 'tasbih';
+  const h = { apikey: key, authorization: 'Bearer ' + key, 'content-type': 'application/json' };
+  return {
+    async get(identity) {
+      const r = await fetch(url + '/rest/v1/' + table + '?identity=eq.' + encodeURIComponent(identity) + '&select=total,day,day_n', { headers: h });
+      if (!r.ok) throw new Error('tasbih get ' + r.status);
+      const rows = await r.json();
+      return rows.length ? rows[0] : { total: 0, day: null, day_n: 0 };
+    },
+    async bump(identity, day, n) {
+      const cur = await this.get(identity);
+      const row = {
+        identity: identity,
+        total: Number(cur.total || 0) + n,
+        day: day,
+        day_n: (cur.day === day ? Number(cur.day_n || 0) : 0) + n,
+        updated_at: new Date().toISOString()
+      };
+      const r = await fetch(url + '/rest/v1/' + table + '?on_conflict=identity', {
+        method: 'POST',
+        headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=representation' }, h),
+        body: JSON.stringify(row)
+      });
+      if (!r.ok) throw new Error('tasbih bump ' + r.status);
+      const out = (await r.json())[0] || row;
+      return { total: Number(out.total || row.total), today: Number(out.day_n || row.day_n) };
+    }
+  };
+}
+function fileTasbih() {
+  const p = path.join(DATA, 'tasbih.json');
+  const read = () => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return {}; } };
+  return {
+    async get(identity) { return read()[identity] || { total: 0, day: null, day_n: 0 }; },
+    async bump(identity, day, n) {
+      const db = read();
+      const cur = db[identity] || { total: 0, day: null, day_n: 0 };
+      const row = {
+        total: Number(cur.total || 0) + n,
+        day: day,
+        day_n: (cur.day === day ? Number(cur.day_n || 0) : 0) + n,
+        updated_at: new Date().toISOString()
+      };
+      db[identity] = row;
+      fs.mkdirSync(DATA, { recursive: true });
+      fs.writeFileSync(p, JSON.stringify(db));
+      return { total: row.total, today: row.day_n };
+    }
+  };
+}
+const tasbih = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseTasbih() : fileTasbih();
+
 const usage = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseUsage() : fileUsage();
 
-module.exports = { store, usage, audit, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, codeState, expiresAt, isExpired, daysLeft, startMonth, VALID_DAYS, COOKIE, ADMIN_COOKIE, normalise };
+module.exports = { store, usage, tasbih, audit, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, codeState, expiresAt, isExpired, daysLeft, startMonth, VALID_DAYS, COOKIE, ADMIN_COOKIE, normalise };
