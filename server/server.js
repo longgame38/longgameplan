@@ -169,6 +169,13 @@ app.post('/api/admin/codes/:id/toggle', async (req, res) => {
   } catch (e) { res.status(500).json({ error: String(e.message) }); }
 });
 
+/* ---------------- verse of the visit ---------------- */
+const DHIKR = require('./dhikr');
+app.get('/api/verse', (req, res) => {
+  res.set('cache-control', 'no-store');
+  res.json(DHIKR.randomVerse());
+});
+
 /* ---------------- solver API (session required by the gate above) ---------------- */
 app.get('/api/health', async (req, res) => {
   try { res.json(await providerHealth()); } catch (e) { res.status(500).json({ error: 'health check failed' }); }
