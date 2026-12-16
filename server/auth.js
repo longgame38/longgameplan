@@ -140,4 +140,47 @@ async function codeStillActive(session) {
   return !!(rec && rec.active);
 }
 
-module.exports = { store, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, COOKIE, ADMIN_COOKIE, normalise };
+
+/* ---------------- daily usage (survives restarts) ---------------- */
+function supabaseUsage() {
+  const url = process.env.SUPABASE_URL.replace(/\/$/, '');
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  const table = process.env.SUPABASE_USAGE_TABLE || 'usage';
+  const h = { apikey: key, authorization: 'Bearer ' + key, 'content-type': 'application/json' };
+  return {
+    async get(identity, day) {
+      const r = await fetch(url + '/rest/v1/' + table + '?identity=eq.' + encodeURIComponent(identity) + '&day=eq.' + day + '&select=n', { headers: h });
+      if (!r.ok) throw new Error('usage get ' + r.status);
+      const rows = await r.json();
+      return rows.length ? Number(rows[0].n) : 0;
+    },
+    async inc(identity, day) {
+      const cur = await this.get(identity, day);
+      const next = cur + 1;
+      const r = await fetch(url + '/rest/v1/' + table, {
+        method: 'POST',
+        headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=representation' }, h),
+        body: JSON.stringify({ identity: identity, day: day, n: next })
+      });
+      if (!r.ok) throw new Error('usage inc ' + r.status);
+      return next;
+    }
+  };
+}
+
+function fileUsage() {
+  fs.mkdirSync(DATA, { recursive: true });
+  const p = path.join(DATA, 'usage.json');
+  const read = () => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return {}; } };
+  return {
+    async get(identity, day) { return read()[identity + '|' + day] || 0; },
+    async inc(identity, day) {
+      const db = read(); const k = identity + '|' + day;
+      db[k] = (db[k] || 0) + 1; fs.writeFileSync(p, JSON.stringify(db)); return db[k];
+    }
+  };
+}
+
+const usage = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseUsage() : fileUsage();
+
+module.exports = { store, usage, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, COOKIE, ADMIN_COOKIE, normalise };
