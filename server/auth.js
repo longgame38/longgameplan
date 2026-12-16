@@ -279,61 +279,31 @@ function fileUsage() {
 }
 
 
-/* ---------------- salawat counter: one row per person (their code) ---------------- */
-function supabaseTasbih() {
-  const url = process.env.SUPABASE_URL.replace(/\/$/, '');
-  const key = process.env.SUPABASE_SERVICE_KEY;
-  const table = process.env.SUPABASE_TASBIH_TABLE || 'tasbih';
-  const h = { apikey: key, authorization: 'Bearer ' + key, 'content-type': 'application/json' };
+/* ---------------- salawat counter, kept on the daily-usage table ----------------
+   One row for today's count, one fixed row for the running total, both through the
+   same upsert path the solver quota already uses. */
+const todayKey = () => new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+const TSB_TOTAL_DAY = '2000-01-01';
+function usageTasbih() {
+  const k = (identity) => 'tsb:' + identity;
   return {
     async get(identity) {
-      const r = await fetch(url + '/rest/v1/' + table + '?identity=eq.' + encodeURIComponent(identity) + '&select=total,day,day_n', { headers: h });
-      if (!r.ok) throw new Error('tasbih get ' + r.status);
-      const rows = await r.json();
-      return rows.length ? rows[0] : { total: 0, day: null, day_n: 0 };
+      const total = await usage.get(k(identity) + ':total', TSB_TOTAL_DAY);
+      const today = await usage.get(k(identity), todayKey());
+      return { total: Number(total || 0), day: todayKey(), day_n: Number(today || 0) };
     },
     async bump(identity, day, n) {
-      const cur = await this.get(identity);
-      const row = {
-        identity: identity,
-        total: Number(cur.total || 0) + n,
-        day: day,
-        day_n: (cur.day === day ? Number(cur.day_n || 0) : 0) + n,
-        updated_at: new Date().toISOString()
-      };
-      const r = await fetch(url + '/rest/v1/' + table + '?on_conflict=identity', {
-        method: 'POST',
-        headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=representation' }, h),
-        body: JSON.stringify(row)
-      });
-      if (!r.ok) throw new Error('tasbih bump ' + r.status);
-      const out = (await r.json())[0] || row;
-      return { total: Number(out.total || row.total), today: Number(out.day_n || row.day_n) };
+      let today = 0, total = 0;
+      const times = Math.max(1, Math.min(50, Number(n) || 1));
+      for (let i = 0; i < times; i++) {
+        today = await usage.inc(k(identity), day);
+        total = await usage.inc(k(identity) + ':total', TSB_TOTAL_DAY);
+      }
+      return { total: Number(total || 0), today: Number(today || 0) };
     }
   };
 }
-function fileTasbih() {
-  const p = path.join(DATA, 'tasbih.json');
-  const read = () => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return {}; } };
-  return {
-    async get(identity) { return read()[identity] || { total: 0, day: null, day_n: 0 }; },
-    async bump(identity, day, n) {
-      const db = read();
-      const cur = db[identity] || { total: 0, day: null, day_n: 0 };
-      const row = {
-        total: Number(cur.total || 0) + n,
-        day: day,
-        day_n: (cur.day === day ? Number(cur.day_n || 0) : 0) + n,
-        updated_at: new Date().toISOString()
-      };
-      db[identity] = row;
-      fs.mkdirSync(DATA, { recursive: true });
-      fs.writeFileSync(p, JSON.stringify(db));
-      return { total: row.total, today: row.day_n };
-    }
-  };
-}
-const tasbih = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseTasbih() : fileTasbih();
+const tasbih = usageTasbih();
 
 const usage = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseUsage() : fileUsage();
 
