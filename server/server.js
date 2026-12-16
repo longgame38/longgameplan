@@ -71,8 +71,9 @@ app.use(async (req, res, next) => {
 
   // admin: a token in the URL sets an admin cookie, then /admin works
   if (req.query && req.query.k && ADMIN_TOKEN && req.query.k === ADMIN_TOKEN) {
+    // the token authorises this request itself, so it works even in a browser that drops cookies
     A.setCookie(res, A.mint(A.ADMIN_COOKIE, { admin: true }, 365));
-    return res.redirect('/admin');
+    return next();
   }
   if (A.isAdmin(req)) return next();            // his own link opens the admin area and the site
   if (req.path === '/admin' || req.path.startsWith('/api/admin')) return res.redirect('/welcome');
