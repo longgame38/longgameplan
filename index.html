@@ -538,8 +538,14 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 .sv-bubble img{display:block;max-width:100%;border-radius:10px;margin-top:8px}
 .sv-answer{background:#f7f5ec;border:1px solid #e8e1d4;border-radius:16px 16px 6px 16px;
   padding:13px 15px;font-size:14px;line-height:1.85;color:#221f1b;width:100%}
-.sv-answer .sv-final{font-weight:800;color:#123f3b;font-size:16px;line-height:1.95;margin:0 0 14px;
-  padding:0 12px 0 0;border-right:3px solid #a8843f;white-space:pre-wrap}
+.sv-intro{color:#3f3a33;font-size:13.5px;line-height:1.9;margin:0 0 12px;padding:0 0 12px;
+  border-bottom:1px dashed #e3dbc9}
+.sv-finalbox{margin-top:14px;background:#eef5f1;border:1px solid #d9e6de;border-radius:12px;padding:12px 14px}
+.sv-finallabel{display:inline-block;font-size:11px;font-weight:800;color:#0e4f4a;letter-spacing:.02em;
+  background:#dcebe4;border-radius:999px;padding:2px 10px;margin:0 0 8px}
+.sv-answer .sv-final{font-weight:800;color:#123f3b;font-size:15.5px;line-height:1.95;margin:0;white-space:pre-wrap}
+.sv-trap{margin:12px 0 0;font-size:13px;line-height:1.85;color:#7a5f24;background:#fdf7ea;
+  border:1px solid #eddfc2;border-radius:12px;padding:10px 12px}
 .sv-steps{margin:0;padding:0;list-style:none;counter-reset:sv}
 .sv-steps li{counter-increment:sv;position:relative;padding:9px 32px 9px 0;color:#3f3a33;font-size:13.5px;
   line-height:1.85;border-top:1px solid #eee7d8}
@@ -1106,15 +1112,22 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
     if(i>0&&i<=42){ return {h:t.slice(0,i).trim(),b:t.slice(i+1).trim()}; }
     return {h:'',b:t};
   }
+  function stepParts(st){
+    if(st&&typeof st==='object'){ return {h:String(st.title||'').trim(),b:String(st.detail||'').trim()}; }
+    return splitStep(st);
+  }
   function addAnswer(j){
     var w=document.createElement('div'); w.className='sv-msg';
-    var html='<div class="sv-answer"><p class="sv-final">'+esc(j.answer)+'</p>';
+    var html='<div class="sv-answer">';
+    if(j.intro){ html+='<p class="sv-intro">'+esc(j.intro)+'</p>'; }
     if(j.steps&&j.steps.length){
       html+='<ol class="sv-steps">';
-      j.steps.forEach(function(st){ var p=splitStep(st);
+      j.steps.forEach(function(st){ var p=stepParts(st);
         html+='<li>'+(p.h?'<b class="sv-step-h">'+esc(p.h)+'</b>':'')+'<span class="sv-step-b">'+esc(p.b)+'</span></li>'; });
       html+='</ol>';
     }
+    html+='<div class="sv-finalbox"><span class="sv-finallabel">الإجابة</span><p class="sv-final">'+esc(j.answer)+'</p></div>';
+    if(j.trap){ html+='<p class="sv-trap"><b>خد بالك:</b> '+esc(j.trap)+'</p>'; }
     html+='<div class="sv-meta">';
     if(typeof j.confidence==='number') html+='<span class="sv-tag gold">التأكد '+Math.round(j.confidence*100)+'%</span>';
     if(j.provider) html+='<span class="sv-tag">'+esc(j.provider)+'</span>';
