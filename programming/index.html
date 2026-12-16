@@ -205,6 +205,9 @@ background:#f4efe4;color:var(--c);margin:0 0 14px}
 .hub-empty p{margin:0 auto;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:48ch}
 .hub-empty p+p{margin-top:9px;font-size:12.5px;color:#8b8375}
 .hub-back{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.doc-actions{align-items:center}
+.doc-dl{font-family:var(--v-sans);font-size:12.5px;font-weight:600;color:var(--v-ink3);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--v-ink3) 35%,transparent);padding:2px 1px}
+.doc-dl:hover{color:var(--v-ink);border-bottom-color:currentColor}
 </style>
 <style id="bg-layer">
 /* ---------- shared background: deep navy, warm glow, paper sheets ---------- */
@@ -313,41 +316,40 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
   <div class="sign sign--light"><span class="sign-mark">EO</span><span class="sign-body"><span class="sign-name">Eng.Omar</span><span class="sign-rule"></span><span class="sign-note">مادة · الترم الأول</span></span></div>
   <h1>البرمجة والذكاء الاصطناعي</h1>
   <p class="hub-sub">المراجعة المركزة، بنك الأسئلة، المراجعة الكاملة، والوحدة الرابعة — كل ملف بصفحة على الموقع وملف PDF جاهز للتابلت أو الطبع.</p>
-  <ul class="hub-chips"><li>مراجعة مركزة ١٥ صفحة</li><li>بنك أسئلة بإجاباته</li><li>الشرح الكامل ٣٧ صفحة</li><li>الوحدة الرابعة</li></ul>
-</header>
-<div class="stats hub-stats" style="margin-top:22px"><div class="stats-row"><div class="stat"><span class="stat-n">4</span><span class="stat-l">ملف</span></div><div class="stat"><span class="stat-n">74</span><span class="stat-l">صفحة</span></div><div class="stat"><span class="stat-n">PDF</span><span class="stat-l">جاهز للتابلت أو الطبع</span></div></div></div>
+  </header>
+
 <div class="sec-head"><span class="sec-k">الملفات</span><h2 class="sec-h">اللي متاح في القسم ده</h2></div>
 <div class="doc-grid"><article class="doc-card" style="--c:#0e4f4a">
-      <div class="doc-top"><span class="doc-k">المراجعة المركزة</span><span class="doc-pages">١٥ صفحة</span></div>
+      <div class="doc-top"><span class="doc-k">المراجعة المركزة · ١٥ صفحة</span></div>
       <h2 class="doc-t">كل المنهج في ١٥ صفحة</h2>
       <p class="doc-s">ابدأ بيها: الأساسيات والمصطلحات والأسئلة الأكثر ترجيحًا، في ورقة واحدة تقراها في جلسة.</p>
       <div class="doc-actions">
         <a class="btn btn-primary btn-sm" href="short/">افتح المراجعة المركزة</a>
-        <a class="btn btn-paper btn-sm" href="short/exam-review-short.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> تحميل PDF</a>
+        <a class="doc-dl" href="short/exam-review-short.pdf" download>تحميل PDF</a>
       </div>
     </article><article class="doc-card" style="--c:#0e4f4a">
-      <div class="doc-top"><span class="doc-k">بنك الأسئلة</span><span class="doc-pages">١٠ + ١٨ صفحة</span></div>
+      <div class="doc-top"><span class="doc-k">بنك الأسئلة · ١٠ + ١٨ صفحة</span></div>
       <h2 class="doc-t">أسئلة بإجاباتها</h2>
       <p class="doc-s">نسخة بدون حل ١٠ صفحات تحل منها، ونسخة بالنموذج ١٨ صفحة تراجع منها.</p>
       <div class="doc-actions">
         <a class="btn btn-primary btn-sm" href="questions/">افتح بنك الأسئلة</a>
-        <a class="btn btn-paper btn-sm" href="questions/exam-review-questions-solved.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> تحميل PDF</a>
+        <a class="doc-dl" href="questions/exam-review-questions-solved.pdf" download>تحميل PDF</a>
       </div>
     </article><article class="doc-card" style="--c:#0e4f4a">
-      <div class="doc-top"><span class="doc-k">المراجعة الكاملة</span><span class="doc-pages">٣٧ صفحة</span></div>
+      <div class="doc-top"><span class="doc-k">المراجعة الكاملة · ٣٧ صفحة</span></div>
       <h2 class="doc-t">الشرح الكامل بالتفصيل</h2>
       <p class="doc-s">الفصول الأربعة كاملة من كتاب الوزارة، للترم الأول، بجداول ومصطلحات وأمثلة.</p>
       <div class="doc-actions">
         <a class="btn btn-primary btn-sm" href="review/">افتح المراجعة الكاملة</a>
-        <a class="btn btn-paper btn-sm" href="review/exam-review-full.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> تحميل PDF</a>
+        <a class="doc-dl" href="review/exam-review-full.pdf" download>تحميل PDF</a>
       </div>
     </article><article class="doc-card" style="--c:#0e4f4a">
-      <div class="doc-top"><span class="doc-k">الوحدة الرابعة</span><span class="doc-pages">١٢ صفحة</span></div>
+      <div class="doc-top"><span class="doc-k">الوحدة الرابعة · ١٢ صفحة</span></div>
       <h2 class="doc-t">الوحدة الرابعة لوحدها</h2>
       <p class="doc-s">الدروس الأربعة وأسئلتها بإجاباتها ومصطلحاتها، لو محتاج تركز على وحدة واحدة.</p>
       <div class="doc-actions">
         <a class="btn btn-primary btn-sm" href="unit4/">افتح الوحدة الرابعة</a>
-        <a class="btn btn-paper btn-sm" href="unit4/exam-review-unit4.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> تحميل PDF</a>
+        <a class="doc-dl" href="unit4/exam-review-unit4.pdf" download>تحميل PDF</a>
       </div>
     </article></div>
 
