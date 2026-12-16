@@ -355,7 +355,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
     transition:opacity .55s cubic-bezier(.22,.68,.24,1),transform .55s cubic-bezier(.22,.68,.24,1);
     transition-delay:var(--rv-d,0ms)}
   html.js-motion .rv.in{opacity:1;transform:none}
-  .btn,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.rev-card{
+  .btn,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.rev-card,.solver-panel{
     transition:transform .22s cubic-bezier(.22,.68,.24,1),box-shadow .22s ease,background .18s ease,color .18s ease}
   .subj-card:hover,.doc-card:hover,.sol-card:hover,.sol-how-card:hover{transform:translateY(-3px);
     box-shadow:0 22px 48px rgba(0,0,0,.42)}
@@ -363,6 +363,7 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
   .btn:active{transform:translateY(1px) scale(.99)}
   .sp-bar>span{transition:width .7s cubic-bezier(.22,.68,.24,1)}
   .stat-n.is-counting{opacity:.6}
+  .sv-msg{transition:opacity .3s ease,transform .3s cubic-bezier(.22,.68,.24,1)}
 }
 @media (prefers-reduced-motion: reduce){
   html.js-motion .rv{opacity:1!important;transform:none!important}
@@ -373,26 +374,52 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
   var d=document.documentElement;
   if(!('IntersectionObserver' in window)) return;
   d.classList.add('js-motion');
-  var sel='.stats-row,.sec-head,.today-band .today,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-empty,.sol-band,.sol-hub,.closing';
-  var targets=[].slice.call(document.querySelectorAll(sel));
-  targets.forEach(function(el){
-    el.classList.add('rv');
-    var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList&&c.classList.contains('rv');}):[];
-    var i=sibs.indexOf(el); if(i<0) i=0;
-    el.style.setProperty('--rv-d', Math.min(i,4)*70+'ms');
-  });
+
+  var sel=[
+    '.hero-copy','.hero-art','.stats-row','.sec-head','.today-band .today',
+    '.sp-day','.sp-session','.sp-note-box','.subj-grid','.subj-card',
+    '.doc-grid','.doc-card','.rev-card','.sol-card','.sol-how-card','.sol-empty',
+    '.sol-band','.sol-hub','.closing','.motto','.solver-panel',
+    '.solver-thread .sv-msg','footer .wrap'
+  ].join(',');
+
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
-  targets.forEach(function(el){ io.observe(el); });
-  setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); },2500);
+  },{rootMargin:'0px 0px -4% 0px',threshold:0.01});
+
+  function register(root){
+    var els=[].slice.call((root||document).querySelectorAll(sel));
+    els.forEach(function(el){
+      if(el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      var p=el.parentElement;
+      var sibs=p?[].slice.call(p.children).filter(function(c){return c.classList&&c.classList.contains('rv');}):[];
+      var i=sibs.indexOf(el); if(i<0) i=0;
+      el.style.setProperty('--rv-d', Math.min(i,4)*60+'ms');
+      io.observe(el);
+    });
+  }
+  register(document);
+
+  // the today card and the solution lists are built after load; catch them too
+  if('MutationObserver' in window){
+    var queued=false;
+    var mo=new MutationObserver(function(muts){
+      var added=false;
+      for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes && muts[i].addedNodes.length){ added=true; break; } }
+      if(!added || queued) return;
+      queued=true;
+      requestAnimationFrame(function(){ queued=false; register(document); });
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
+  }
+  setTimeout(function(){ register(document); },1200);
 
   var stats=[].slice.call(document.querySelectorAll('.stats-row .stat-n'));
   if(stats.length && !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
-    var toAr=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
     var run=function(){
       stats.forEach(function(el){
-        var m=/(\\d+)/.exec(el.textContent); if(!m) return;
+        var m=/(\d+)/.exec(el.textContent); if(!m) return;
         var to=parseInt(m[1],10), t0=null, dur=650;
         el.classList.add('is-counting');
         var step=function(ts){
@@ -404,8 +431,8 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
         requestAnimationFrame(step);
       });
     };
-    var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(); sio.disconnect(); } }); },{threshold:0.3});
-    sio.observe(stats[0].closest('.stats-row'));
+    var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(); sio.disconnect(); } }); },{threshold:0.2});
+    sio.observe(document.querySelector('.stats-row'));
   }
 })();
 </script>
