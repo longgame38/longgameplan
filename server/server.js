@@ -69,7 +69,7 @@ app.post('/api/ask', async function (req, res) {
   try { result = await solveWithFallback({ image: image, text: text, history: history }); }
   catch (e) {
     if (!conv.turns.length) convs.delete(id);
-    return res.status(503).json({ error: 'providers', message: 'الخدمة مش متاحة دلوقتي. جرّب تاني بعد شوية.' });
+    return res.status(503).json({ error: 'providers', message: 'الخدمة مش متاحة دلوقتي. جرّب تاني بعد شوية.', detail: String(e && e.message || e).slice(0, 400) });
   }
 
   conv.turns.push({ role: 'user', text: text || '[صورة سؤال]' });
