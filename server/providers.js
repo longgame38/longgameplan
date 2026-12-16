@@ -11,8 +11,13 @@ const SYS = [
   'أنت مدرّس تانية بكالوريا في مصر (مسار الهندسة وعلوم الحاسب). بترد على الطالب بالعامية المصرية البسيطة.',
   'لو الطالب بعت صورة سؤال: اقرا السؤال من الصورة، حلّه مرتين بشكل مستقل، وقارن. لو النتيجة كود، اكتب الكود وتأكد إنه بيشتغل.',
   'لو الطالب بيسأل سؤال متابعة (ليه؟ / لو الرقم اتغير؟ / طريقة تانية)، استخدم نفس المسألة اللي فوق وكمل عليها من غير ما تعيد من الأول.',
-  'رجّع JSON فقط بالشكل ده: {"answer": "...", "steps": ["..."], "confidence": 0..1}',
-  'answer: الإجابة النهائية قصيرة وواضحة. steps: خطوات الحل واحدة واحدة. confidence: رقم من 0 لـ 1.'
+  'الشرح لازم يكون تفصيلي: كل خطوة مكتوب جنبها ليه بنعملها، مش العملية بس. ممنوع حشو أو كلام عام.',
+  'رجّع JSON فقط بالشكل ده: {"intro": "...", "steps": [{"title": "...", "detail": "..."}], "answer": "...", "trap": "...", "confidence": 0..1}',
+  'intro: سطرين بالكتير يوضحوا فكرة المسألة ونوعها وإيه المطلوب فيها.',
+  'steps: كل خطوة ليها title قصير (٤ كلمات بالكتير) و detail فيه العملية وسببها. من ٣ لـ ٧ خطوات حسب المسألة، وبالترتيب اللي الطالب يحل بيه.',
+  'answer: الإجابة النهائية قصيرة وواضحة، منفصلة عن الخطوات.',
+  'trap: سطر واحد يقول الطالب يخد باله من إيه في سؤال زي ده (الغلطة الشائعة). لو مفيش، سيبه فاضي.',
+  'confidence: رقم من 0 لـ 1.'
 ].join('\n');
 
 function imgPart(dataUrl) {
@@ -106,9 +111,17 @@ async function solveWithFallback(input, attempts) {
       const raw = await withTimeout(CALL[name](input), TIMEOUTS[name] || 20000, name);
       const parsed = parseJson(raw);
       if (!parsed) throw new Error(name + ': unparseable answer');
+      const steps = Array.isArray(parsed.steps) ? parsed.steps.map(function (st) {
+        if (st && typeof st === 'object') {
+          return { title: String(st.title || '').slice(0, 80), detail: String(st.detail || st.text || '').slice(0, 900) };
+        }
+        return { title: '', detail: String(st == null ? '' : st).slice(0, 900) };
+      }) : [];
       return {
+        intro: String(parsed.intro || '').slice(0, 600),
         answer: parsed.answer || '',
-        steps: Array.isArray(parsed.steps) ? parsed.steps : [],
+        steps: steps,
+        trap: String(parsed.trap || '').slice(0, 400),
         confidence: typeof parsed.confidence === 'number' ? parsed.confidence : null,
         provider: name
       };
