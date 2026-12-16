@@ -236,7 +236,7 @@ app.post('/api/ask', async (req, res) => {
   const quota = unlimitedNow
     ? { used: usedAfter, left: null, cap: null, unlimited: true }
     : { used: usedAfter, left: Math.max(0, CAP - usedAfter), cap: CAP };
-  res.json(Object.assign({ convId: id, answer: result.answer, steps: result.steps, confidence: result.confidence, provider: result.provider }, quota));
+  res.json(Object.assign({ convId: id, intro: result.intro, answer: result.answer, steps: result.steps, trap: result.trap, confidence: result.confidence, provider: result.provider }, quota));
 });
 
 setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) => { if (c.last < cut) convs.delete(k); }); }, 10 * 60e3).unref();
