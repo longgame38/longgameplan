@@ -268,12 +268,16 @@ background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-r
 .hero-art svg{display:block;width:100%;height:auto;max-width:100%}
 /* tablet and up: plate beside the illustration, like the wide hero */
 @media (min-width:740px){
-  .hero{padding:34px 0 14px}
-  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-  .hero-copy{max-width:100%;padding:40px 30px 34px}
-  .hero h1{font-size:clamp(26px,3.5vw,32px);margin:0 auto 18px}
-  .hero-lede{max-width:31ch;margin:0 auto 24px}
-  .hero-art{max-width:100%;margin:0}
+  .hero{padding:30px 0 12px}
+  .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:28px;align-items:center}
+  .hero-copy{max-width:100%;padding:34px 28px 30px}
+  .hero .sign{margin:0 0 20px;gap:11px}
+  .hero h1{font-size:clamp(25px,3.4vw,31px);margin:0 auto 14px}
+  .hero-lede{max-width:30ch;margin:0 auto 20px;font-size:14.5px;line-height:1.85}
+  .hero-cta{flex-direction:row;gap:10px;margin:0 0 18px}
+  .hero-cta .btn{flex:1 1 0;min-width:0;padding:13px 10px;font-size:13.5px}
+  .hero-micro{margin:0 0 2px}
+  .hero-art{max-width:100%;margin:0;align-self:center}
 }
 @media (max-width:739px){
   .hero{padding:24px 0 6px}
@@ -1387,4 +1391,4 @@ body{padding-bottom:104px}
 })();
 </script>
 </body>
-  </html>
+        </html>
