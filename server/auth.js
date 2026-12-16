@@ -1,0 +1,143 @@
+// Code access for the study site: codes, sessions, and the store behind them.
+// Store: Supabase when SUPABASE_URL + SUPABASE_SERVICE_KEY are set, otherwise a JSON file
+// (fine for local testing, wiped on every Render deploy because the free plan has no disk).
+'use strict';
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+const SECRET = process.env.SESSION_SECRET || 'dev-only-secret-change-me';
+const DATA = process.env.DATA_DIR || path.join(__dirname, '..', '.data');
+const COOKIE = 'lgs';
+const ADMIN_COOKIE = 'lga';
+const DAYS = 30;
+
+/* ---------------- store ---------------- */
+function fileStore() {
+  fs.mkdirSync(DATA, { recursive: true });
+  const p = path.join(DATA, 'codes.json');
+  const read = () => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return { codes: [] }; } };
+  const write = (db) => fs.writeFileSync(p, JSON.stringify(db, null, 1));
+  return {
+    kind: 'file',
+    async all() { return read().codes; },
+    async add(rec) { const db = read(); db.codes.push(rec); write(db); return rec; },
+    async patch(id, fields) {
+      const db = read(); const c = db.codes.find(x => x.id === id);
+      if (c) { Object.assign(c, fields); write(db); } return c || null;
+    }
+  };
+}
+
+function supabaseStore() {
+  const url = process.env.SUPABASE_URL.replace(/\/$/, '');
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  const table = process.env.SUPABASE_TABLE || 'codes';
+  const h = { apikey: key, authorization: 'Bearer ' + key, 'content-type': 'application/json' };
+  return {
+    kind: 'supabase',
+    async all() {
+      const r = await fetch(url + '/rest/v1/' + table + '?select=*&order=created_at.desc', { headers: h });
+      if (!r.ok) throw new Error('supabase list ' + r.status);
+      return r.json();
+    },
+    async add(rec) {
+      const r = await fetch(url + '/rest/v1/' + table, { method: 'POST', headers: Object.assign({ prefer: 'return=representation' }, h), body: JSON.stringify(rec) });
+      if (!r.ok) throw new Error('supabase add ' + r.status);
+      return (await r.json())[0];
+    },
+    async patch(id, fields) {
+      const r = await fetch(url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: Object.assign({ prefer: 'return=representation' }, h), body: JSON.stringify(fields) });
+      if (!r.ok) throw new Error('supabase patch ' + r.status);
+      return (await r.json())[0] || null;
+    }
+  };
+}
+
+const store = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseStore() : fileStore();
+
+/* ---------------- codes ---------------- */
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I, O, 0, 1
+function newCode() {
+  const b = crypto.randomBytes(8);
+  let s = '';
+  for (let i = 0; i < 8; i++) s += ALPHABET[b[i] % ALPHABET.length];
+  return s.slice(0, 4) + '-' + s.slice(4);
+}
+function normalise(code) {
+  return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+async function createCode(label) {
+  const rec = {
+    id: crypto.randomBytes(9).toString('hex'),
+    code: newCode(),
+    label: String(label || '').slice(0, 60),
+    active: true,
+    created_at: new Date().toISOString(),
+    last_used_at: null
+  };
+  return store.add(rec);
+}
+async function findByCode(input) {
+  const want = normalise(input);
+  if (want.length !== 8) return null;
+  const all = await store.all();
+  return all.find(c => normalise(c.code) === want) || null;
+}
+async function touch(id) {
+  try { await store.patch(id, { last_used_at: new Date().toISOString() }); } catch (e) { /* not fatal */ }
+}
+
+/* ---------------- sessions ---------------- */
+function sign(value) {
+  return crypto.createHmac('sha256', SECRET).update(value).digest('base64url');
+}
+function mint(name, payload, days) {
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const exp = Date.now() + (days || DAYS) * 864e5;
+  const value = body + '.' + exp + '.' + sign(body + '.' + exp);
+  return { name, value, exp };
+}
+function read(name, raw) {
+  if (!raw) return null;
+  const parts = String(raw).split('.');
+  if (parts.length !== 3) return null;
+  const [body, exp, sig] = parts;
+  if (sign(body + '.' + exp) !== sig) return null;
+  if (Number(exp) < Date.now()) return null;
+  try { return JSON.parse(Buffer.from(body, 'base64url').toString('utf8')); } catch (e) { return null; }
+}
+function parseCookies(req) {
+  const out = {};
+  (req.headers.cookie || '').split(';').forEach(p => {
+    const i = p.indexOf('=');
+    if (i > 0) out[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim());
+  });
+  return out;
+}
+function setCookie(res, c) {
+  res.append('set-cookie', c.name + '=' + encodeURIComponent(c.value) + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' + Math.floor((c.exp - Date.now()) / 1000));
+}
+function clearCookie(res, name) {
+  res.append('set-cookie', name + '=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
+}
+
+function sessionOf(req) {
+  const c = parseCookies(req);
+  const s = read(COOKIE, c[COOKIE]);
+  if (!s || !s.id) return null;
+  return s;
+}
+function isAdmin(req) {
+  const c = parseCookies(req);
+  const a = read(ADMIN_COOKIE, c[ADMIN_COOKIE]);
+  return !!(a && a.admin === true);
+}
+async function codeStillActive(session) {
+  if (!session) return false;
+  const all = await store.all();
+  const rec = all.find(c => c.id === session.id);
+  return !!(rec && rec.active);
+}
+
+module.exports = { store, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, COOKIE, ADMIN_COOKIE, normalise };
