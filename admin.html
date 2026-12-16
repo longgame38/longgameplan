@@ -78,7 +78,7 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
 <div class="wrap">
   <div class="head">
     <div class="lock"><span class="mark">EO</span><span class="who"><b>Eng.Omar</b><span>لوحة الأكواد</span></span></div>
-    <a class="back" href="/">الموقع</a>
+    <a class="back" id="siteLink" href="/">الموقع</a>
   </div>
   <h1>الأكواد</h1>
   <p class="sub">كل سطر ده شخص. زوّد حد، ادي له الكود واللينك، واقفل الكود بسويتش في أي وقت.</p>
@@ -110,6 +110,10 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
       toast=document.getElementById('toast'), nb=document.getElementById('newbox'),
       nbName=document.getElementById('nbName'), nbCode=document.getElementById('nbCode'), nbLink=document.getElementById('nbLink');
   var last=null;
+  (function(){
+    var k=new URLSearchParams(location.search).get('k');
+    if(k){ var a=document.getElementById('siteLink'); if(a) a.href='/?k='+encodeURIComponent(k); }
+  })();
   function say(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},1600); }
   function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
   function copy(t,msg){
