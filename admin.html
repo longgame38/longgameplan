@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأكواد — جدول المذاكرة</title>
+<meta name="theme-color" content="#16304c">
+<style>
+:root{--em:#0e4f4a;--em2:#17635c;--gold:#a8843f;--gold2:#c9a15c;--paper:#fffdf8;
+--ink:#221f1b;--ink2:#5f574c;--ink3:#8b8375;--line:#e8e1d4;--bad:#8c2f1e;
+--sans:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:linear-gradient(90deg,var(--em) 0%,#1c5f5b 42%,var(--gold) 100%) top/100% 5px no-repeat,#10203a}
+body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--paper);
+background-color:#16304c;background-image:linear-gradient(180deg,#1b3a5c 0%,#10203a 100%);background-attachment:fixed;
+padding:22px 16px 60px}
+.wrap{max-width:900px;margin:0 auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.lock{display:flex;align-items:center;gap:11px}
+.mark{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:13px;font-weight:800;color:#0e4f4a;background:linear-gradient(160deg,#f8e3b4,#c9a15c)}
+.who b{display:block;font-size:14.5px;color:#f4e7c8}
+.who span{font-size:11.5px;color:#a9bdd0}
+.back{font-size:13px;color:#cfe0ee;text-decoration:none;border:1px solid rgba(255,255,255,.18);
+padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.05)}
+h1{font-size:22px;margin:6px 0 4px;color:#f6fbff}
+.sub{margin:0 0 18px;font-size:13.5px;color:#c3d5e6;line-height:1.8}
+.panel{background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 20px 48px rgba(0,0,0,.36);
+overflow:hidden;margin-bottom:16px}
+.add{padding:18px}
+.add label{display:block;font-size:13px;color:var(--ink2);margin:0 0 8px}
+.row{display:flex;gap:10px}
+input[type=text]{flex:1 1 auto;min-width:0;font-family:var(--sans);font-size:16px;padding:14px 14px;border:2px solid #ded6c6;
+border-radius:13px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(168,132,63,.16)}
+.btn{border:0;border-radius:13px;padding:0 22px;font-family:var(--sans);font-size:16px;font-weight:800;
+color:#241c0d;background:linear-gradient(160deg,#c9a15c,#a8843f);cursor:pointer;height:52px}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:#f2efe4;color:var(--em);border:1px solid var(--line)}
+.list{padding:0 0 6px}
+.item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.item:first-child{border-top:0}
+.who2{flex:1 1 180px;min-width:0}
+.who2 b{display:block;font-size:15px;color:var(--ink)}
+.who2 span{font-size:11.5px;color:var(--ink3)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;letter-spacing:.1em;direction:ltr;
+background:#f7f5ec;border:1px solid var(--line);border-radius:10px;padding:7px 11px;color:var(--em)}
+.copy{border:0;background:#eef3ee;color:var(--em);border-radius:9px;padding:8px 12px;font-size:12.5px;
+font-family:var(--sans);font-weight:700;cursor:pointer}
+.copy:active{background:#dbe8db}
+.state{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid #d9e3d9;background:#eef3ee;color:var(--em);white-space:nowrap}
+.state.off{background:#fdf0ee;border-color:#f0cfc9;color:var(--bad)}
+.sw{position:relative;width:52px;height:30px;flex:0 0 auto}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:999px;background:#d8d2c4;transition:background .18s}
+.sw i:before{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;
+box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .18s}
+.sw input:checked + i{background:linear-gradient(160deg,#1c7a6d,#0e4f4a)}
+.sw input:checked + i:before{transform:translateX(-22px)}
+.empty{padding:22px 18px;color:var(--ink3);font-size:13.5px;line-height:1.9}
+.toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:#0e4f4a;color:#fff;
+padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.newbox{display:none;background:#fbf6e8;border:1px solid #eddfc2;border-radius:14px;padding:14px;margin-top:14px}
+.newbox.show{display:block}
+.newbox .big{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;letter-spacing:.12em;direction:ltr;
+text-align:center;color:var(--em);margin:6px 0 10px}
+.newbox .lnk{font-size:11.5px;color:var(--ink2);word-break:break-all;direction:ltr;text-align:left;background:#fff;
+border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10px}
+.newbox .acts{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:560px){ .code{font-size:17px} .item{gap:10px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="lock"><span class="mark">EO</span><span class="who"><b>Eng.Omar</b><span>لوحة الأكواد</span></span></div>
+    <a class="back" href="/">الموقع</a>
+  </div>
+  <h1>الأكواد</h1>
+  <p class="sub">كل سطر ده شخص. زوّد حد، ادي له الكود واللينك، واقفل الكود بسويتش في أي وقت.</p>
+
+  <div class="panel">
+    <div class="add">
+      <label for="nm">اسم الشخص</label>
+      <div class="row">
+        <input id="nm" type="text" placeholder="مثلاً: يوسف — تانية بكالوريا" autocomplete="off">
+        <button class="btn" id="addBtn">أضف حد</button>
+      </div>
+      <div class="newbox" id="newbox">
+        <div style="font-size:13px;color:var(--ink2)">الكود بتاع <b id="nbName"></b> — ابعتهوله مع اللينك</div>
+        <div class="big" id="nbCode"></div>
+        <div class="lnk" id="nbLink"></div>
+        <div class="acts">
+          <button class="copy" id="cpCode">انسخ الكود</button>
+          <button class="copy" id="cpLink">انسخ اللينك</button>
+        </div>
+      </div>
+    </div>
+    <div class="list" id="list"><div class="empty">بجيب الأكواد…</div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var list=document.getElementById('list'), nm=document.getElementById('nm'), addBtn=document.getElementById('addBtn'),
+      toast=document.getElementById('toast'), nb=document.getElementById('newbox'),
+      nbName=document.getElementById('nbName'), nbCode=document.getElementById('nbCode'), nbLink=document.getElementById('nbLink');
+  var last=null;
+  function say(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},1600); }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+  function copy(t,msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){say(msg);},function(){say('انسخه بإيدك');}); }
+    else { var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); say(msg); }
+  }
+  function when(iso){
+    if(!iso) return 'لسه ما دخلش';
+    try{ var d=new Date(iso); return 'آخر دخول '+d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); }
+    catch(e){ return 'آخر دخول '+iso; }
+  }
+  function render(data){
+    last=data;
+    if(!data.codes.length){ list.innerHTML='<div class="empty">مفيش حد لسه. اكتب اسم فوق واضغط «أضف حد».</div>'; return; }
+    list.innerHTML='';
+    data.codes.forEach(function(c){
+      var it=document.createElement('div'); it.className='item';
+      it.innerHTML =
+        '<div class="who2"><b>'+esc(c.label)+'</b><span>'+esc(when(c.last_used_at))+'</span></div>'+
+        '<span class="code">'+esc(c.code)+'</span>'+
+        '<button class="copy" data-copy="'+esc(c.code)+'" data-msg="الكود اتنسخ">الكود</button>'+
+        '<button class="copy" data-copy="'+esc(c.link)+'" data-msg="اللينك اتنسخ">اللينك</button>'+
+        '<span class="state'+(c.active?'':' off')+'">'+(c.active?'شغال':'موقوف')+'</span>'+
+        '<span class="sw"><input type="checkbox" '+(c.active?'checked':'')+' data-id="'+esc(c.id)+'" aria-label="اقفل أو افتح كود '+esc(c.label)+'"><i></i></span>';
+      list.appendChild(it);
+    });
+    list.querySelectorAll('.copy').forEach(function(b){
+      b.addEventListener('click',function(){ copy(b.getAttribute('data-copy'), b.getAttribute('data-msg')); });
+    });
+    list.querySelectorAll('.sw input').forEach(function(sw){
+      sw.addEventListener('change',function(){
+        var id=sw.getAttribute('data-id'), want=sw.checked;
+        sw.disabled=true;
+        fetch('/api/admin/codes/'+encodeURIComponent(id)+'/toggle',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({active:want})})
+          .then(function(r){return r.json();})
+          .then(function(){ say(want?'الكود شغال تاني':'الكود اتقفل'); load(); })
+          .catch(function(){ sw.disabled=false; say('ما نفعش. جرّب تاني.'); });
+      });
+    });
+  }
+  function load(){
+    fetch('/api/admin/codes').then(function(r){return r.json();}).then(render)
+      .catch(function(){ list.innerHTML='<div class="empty">مش قادر أجيب الأكواد. حدّث الصفحة.</div>'; });
+  }
+  addBtn.addEventListener('click',function(){
+    var label=nm.value.trim();
+    if(!label){ nm.focus(); say('اكتب الاسم الأول'); return; }
+    addBtn.disabled=true;
+    fetch('/api/admin/codes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({label:label})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        addBtn.disabled=false;
+        if(!j.ok){ say(j.message||'ما نفعش'); return; }
+        nbName.textContent=j.label; nbCode.textContent=j.code; nbLink.textContent=j.link;
+        nb.classList.add('show');
+        nm.value='';
+        load();
+      })
+      .catch(function(){ addBtn.disabled=false; say('ما نفعش. جرّب تاني.'); });
+  });
+  document.getElementById('cpCode').addEventListener('click',function(){ copy(nbCode.textContent,'الكود اتنسخ'); });
+  document.getElementById('cpLink').addEventListener('click',function(){ copy(nbLink.textContent,'اللينك اتنسخ'); });
+  nm.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addBtn.click(); } });
+  load();
+})();
+</script>
+</body>
+</html>
