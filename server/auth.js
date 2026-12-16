@@ -74,7 +74,8 @@ async function createCode(label) {
     label: String(label || '').slice(0, 60),
     active: true,
     created_at: new Date().toISOString(),
-    last_used_at: null
+    last_used_at: null,
+    first_used_at: null
   };
   return store.add(rec);
 }
@@ -86,6 +87,35 @@ async function findByCode(input) {
 }
 async function touch(id) {
   try { await store.patch(id, { last_used_at: new Date().toISOString() }); } catch (e) { /* not fatal */ }
+}
+
+/* ---------------- code lifetime: one month from first successful login ---------------- */
+const VALID_DAYS = Number(process.env.CODE_VALID_DAYS || 30);
+function expiresAt(rec) {
+  if (!rec || !rec.first_used_at) return null;
+  const t = new Date(rec.first_used_at).getTime();
+  if (isNaN(t)) return null;
+  return new Date(t + VALID_DAYS * 864e5);
+}
+function isExpired(rec) {
+  const e = expiresAt(rec);
+  return !!(e && e.getTime() <= Date.now());
+}
+function daysLeft(rec) {
+  const e = expiresAt(rec);
+  if (!e) return VALID_DAYS;
+  return Math.max(0, Math.ceil((e.getTime() - Date.now()) / 864e5));
+}
+// start the month on the student's first successful login
+async function startMonth(rec) {
+  if (!rec || rec.first_used_at) return rec;
+  const now = new Date().toISOString();
+  try {
+    const out = await store.patch(rec.id, { first_used_at: now });
+    return out || Object.assign({}, rec, { first_used_at: now });
+  } catch (e) {
+    return Object.assign({}, rec, { first_used_at: now });
+  }
 }
 
 /* ---------------- sessions ---------------- */
@@ -133,11 +163,17 @@ function isAdmin(req) {
   const a = read(ADMIN_COOKIE, c[ADMIN_COOKIE]);
   return !!(a && a.admin === true);
 }
-async function codeStillActive(session) {
-  if (!session) return false;
+async function codeState(session) {
+  if (!session) return 'none';
   const all = await store.all();
   const rec = all.find(c => c.id === session.id);
-  return !!(rec && rec.active);
+  if (!rec) return 'none';
+  if (!rec.active) return 'inactive';
+  if (isExpired(rec)) return 'expired';
+  return 'ok';
+}
+async function codeStillActive(session) {
+  return (await codeState(session)) === 'ok';
 }
 
 
@@ -193,4 +229,4 @@ function fileUsage() {
 
 const usage = (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) ? supabaseUsage() : fileUsage();
 
-module.exports = { store, usage, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, COOKIE, ADMIN_COOKIE, normalise };
+module.exports = { store, usage, createCode, findByCode, touch, mint, setCookie, clearCookie, sessionOf, isAdmin, codeStillActive, codeState, expiresAt, isExpired, daysLeft, startMonth, VALID_DAYS, COOKIE, ADMIN_COOKIE, normalise };
