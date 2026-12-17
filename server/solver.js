@@ -80,18 +80,19 @@ function normalize(parsed, question) {
   return sheet;
 }
 
-async function sheet(question, subject) {
+async function sheet(question, subject, image) {
   const q = clean(question, 1200);
-  if (!q) throw new Error('empty question');
+  if (!q && !image) throw new Error('empty question');
   const head = subject ? ('المادة: ' + clean(subject, 40) + '\n\n') : '';
-  const user = head + 'السؤال:\n' + q;
-  const first = await providers.solveRaw({ system: SYSTEM, user: user, maxTokens: 1400 });
+  const user = head + (image ? 'اقرا السؤال من الصورة، اكتبه زي ما هو في "question"، وبعدين حلّه.\n' : '') + 'السؤال:\n' + q;
+  const first = await providers.solveRaw({ system: SYSTEM, user: user, maxTokens: 1400, image: image || null });
   let parsed = extractJson(first.text);
   if (!parsed) {
     const second = await providers.solveRaw({
       system: SYSTEM,
       user: user + '\n\nردك السابق مكانش JSON صحيح. رد بالـJSON بس.',
-      maxTokens: 1400
+      maxTokens: 1400,
+      image: image || null
     });
     parsed = extractJson(second.text);
     if (!parsed) throw new Error('unparseable sheet');
