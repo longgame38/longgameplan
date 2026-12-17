@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const { solveWithFallback } = require('./providers');
 const { CHAPTERS, QUESTIONS } = require('./practice');
 const plan = require('./schedule');
+const hard = require('./hardq');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const BOT_SECRET = process.env.BOT_SECRET || '';
@@ -17,8 +18,9 @@ const BTN_ASK = 'اسأل مسألة';
 const BTN_EXAM = 'امتحنّي';
 const BTN_SUBJECTS = 'المواد';
 const BTN_PLAN = 'الجدول';
+const BTN_HARD = 'أسئلة صعبة';
 const MAIN_KB = {
-  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_SUBJECTS }, { text: BTN_PLAN }]],
+  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_SUBJECTS }]],
   resize_keyboard: true,
   is_persistent: true,
   input_field_placeholder: 'اكتب سؤالك أو اختار من الأزرار'
@@ -36,7 +38,7 @@ const NOTE = [
   '',
   'البوت لسه جديد، وكل يوم بنضيف فيه حاجة. فلو حسّيت إن الرد أخد وقت أو حاجة مش مظبوطة، متستعجلش عليّ — بتصلح بسرعة.',
   '',
-  'وقريب جداً: جدول مذاكرة، امتحانات، ومواد جديدة.',
+  'وقريب: امتحانات ومواد جديدة.',
   '',
   'اسألني أي حاجة من تحت 👇'
 ].join('\n');
@@ -136,6 +138,42 @@ function shapeAnswer(d) {
   return out.join('\n\n');
 }
 
+/* ------------------------------ hard questions ------------------------------ */
+const hq = new Map();   // chatId -> {list, i, ans:{}}
+
+function hardEntry() {
+  const n = hard.ALL.length;
+  if (!n) {
+    return { text: '<b>أسئلة صعبة</b>\nالبنك لسه فاضي — أول ما توصل الأسئلة هتلاقيها هنا، مقسمة مادة ومادة ودرس ودرس.', kb: { inline_keyboard: [[{ text: '🔙 القائمة', callback_data: 'menu' }]] } };
+  }
+  const rows = hard.subjects().map((sub) => [{ text: sub, callback_data: 'hs|' + sub }]);
+  return { text: '<b>أسئلة صعبة</b>\n' + n + ' سؤال. اختار المادة:', kb: { inline_keyboard: rows } };
+}
+
+function hqText(list, i) {
+  const q = list[i];
+  let t = '<b>سؤال صعب</b>\n' + (i + 1) + ' من ' + list.length;
+  if (q.difficulty) t += ' · ' + esc(q.difficulty);
+  t += '\n\n' + esc(q.question);
+  if (q.source_name) t += '\n\n<i>' + esc(q.source_name) + '</i>';
+  return t;
+}
+
+function hqKeyboard(list, i) {
+  const q = list[i];
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  const rows = [];
+  let row = [];
+  q.options.forEach((opt, idx) => {
+    let label = (letters[idx] || String(idx + 1)) + ') ' + opt;
+    if (label.length > 60) label = label.slice(0, 57) + '…';
+    row.push({ text: label, callback_data: 'ha|' + i + '|' + idx });
+    if (row.length === 2) { rows.push(row); row = []; }
+  });
+  if (row.length) rows.push(row);
+  return { inline_keyboard: rows };
+}
+
 /* ------------------------------ plan ------------------------------ */
 const PAGE = 15;
 
@@ -217,6 +255,61 @@ async function onCallback(cq) {
   if (!chatId) return;
 
   if (parts[0] === 'pr') return startPractice(chatId, msgId);
+  if (parts[0] === 'menu') {
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: 'اختار:', parse_mode: 'HTML', reply_markup: menuKb() });
+  }
+  if (parts[0] === 'hs') {
+    const sub = parts[1];
+    const rows = hard.lessons(sub).map((les) => [{ text: les, callback_data: 'hl|' + sub + '|' + les }]);
+    rows.push([{ text: '🔙 المواد', callback_data: 'hard' }]);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: '<b>' + esc(sub) + '</b>\nاختار الدرس:', parse_mode: 'HTML', reply_markup: { inline_keyboard: rows } });
+  }
+  if (parts[0] === 'hard') {
+    const e = hardEntry();
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: e.text, parse_mode: 'HTML', reply_markup: e.kb });
+  }
+  if (parts[0] === 'hl') {
+    const list = hard.pick(parts[1], parts[2]);
+    if (!list.length) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'مفيش أسئلة في الدرس ده', show_alert: false }).catch(() => {});
+    hq.set(chatId, { list, i: 0, ans: {} });
+    console.log('[tg] hard start chat=%s lesson=%s n=%d', chatId, parts[2], list.length);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: hqText(list, 0), parse_mode: 'HTML', reply_markup: hqKeyboard(list, 0) });
+  }
+  if (parts[0] === 'ha') {
+    const st = hq.get(chatId);
+    if (!st) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(() => {});
+    const i = Number(parts[1]), picked = Number(parts[2]);
+    if (st.ans[i] !== undefined) return;
+    const q = st.list[i];
+    const ok = picked === q.correct_index;
+    st.ans[i] = ok;
+    const body = (ok ? '<b>✅ صح</b>' : '<b>❌ غلط</b>\nالإجابة الصح: <b>' + esc(q.options[q.correct_index]) + '</b>')
+      + (q.explanation ? '\n\n' + esc(q.explanation) : '')
+      + (q.source_url ? '\n\n<a href="' + esc(q.source_url) + '">' + esc(q.source_name || 'المصدر') + '</a>' : '');
+    const next = i + 1;
+    const kb = next < st.list.length
+      ? { inline_keyboard: [[{ text: 'السؤال اللي بعده', callback_data: 'hn|' + next }]] }
+      : { inline_keyboard: [[{ text: 'شوف النتيجة', callback_data: 'hend' }]] };
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: body, parse_mode: 'HTML', reply_markup: kb });
+  }
+  if (parts[0] === 'hn') {
+    const st = hq.get(chatId);
+    if (!st) return;
+    const i = Number(parts[1]);
+    st.i = i;
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: hqText(st.list, i), parse_mode: 'HTML', reply_markup: hqKeyboard(st.list, i) });
+  }
+  if (parts[0] === 'hend') {
+    const st = hq.get(chatId) || { list: [], ans: {} };
+    const total = st.list.length || 1;
+    const right = Object.keys(st.ans).filter((k) => st.ans[k]).length;
+    const lines = ['<b>النتيجة</b>\n' + right + ' من ' + st.list.length + ' · ' + Math.round((right / total) * 100) + '٪'];
+    const wrong = Object.keys(st.ans).filter((k) => !st.ans[k]).map((k) => st.list[Number(k)].lesson);
+    const tops = [...new Set(wrong)].slice(0, 2);
+    if (tops.length) lines.push('<b>تراجع إيه</b>\n' + tops.map((t) => '• ' + esc(t)).join('\n'));
+    hq.delete(chatId);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: lines.join('\n\n'), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'من الأول', callback_data: 'hard' }]] } });
+  }
   if (parts[0] === 'pg') {
     return api('editMessageText', {
       chat_id: chatId, message_id: msgId, parse_mode: 'HTML',
@@ -367,6 +460,11 @@ async function onMessage(msg) {
   if (text === BTN_ASK) {
     return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
   }
+  if (text === BTN_HARD || text === '/hard') {
+    const e = hardEntry();
+    console.log('[tg] hard entry chat=%s bank=%d', chatId, hard.ALL.length);
+    return send(chatId, e.text, { reply_markup: e.kb });
+  }
   if (text === BTN_PLAN || text === '/schedule') {
     console.log('[tg] schedule chat=%s days=%d', chatId, plan.days().length);
     return send(chatId, '<b>الخطة</b>\n' + plan.AR(plan.days().length) + ' يوم. دوس على اليوم اللي عايزه:', { reply_markup: daysKeyboard(0) });
@@ -421,6 +519,7 @@ function register(app) {
         { command: 'subjects', description: 'المواد والملفات' },
         { command: 'practice', description: 'امتحنّي في فصل' },
         { command: 'schedule', description: 'جدول المذاكرة' },
+        { command: 'hard', description: 'أسئلة صعبة' },
         { command: 'reset', description: 'امسح المحادثة' }
       ] });
       await post('setMyDescription', { description: 'مساعد مذاكرة تانية بكالوريا: بيحل المسائل بالخطوات، وبيختبرك في الفصول، وبيوصلك لملفات كل مادة.' });
