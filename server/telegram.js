@@ -30,6 +30,17 @@ const SUBJECTS = [
   ['اللغة الإنجليزية', SITE + '/english/']
 ];
 
+const NOTE = [
+  'أهلاً بيك 👋',
+  'أنا ذاكر بسهولة — بساعدك تفهم الدرس مش تحفظه.',
+  '',
+  'البوت لسه جديد، وكل يوم بنضيف فيه حاجة. فلو حسّيت إن الرد أخد وقت أو حاجة مش مظبوطة، متستعجلش عليّ — بتصلح بسرعة.',
+  '',
+  'وقريب جداً: جدول مذاكرة، امتحانات، ومواد جديدة.',
+  '',
+  'اسألني أي حاجة من تحت 👇'
+].join('\n');
+
 const WELCOME = [
   '<b>ذاكر بسهولة</b>',
   'مساعدك في مذاكرة تانية بكالوريا: بيسألك وبيحل معاك خطوة بخطوة، وبيختبرك في الفصول.',
@@ -337,6 +348,7 @@ async function onMessage(msg) {
   if (text === '/start') {
     histories.delete(chatId);
     await send(chatId, WELCOME, { reply_markup: MAIN_KB });
+    await send(chatId, NOTE, { reply_markup: MAIN_KB });
     return send(chatId, 'تحب تبدأ بإيه؟', { reply_markup: menuKb() });
   }
   if (text === '/help' || text === '/menu') {
