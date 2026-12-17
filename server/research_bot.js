@@ -216,6 +216,12 @@ function register(app) {
       const j = await r.json().catch(function () { return {}; });
       if (!r.ok || j.ok === false) throw new Error(JSON.stringify(j).slice(0, 180));
       console.log('[tg2] webhook set: %s', SITE + '/api/bot/tg2/…');
+      try {
+        const me = await api('getMe', {});
+        console.log('[tg2] bot identity: @%s (%s)', (me.result && me.result.username) || '?', (me.result && me.result.first_name) || '?');
+      } catch (e) {
+        console.log('[tg2] getMe failed', String((e && e.message) || e).slice(0, 120));
+      }
       const post = function (method, body) {
         return fetch('https://api.telegram.org/bot' + TOKEN + '/' + method, {
           method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
