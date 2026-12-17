@@ -427,6 +427,8 @@ background:#fbf7ee;border:1px solid #e8dfcc;border-radius:12px;padding:12px 14px
 .q-rev span{font-family:var(--v-sans);font-size:14px;font-weight:700;color:#221f1b}
 .q-rev a{font-family:var(--v-sans);font-size:12.5px;font-weight:700;color:#0e4f4a;text-decoration:none;
 border-bottom:1px solid rgba(14,79,74,.35);white-space:nowrap}
+.q-lnk{font-family:var(--v-sans);font-size:13px;font-weight:700;color:#0e4f4a;text-decoration:none;
+border-bottom:1px solid rgba(14,79,74,.35);padding:6px 2px;align-self:center}
 .q-src{margin:16px 2px 0;font-family:var(--v-sans);font-size:11.5px;line-height:1.8;color:#9fb4c4}
 @media (max-width:640px){
   .q-card{padding:20px 16px 18px}
@@ -651,15 +653,15 @@ border-bottom:1px solid rgba(14,79,74,.35);white-space:nowrap}
     }
     stage.innerHTML='<div class="q-end">'
       +'<div class="of">النتيجة</div>'
-      +'<div class="big">'+ar(s)+' / '+ar(t)+'</div>'
-      +'<div class="of">'+ar(pct)+'٪</div>'
+      +'<div class="big">'+ar(s)+'</div>'
+      +'<div class="of">من '+ar(t)+' سؤال · '+ar(pct)+'٪</div>'
       +'<h2>'+(pct>=80?'خلصت صح':pct>=50?'نص الطريق':'لسه بدري')+'</h2>'
       +'<p>'+msg+'</p>'
       +'<p style="margin-top:16px;font-weight:700;color:#0e4f4a">الحاجتين اللي تراجعهم</p>'
       +rev
       +'<div class="q-actions" style="justify-content:center">'
       +'<button class="btn btn-primary" id="q-again">ابدأ من الأول</button>'
-      +'<a class="btn btn-ghost" href="../short/">المراجعة المركزة</a>'
+      +'<a class="q-lnk" href="../short/">المراجعة المركزة</a>'
       +'</div></div>';
     document.getElementById('q-again').addEventListener('click',function(){
       st={i:0,ans:{}}; save(); renderQ(0);
