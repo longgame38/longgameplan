@@ -1,7 +1,8 @@
 // «أسئلة صعبة» — the hard-question bank.
 // Shape: { id, subject, lesson, difficulty, question, options[4], correct_index, explanation, source_name, source_url, needs_text? }
 // needs_text: the question needs the unit's passage from the book to answer honestly.
-// Nothing is loaded from an external file: the batches are pasted into QUESTIONS below.
+// Two web-app questions (a 404 one and a backend-processing one) were dropped as duplicates of the
+// programming bank; replacements are pending in an updated batch file.
 'use strict';
 
 const QUESTIONS = [
@@ -2389,6 +2390,482 @@ const QUESTIONS = [
   "explanation": "التناقض بين «100% SUSTAINABLE» و«new drop every week» هو علامة contradiction الجديدة في الوحدة العاشرة. urgency وemotional language وmissing information علامات من وحدات سابقة.",
   "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 10",
   "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-10/"
+ },
+ {
+  "id": "web-001",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب",
+  "difficulty": "متوسط",
+  "question": "الدور الرئيسي لطبقة قاعدة البيانات في تطبيقات الويب هو:",
+  "options": [
+   "استقبال إجراءات المستخدم",
+   "تخزين البيانات واسترجاعها",
+   "معالجة العمليات الحسابية",
+   "عرض الشاشات والواجهات"
+  ],
+  "correct_index": 1,
+  "explanation": "طبقة قاعدة البيانات وظيفتها تخزين البيانات واسترجاعها. استقبال إجراءات المستخدم وعرض الشاشات شغل الواجهة الأمامية، والمعالجة الحسابية شغل الواجهة الخلفية.",
+  "source_name": "كتاب الأداءات والتقييمات — وزارة التربية والتعليم (البرمجة والذكاء الاصطناعي، الصف الثاني بكالوريا)",
+  "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Programming-ArtificialIntelligence-Ar-EB-Assessments-1.pdf"
+ },
+ {
+  "id": "web-002",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب",
+  "difficulty": "صعب",
+  "question": "في موقع لمشاركة الفيديو، يتم تخزين سجل المشاهدات ومعلومات المستخدمين في:",
+  "options": [
+   "شاشات البحث",
+   "الواجهة الخلفية",
+   "الواجهة الأمامية",
+   "طبقة قاعدة البيانات"
+  ],
+  "correct_index": 3,
+  "explanation": "سجل المشاهدات ومعلومات المستخدمين بيانات بتتخزن وتترجع، فمكانها طبقة قاعدة البيانات. الواجهة الخلفية بتعالج، والأمامية بتعرض، وشاشات البحث جزء من العرض.",
+  "source_name": "كتاب الأداءات والتقييمات — وزارة التربية والتعليم (البرمجة والذكاء الاصطناعي، الصف الثاني بكالوريا)",
+  "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Programming-ArtificialIntelligence-Ar-EB-Assessments-1.pdf"
+ },
+ {
+  "id": "web-003",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب",
+  "difficulty": "متوسط",
+  "question": "الكلمة المفتاحية في تعريف تطبيق الويب هي:",
+  "options": [
+   "السرعة",
+   "من غير تنصيب",
+   "مجاني",
+   "يعمل بلا إنترنت"
+  ],
+  "correct_index": 1,
+  "explanation": "الكلمة المفتاحية في تعريف تطبيق الويب إنه بيشتغل من خلال المتصفح من غير تنصيب برنامج مخصص. السرعة والمجانية والعمل بلا إنترنت مش شرط في التعريف.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-005",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب",
+  "difficulty": "صعب",
+  "question": "في مثال البحث عن منتج، الخطوة الأخيرة تقوم بها:",
+  "options": [
+   "الواجهة الأمامية",
+   "الواجهة الخلفية",
+   "السيرفر",
+   "قاعدة البيانات"
+  ],
+  "correct_index": 0,
+  "explanation": "في مثال البحث عن منتج، الخطوة الأخيرة هي عرض النتائج، ودي وظيفة الواجهة الأمامية. الخلفية بترسل الطلب لقاعدة البيانات وترجّع النتايج، لكن العرض النهائي للمستخدم على الأمامية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-006",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب",
+  "difficulty": "متوسط",
+  "question": "الواجهة الأمامية تعمل على:",
+  "options": [
+   "السيرفر",
+   "المتصفح",
+   "قاعدة البيانات",
+   "السحابة"
+  ],
+  "correct_index": 1,
+  "explanation": "الواجهة الأمامية بتشتغل في المتصفح على جهاز المستخدم. السيرفر وقاعدة البيانات والسحابة أماكن للطبقات التانية مش للأمامية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-007",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية",
+  "difficulty": "متوسط",
+  "question": "الذي يحدّد بنية الصفحة هو:",
+  "options": [
+   "JSON",
+   "CSS",
+   "HTML",
+   "JavaScript"
+  ],
+  "correct_index": 2,
+  "explanation": "HTML هي اللي بتحدد بنية الصفحة وعناصرها. CSS للمظهر، وJavaScript للسلوك، وJSON صيغة بيانات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-008",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية",
+  "difficulty": "متوسط",
+  "question": "الذي يضيف السلوك والتفاعلية هو:",
+  "options": [
+   "CSS",
+   "HTTP",
+   "HTML",
+   "JavaScript"
+  ],
+  "correct_index": 3,
+  "explanation": "JavaScript هي اللي بتضيف السلوك والتفاعلية زي الاستجابة للضغط وتحديث جزء من الصفحة. CSS للمظهر، وHTML للبنية، وHTTP بروتوكول نقل.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-009",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية",
+  "difficulty": "صعب",
+  "question": "أدوار HTML و CSS و JavaScript هي:",
+  "options": [
+   "متداخلة",
+   "مستقلة وتعمل معًا",
+   "بديلة لبعضها",
+   "مرتّبة زمنيًّا"
+  ],
+  "correct_index": 1,
+  "explanation": "أدوار HTML وCSS وJavaScript مستقلة وبتشتغل مع بعض: بنية ثم مظهر ثم سلوك. مش متداخلة ومش بديلة لبعضها، والترتيب الزمني مش هو الفكرة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-010",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية",
+  "difficulty": "صعب",
+  "question": "إطار العمل (Framework) في الواجهة الأمامية يفيد في:",
+  "options": [
+   "تخزين البيانات",
+   "إدارة الشبكة",
+   "تشفير البيانات",
+   "تسريع البناء بمكوّنات جاهزة"
+  ],
+  "correct_index": 3,
+  "explanation": "إطار العمل في الواجهة الأمامية بيسرّع البناء بمكونات جاهزة. تخزين البيانات وإدارة الشبكة والتشفير وظايف طبقات تانية مش وظيفة الفريمورك.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-011",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية",
+  "difficulty": "صعب",
+  "question": "الفائدة التي تخصّ ذوي الإعاقة البصرية من HTML الدلالي هي:",
+  "options": [
+   "إمكانية الوصول",
+   "سرعة التحميل",
+   "صغر الحجم",
+   "تحسين محركات البحث"
+  ],
+  "correct_index": 0,
+  "explanation": "الفايدة اللي بتخص ذوي الإعاقة البصرية هي إمكانية الوصول، لأن قارئات الشاشة بتفهم البنية الدلالية. تحسين محركات البحث فايدة تانية لنفس الميزة لكنها مش خاصة بالإعاقة البصرية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-012",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب",
+  "difficulty": "متوسط",
+  "question": "إرسال بيانات تسجيل الدخول يستخدم:",
+  "options": [
+   "HTTPS",
+   "JSON",
+   "GET",
+   "POST"
+  ],
+  "correct_index": 3,
+  "explanation": "إرسال بيانات تسجيل الدخول بيستخدم POST لأن البيانات رايحة للخادم عشان يعالجها. GET للاسترجاع، وHTTPS وJSON مش أساليب طلب.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-013",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب",
+  "difficulty": "متوسط",
+  "question": "رمز الحالة 500 يعني:",
+  "options": [
+   "خطأ في الخادم",
+   "الصفحة غير موجودة",
+   "إعادة توجيه",
+   "نجاحًا"
+  ],
+  "correct_index": 0,
+  "explanation": "500 معناها خطأ في الخادم نفسه. 404 الصفحة غير موجودة، وإعادة التوجيه 3xx، والنجاح 2xx.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-015",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب",
+  "difficulty": "متوسط",
+  "question": "HTTPS يختلف عن HTTP بأنّه يضيف:",
+  "options": [
+   "تشفير TLS",
+   "سرعة أعلى",
+   "صيغة JSON",
+   "ضغط البيانات"
+  ],
+  "correct_index": 0,
+  "explanation": "HTTPS بيضيف تشفير TLS فوق HTTP. مش سرعة أعلى ولا صيغة JSON ولا ضغط بيانات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-016",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب",
+  "difficulty": "متوسط",
+  "question": "العميل (Client) هو الطرف الذي:",
+  "options": [
+   "يستقبل الطلبات",
+   "يطلب البيانات أو المعالجة",
+   "يخزّن البيانات",
+   "يشفّر الاتصال"
+  ],
+  "correct_index": 1,
+  "explanation": "العميل هو الطرف اللي بيطلب البيانات أو المعالجة. استقبال الطلبات وتخزين البيانات وظايف السيرفر وقاعدة البيانات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-017",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات",
+  "difficulty": "صعب",
+  "question": "واجهة برمجة التطبيقات (API) في سياق البيانات المفتوحة هي:",
+  "options": [
+   "ملف بيانات",
+   "قواعد لتفاعل البرمجيات ووسيلة للحصول على البيانات",
+   "موقع ويب",
+   "قاعدة بيانات"
+  ],
+  "correct_index": 1,
+  "explanation": "الـAPI قواعد لتفاعل البرمجيات ووسيلة منظمة للحصول على البيانات. مش ملف بيانات ولا موقع ولا قاعدة بيانات، لكنها الاتفاق اللي بيخلي برنامج يطلب من برنامج تاني.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "web-018",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-1: أنواع الوسائط وخصائصها",
+  "difficulty": "صعب",
+  "question": "الميزة التي تخصّ الموقع وحده بين الوسائط هي:",
+  "options": [
+   "تُحدَّث معلوماته في أي وقت",
+   "يُقرأ بلا إنترنت",
+   "يخاطب السمع",
+   "يصل لناس كثيرين"
+  ],
+  "correct_index": 0,
+  "explanation": "الميزة الخاصة بالموقع إن معلوماته بتتحدث في أي وقت. القراءة بلا إنترنت والسمع والوصول لناس كتير خصائص وسائط تانية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-019",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-1: أنواع الوسائط وخصائصها",
+  "difficulty": "متوسط",
+  "question": "التفاعل ثنائي الاتجاه في المواقع يتمّ عن طريق:",
+  "options": [
+   "الصور",
+   "النماذج والتعليقات",
+   "الفيديو",
+   "الروابط"
+  ],
+  "correct_index": 1,
+  "explanation": "التفاعل ثنائي الاتجاه في المواقع بيتم عن طريق النماذج والتعليقات، لأن المستخدم بيبعت مش بيستقبل بس. الصور والفيديو والروابط عرض أحادي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-020",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع",
+  "difficulty": "متوسط",
+  "question": "البيرسونا هي:",
+  "options": [
+   "مجموعة إحصائية",
+   "موظف في الفريق",
+   "مستخدم حقيقي",
+   "صورة نمطية للمستخدم محدّدة كشخص ملموس"
+  ],
+  "correct_index": 3,
+  "explanation": "البيرسونا صورة نمطية للمستخدم محددة كشخص ملموس باحتياجاته. مش مجموعة إحصائية ولا موظف في الفريق ولا مستخدم حقيقي بعينه.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-021",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع",
+  "difficulty": "صعب",
+  "question": "المبدأ الذي يجعل التصميم متسقًا فلا يتوه المستخدم هو:",
+  "options": [
+   "التكرار",
+   "المحاذاة",
+   "التقارب",
+   "التباين"
+  ],
+  "correct_index": 0,
+  "explanation": "التكرار هو المبدأ اللي بيخلي التصميم متسق فالمستخدم ميتوهش، لأن نفس العناصر بتتكرر بنفس الشكل. المحاذاة والتقارب والتباين وظايف تانية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-022",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع",
+  "difficulty": "متوسط",
+  "question": "المبدأ الذي يُبرز أهمّ العناصر فورًا هو:",
+  "options": [
+   "التكرار",
+   "التباين",
+   "التقارب",
+   "المحاذاة"
+  ],
+  "correct_index": 1,
+  "explanation": "التباين هو اللي بيبرز أهم عنصر فورًا. التكرار للاتساق، والتقارب للتجميع، والمحاذاة لخط أساس مشترك.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-023",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية",
+  "difficulty": "صعب",
+  "question": "معدل التحويل (CVR) يقيس نسبة الزيارات التي:",
+  "options": [
+   "استغرقت وقتًا طويلًا",
+   "شاهدت الصفحة",
+   "وصلت للإجراء المستهدف",
+   "ارتدّت"
+  ],
+  "correct_index": 2,
+  "explanation": "معدل التحويل CVR بيقيس نسبة الزيارات اللي وصلت للإجراء المستهدف. الارتداد مؤشر تاني، ووقت الزيارة وحجم المشاهدة مش تحويل.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-024",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية",
+  "difficulty": "متوسط",
+  "question": "اختبار A/B ينتمي إلى التقييم:",
+  "options": [
+   "الاستدلالي",
+   "الشخصي",
+   "الكيفي",
+   "الكمّي"
+  ],
+  "correct_index": 3,
+  "explanation": "اختبار A/B بيقارن خيارين ببيانات حقيقية، فهو تقييم كمي. الكيفي بيسأل ليه، والاستدلالي بيفحص الخبراء.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-025",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية",
+  "difficulty": "صعب",
+  "question": "اختبار قابلية الاستخدام يعني:",
+  "options": [
+   "ملاحظة العمليات الفعلية لتحديد النقاط الصعبة",
+   "مقارنة تصميمين",
+   "سؤال الخبراء",
+   "قياس عدد الزيارات"
+  ],
+  "correct_index": 0,
+  "explanation": "اختبار قابلية الاستخدام معناه ملاحظة المستخدمين وهو بيستخدموا فعليًا لتحديد النقاط الصعبة. مقارنة تصميمين A/B، وسؤال الخبراء استدلالي، وعدد الزيارات مؤشر كمي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-026",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية",
+  "difficulty": "صعب",
+  "question": "التقييم الاستدلالي (Heuristic evaluation) يعتمد على:",
+  "options": [
+   "بيانات المستخدمين",
+   "فحص خبراء وفق مبادئ معروفة",
+   "اختبار A/B",
+   "عدد الزيارات"
+  ],
+  "correct_index": 1,
+  "explanation": "التقييم الاستدلالي بيعتمد على فحص خبراء وفق مبادئ معروفة، مش على بيانات مستخدمين ولا A/B ولا عدد زيارات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-027",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية",
+  "difficulty": "صعب",
+  "question": "مرات مشاهدة الصفحة (PV) مؤشر يقيس:",
+  "options": [
+   "سرعة التحميل",
+   "نتائج العمل",
+   "مدى انتشار الموقع وحجم ظهوره",
+   "رضا المستخدم"
+  ],
+  "correct_index": 2,
+  "explanation": "مرات مشاهدة الصفحة PV بتقيس مدى انتشار الموقع وحجم ظهوره، مش سرعة التحميل ولا رضا المستخدم ولا نتايج العمل.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-028",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-4: عملية التحسين التكراري للمواقع",
+  "difficulty": "متوسط",
+  "question": "ترتيب خطوات PDCA هو:",
+  "options": [
+   "خطّط ← نفّذ ← افحص ← تصرّف",
+   "خطّط ← افحص ← نفّذ ← تصرّف",
+   "افحص ← خطّط ← نفّذ ← تصرّف",
+   "نفّذ ← خطّط ← افحص ← تصرّف"
+  ],
+  "correct_index": 0,
+  "explanation": "ترتيب PDCA: خطط ثم نفذ ثم افحص ثم تصرف. أي ترتيب بيقدم الفحص على التنفيذ أو التصرف على الفحص غلط.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-029",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-4: عملية التحسين التكراري للمواقع",
+  "difficulty": "متوسط",
+  "question": "الخطوة الأولى في التفكير التصميمي هي:",
+  "options": [
+   "النموذج الأولي",
+   "الاختبار",
+   "توليد الأفكار",
+   "التعاطف"
+  ],
+  "correct_index": 3,
+  "explanation": "الخطوة الأولى في التفكير التصميمي هي التعاطف مع المستخدم. النموذج الأولي والاختبار وتوليد الأفكار خطوات بعدها.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
+ },
+ {
+  "id": "web-030",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 4-4: عملية التحسين التكراري للمواقع",
+  "difficulty": "صعب",
+  "question": "عبارة «الموقع بيخلص وبعد كده مافيش شغل» هي:",
+  "options": [
+   "صحيحة",
+   "غلط — التحسين بيتكرّر في دورات",
+   "صحيحة جزئيًّا",
+   "تعتمد على الموقع"
+  ],
+  "correct_index": 1,
+  "explanation": "العبارة غلط، لأن الموقع بيستمر في دورات تحسين بعد الإطلاق. القول إن الموقع بيخلص وبعدها مافيش شغل بيتجاهل PDCA والتحسين التكراري.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"
  }
 ];
 function valid(q) {
@@ -2405,4 +2882,5 @@ const ALL = load();
 function subjects() { return [...new Set(ALL.map((q) => q.subject))]; }
 function lessons(subject) { return [...new Set(ALL.filter((q) => q.subject === subject).map((q) => q.lesson))]; }
 function pick(subject, lesson) { return ALL.filter((q) => q.subject === subject && q.lesson === lesson); }
-module.exports = { ALL, subjects, lessons, pick, valid };
+function countBySubject() { const o = {}; ALL.forEach((q) => { o[q.subject] = (o[q.subject] || 0) + 1; }); return o; }
+module.exports = { ALL, subjects, lessons, pick, valid, countBySubject };
