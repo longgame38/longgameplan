@@ -476,10 +476,11 @@ async function onCallback(cq) {
     await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الملف…' }).catch(() => {});
     try {
       const html = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources });
+      const htmlPrint = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources , shortSources: true });
       const pdfmod = require('./pdf');
       if (pdfmod.available()) {
         try {
-          const buf = await pdfmod.htmlToPdf(html);
+          const buf = await pdfmod.htmlToPdf(htmlPrint);
           await sendPdf(chatId, 'research.pdf', buf, 'ملف البحث PDF: غلاف + فهرس + أقسام ومصادرها + أسئلة المناقشة.');
           console.log('[tg] research pdf chat=%s bytes=%d', chatId, buf.length);
           return;
