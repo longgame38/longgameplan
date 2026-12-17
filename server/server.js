@@ -64,12 +64,13 @@ app.post('/api/login', async (req, res) => {
 
 app.post('/api/logout', (req, res) => { A.clearCookie(res, A.COOKIE); res.json({ ok: true }); });
 
-// gate everything that is not the login screen, the admin area, or the health check
+// Open access: the site is public, no code gate. Only the admin area is protected.
+// Set CODE_GATE=on in the environment to bring the code gate back (kept intact below).
+const CODE_GATE = String(process.env.CODE_GATE || '').toLowerCase() === 'on';
+
 app.use(async (req, res, next) => {
-  if (req.path.startsWith('/api/health') || req.path.startsWith('/api/models')) return next();
-  if (req.path.startsWith('/api/bot/')) return next();   // bot channel: shared secret, checked in its own handler
-  if (req.path === '/welcome' || req.path === '/api/login' || req.path === '/api/logout') return next();
-  if (req.path === '/favicon.ico') return next();
+  const adminPath = (req.path === '/admin' || req.path.startsWith('/api/admin'));
+  if (!adminPath && !CODE_GATE) return next();          // public site
 
   // admin: a token in the URL sets an admin cookie, then /admin works
   if (req.query && req.query.k && ADMIN_TOKEN && req.query.k === ADMIN_TOKEN) {
@@ -77,8 +78,13 @@ app.use(async (req, res, next) => {
     A.setCookie(res, A.mint(A.ADMIN_COOKIE, { admin: true }, 365));
     return next();
   }
-  if (A.isAdmin(req)) return next();            // his own link opens the admin area and the site
-  if (req.path === '/admin' || req.path.startsWith('/api/admin')) return res.redirect('/welcome');
+  if (A.isAdmin(req)) return next();            // his own link opens the admin area
+  if (adminPath) return res.redirect('/welcome');
+
+  if (req.path.startsWith('/api/health') || req.path.startsWith('/api/models')) return next();
+  if (req.path.startsWith('/api/bot/')) return next();   // bot channel: shared secret, checked in its own handler
+  if (req.path === '/welcome' || req.path === '/api/login' || req.path === '/api/logout') return next();
+  if (req.path === '/favicon.ico') return next();
 
   const s = A.sessionOf(req);
   if (s) {
