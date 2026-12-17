@@ -709,6 +709,18 @@ function register(app) {
     });
   });
 
+  // full getWebhookInfo for the admin: /api/admin/tg/hook?k=<ADMIN_TOKEN>
+  app.get('/api/admin/tg/hook', async function (req, res) {
+    const k = String((req.query && req.query.k) || '');
+    if (!process.env.ADMIN_TOKEN || k !== process.env.ADMIN_TOKEN) return res.status(401).json({ error: 'unauthorised' });
+    try {
+      const j = await api('getWebhookInfo', {});
+      res.json(j.result || j);
+    } catch (e) {
+      res.status(500).json({ error: String((e && e.message) || e).slice(0, 200) });
+    }
+  });
+
   // re-point the webhook on demand: /api/admin/tg/rehook?k=<ADMIN_TOKEN>
   app.get('/api/admin/tg/rehook', function (req, res) {
     const k = String((req.query && req.query.k) || '');
@@ -800,6 +812,7 @@ function register(app) {
         const r = (info && info.result) || {};
         console.log('[tg] hook info: url=%s pending=%d last_error=%s',
           r.url || '(none)', r.pending_update_count || 0, r.last_error_message || '-');
+        console.log('[tg] hook allowed_updates: %s', JSON.stringify(r.allowed_updates || null));
       } catch (e) {
         console.log('[tg] hook info failed', String((e && e.message) || e).slice(0, 120));
       }
