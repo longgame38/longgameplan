@@ -128,6 +128,77 @@ function pairs() {
   return out;
 }
 
+/* plain-text call for prompts that need their own shape (research plans, reviews) */
+async function solveRaw(opts) {
+  const system = String((opts && opts.system) || '');
+  const user = String((opts && opts.user) || '');
+  const maxTokens = Math.min(2000, Math.max(200, (opts && opts.maxTokens) || 1200));
+  const errors = [];
+  const started = Date.now();
+  for (const pair of pairs()) {
+    const name = pair[0], model = pair[1], key = name + ':' + model;
+    if (!KEY[name]) continue;
+    if ((down.get(key) || 0) > Date.now()) continue;
+    if (Date.now() - started > 40000) { errors.push('deadline'); break; }
+    try {
+      const raw = await withTimeout(CALL_RAW[name]({ system: system, user: user, model: model, maxTokens: maxTokens }), TIMEOUTS[name] || 15000, name);
+      const text = String(raw || '').trim();
+      if (!text) throw new Error(name + ': empty answer');
+      down.delete(key);
+      return { text: text, provider: name, model: model };
+    } catch (e) {
+      markDown(key, e);
+      errors.push(key + ': ' + e.message);
+    }
+  }
+  throw new Error('all providers failed: ' + errors.join(' | '));
+}
+
+async function rawGemini(o) {
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + o.model + ':generateContent?key=' + KEY.gemini, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: o.system }] },
+      contents: [{ parts: [{ text: o.user }] }],
+      generationConfig: { temperature: 0.3, maxOutputTokens: o.maxTokens }
+    })
+  });
+  if (!r.ok) throw classify('gemini', r.status);
+  const j = await r.json();
+  return (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || [])
+    .map(function (p) { return p.text || ''; }).join('');
+}
+
+async function rawGroq(o) {
+  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.groq },
+    body: JSON.stringify({
+      model: o.model,
+      messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.user }],
+      temperature: 0.3, max_tokens: o.maxTokens
+    })
+  });
+  if (!r.ok) throw classify('groq', r.status);
+  const j = await r.json();
+  return (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+}
+
+async function rawOpenRouter(o) {
+  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.openrouter },
+    body: JSON.stringify({
+      model: o.model,
+      messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.user }],
+      temperature: 0.3, max_tokens: o.maxTokens
+    })
+  });
+  if (!r.ok) throw classify('openrouter', r.status);
+  const j = await r.json();
+  return (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+}
+
+const CALL_RAW = { gemini: rawGemini, groq: rawGroq, openrouter: rawOpenRouter };
+
 async function solveWithFallback(input) {
   const errors = [];
   const started = Date.now();
@@ -205,4 +276,4 @@ async function listModels(name) {
   return out;
 }
 
-module.exports = { solveWithFallback, providerHealth, listModels, ORDER, MODELS, down };
+module.exports = { solveWithFallback, solveRaw, providerHealth, listModels, ORDER, MODELS, down };
