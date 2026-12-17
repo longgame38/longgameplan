@@ -850,6 +850,22 @@ function register(app) {
     });
   });
 
+  // membership probe for diagnostics: /api/bot/tg-gate?chat=<id> with the bot key
+  app.get('/api/bot/tg-gate', async function (req, res) {
+    const got = String(req.get('x-bot-key') || '');
+    if (!BOT_SECRET || got !== BOT_SECRET) return res.status(401).json({ error: 'unauthorised' });
+    const chat = String((req.query && req.query.chat) || '');
+    if (!CHANNEL_ID) return res.json({ gate: false, channel: null, chat: chat });
+    try {
+      const r = await api('getChatMember', { chat_id: CHANNEL_ID, user_id: chat });
+      const st = (r && r.result && r.result.status) || '?';
+      console.log('[tg] gate probe chat=%s status=%s', chat, st);
+      return res.json({ gate: true, channel: CHANNEL_ID, chat: chat, status: st });
+    } catch (e) {
+      return res.json({ gate: true, channel: CHANNEL_ID, chat: chat, error: String((e && e.message) || e).slice(0, 160) });
+    }
+  });
+
   // full getWebhookInfo for the admin: /api/admin/tg/hook?k=<ADMIN_TOKEN>
   app.get('/api/admin/tg/hook', async function (req, res) {
     const k = String((req.query && req.query.k) || '');
