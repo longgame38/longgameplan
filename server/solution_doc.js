@@ -6,6 +6,14 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/* Latin and maths inside an Arabic line flip their brackets in RTL. Every run
+   that holds a Latin letter is isolated left-to-right so (u·v) stays (u·v). */
+function iso(text) {
+  return esc(text).replace(/[A-Za-z0-9][A-Za-z0-9_^{}()\[\]*+\-\/=<>.,'·×÷%]*/g, function (m) {
+    return /[A-Za-z]/.test(m) ? '<span dir="ltr" style="unicode-bidi:isolate">' + m + '</span>' : m;
+  });
+}
+
 function hostOf(u) {
   const m = String(u || '').match(/^https?:\/\/([^\/?#]+)/i);
   return m ? m[1].replace(/^www\./i, '') : '';
@@ -17,8 +25,8 @@ function solutionDoc(s, o) {
   o = o || {};
   const subject = esc(o.subject || '');
   const steps = (s.steps || []).map(function (st) {
-    return '<li><div class="st">' + esc(st.text) + '</div>'
-      + (st.why ? '<div class="why">ليه؟ ' + esc(st.why) + '</div>' : '')
+    return '<li><div class="st">' + iso(st.text) + '</div>'
+      + (st.why ? '<div class="why">ليه؟ ' + iso(st.why) + '</div>' : '')
       + '</li>';
   }).join('');
   const src = s.source
@@ -43,14 +51,14 @@ function solutionDoc(s, o) {
     + '</style></head><body>'
     + '<div class="kicker">ورقة حل · شرح وتدريب</div>'
     + '<h1>' + (subject || 'ورقة حل') + '</h1>'
-    + '<div class="q">' + esc(s.question) + '</div>'
-    + (s.idea ? '<h2>الفكرة</h2><p>' + esc(s.idea) + '</p>' : '')
+    + '<div class="q">' + iso(s.question) + '</div>'
+    + (s.idea ? '<h2>الفكرة</h2><p>' + iso(s.idea) + '</p>' : '')
     + (steps ? '<h2>الخطوات</h2><ol>' + steps + '</ol>' : '')
-    + '<h2>الإجابة النهائية</h2><div class="ans">' + esc(s.answer || '—') + '</div>'
-    + (s.warn ? '<h2>خد بالك</h2><div class="warn">' + esc(s.warn) + '</div>' : '')
+    + '<h2>الإجابة النهائية</h2><div class="ans">' + iso(s.answer || '—') + '</div>'
+    + (s.warn ? '<h2>خد بالك</h2><div class="warn">' + iso(s.warn) + '</div>' : '')
     + src
     + '<p class="rule">' + RULE + '</p>'
     + '</body></html>';
 }
 
-module.exports = { solutionDoc, RULE };
+module.exports = { solutionDoc, RULE, iso };
