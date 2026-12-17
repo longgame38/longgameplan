@@ -329,6 +329,23 @@ function botLimited(key) {
   rec.n++; botHits.set(key, rec);
   return rec.n > 30;
 }
+app.post('/api/bot/research', async (req, res) => {
+  if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
+  const b = req.body || {};
+  const mode = b.mode === 'review' ? 'review' : (b.mode === 'questions' ? 'questions' : 'plan');
+  const subject = String(b.subject || '').slice(0, 60);
+  const research = require('./research');
+  try {
+    if (mode === 'review') return res.json({ mode: mode, text: await research.review(subject, String(b.draft || '').slice(0, 6000)) });
+    if (mode === 'questions') return res.json({ mode: mode, text: await research.questions(subject) });
+    const text = await research.plan(subject, String(b.question || '').slice(0, 500));
+    return res.json({ mode: mode, text: text, sources: research.sources(subject, b.question) });
+  } catch (e) {
+    console.error('[bot] research failed', String((e && e.message) || e).slice(0, 300));
+    return res.status(503).json({ error: 'providers', message: 'الإجابة اتأخرت. جرّب تاني بعد شوية.' });
+  }
+});
+
 app.post('/api/bot/ask', async (req, res) => {
   if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
   const body = req.body || {};
