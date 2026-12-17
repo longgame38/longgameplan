@@ -40,7 +40,7 @@ function safeNext(v) {
   return s.startsWith('/') && !s.startsWith('//') ? s : '/';
 }
 
-app.get('/welcome', (req, res) => res.sendFile(path.join(ROOT, 'welcome.html')));
+// /welcome is served by the html middleware below, so it gets the footer line too
 
 app.post('/api/login', async (req, res) => {
   try {
