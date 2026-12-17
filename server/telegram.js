@@ -8,6 +8,7 @@ const { CHAPTERS, QUESTIONS } = require('./practice');
 const plan = require('./schedule');
 const hard = require('./hardq');
 const research = require('./research');
+const catalog = require('./catalog');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const BOT_SECRET = process.env.BOT_SECRET || '';
@@ -423,13 +424,37 @@ async function onCallback(cq) {
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: e.text, parse_mode: 'HTML', reply_markup: e.kb });
   }
   if (parts[0] === 'rs') {
-    const sub = research.SUBJECTS[Number(parts[1])];
+    const si = Number(parts[1]);
+    const sub = research.SUBJECTS[si];
     if (!sub) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(() => {});
-    rs.set(chatId, { subject: sub, step: 'question' });
+    rs.set(chatId, { subject: sub, step: 'topic' });
+    const list = catalog.topics(sub);
+    const rows = list.map((t, ti) => [{ text: t.title, callback_data: 'rt|' + si + '|' + ti }]);
+    rows.push([{ text: '✍️ اكتب موضوعك', callback_data: 'rq|' + si }]);
+    rows.push([{ text: '🔙 المواد', callback_data: 'research' }]);
+    console.log('[tg] research topics chat=%s subject=%s n=%d', chatId, sub, list.length);
     return api('editMessageText', {
-      chat_id: chatId, message_id: msgId, text: askQuestion(sub), parse_mode: 'HTML',
-      reply_markup: { inline_keyboard: [[{ text: '🪄 ساعدني أصيغ السؤال', callback_data: 'rq|' + parts[1] }], [{ text: '🔙 المواد', callback_data: 'research' }]] }
+      chat_id: chatId, message_id: msgId, parse_mode: 'HTML',
+      text: '<b>' + esc(sub) + '</b>\n' + plan.AR(list.length) + ' موضوع رسمي. اختار موضوع أو اكتب موضوعك:',
+      reply_markup: { inline_keyboard: rows }
     });
+  }
+  if (parts[0] === 'rt') {
+    const si = Number(parts[1]), ti = Number(parts[2]);
+    const sub = research.SUBJECTS[si];
+    const t = catalog.topics(sub)[ti];
+    if (!t) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(() => {});
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الإطار…' }).catch(() => {});
+    const st = { subject: sub, step: 'plan', code: t.code, title: t.title, question: t.title + ' — ' + t.q };
+    rs.set(chatId, st);
+    console.log('[tg] research topic chat=%s code=%s', chatId, t.code);
+    return researchPlan(chatId, st);
+  }
+  if (parts[0] === 'rg') {
+    const st = rs.get(chatId);
+    if (!st || !st.subject) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ بحث جديد', show_alert: false }).catch(() => {});
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجدد الإطار…' }).catch(() => {});
+    return researchPlan(chatId, st);
   }
   if (parts[0] === 'rq') {
     const sub = research.SUBJECTS[Number(parts[1])];
@@ -450,7 +475,7 @@ async function onCallback(cq) {
     if (!st || !st.planText) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ بحث جديد الأول', show_alert: false }).catch(() => {});
     await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الملف…' }).catch(() => {});
     try {
-      const html = research.exportHtml({ subject: st.subject, question: st.question, planText: st.planText, sources: st.sources });
+      const html = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources });
       await sendDoc(chatId, 'research-plan.html', html, 'خطة البحث + الأسئلة + المصادر. افتحه في Word أو اطبعه PDF.');
       console.log('[tg] research export chat=%s', chatId);
     } catch (e) {
@@ -631,8 +656,8 @@ function sourcesText(list) {
 
 function planKeyboard() {
   return { inline_keyboard: [
-    [{ text: '📄 ملف الخطة', callback_data: 'rx' }, { text: '✍️ راجع مسودتي', callback_data: 'rr' }],
-    [{ text: '🔁 بحث تاني', callback_data: 'research' }]
+    [{ text: '📄 ملف البحث', callback_data: 'rx' }, { text: '✍️ راجع مسودتي', callback_data: 'rr' }],
+    [{ text: '🔄 إعادة إنشاء', callback_data: 'rg' }, { text: '🆕 نسخة جديدة', callback_data: 'research' }]
   ] };
 }
 
@@ -652,7 +677,7 @@ async function researchPlan(chatId, state) {
   const src = research.sources(state.subject, state.question);
   let text;
   try {
-    text = await queued(() => research.plan(state.subject, state.question, src));
+    text = await queued(() => research.outline(state.subject, state.question, src, state.team));
   } catch (e) {
     console.error('[tg] research plan failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
     return send(chatId, 'مقدرتش أجهّز الخطة دلوقتي. جرّب تاني بعد شوية.', { reply_markup: MAIN_KB });
