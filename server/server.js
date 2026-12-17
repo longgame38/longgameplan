@@ -336,7 +336,7 @@ app.post('/api/bot/solve', async (req, res) => {
   try {
     const solver = require('./solver');
     const doc = require('./solution_doc');
-    const sh = await solver.sheet(String(b.question || ''), String(b.subject || '').slice(0, 40));
+    const sh = await solver.sheet(String(b.question || ''), String(b.subject || '').slice(0, 40), b.image ? String(b.image).slice(0, 6000000) : null);
     const out = { ok: true, ms: Date.now() - t0, sheet: sh };
     if (b.mode === 'pdf' || b.raw) {
       const html = doc.solutionDoc(sh, { subject: b.subject });
