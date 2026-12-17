@@ -67,6 +67,7 @@ app.post('/api/logout', (req, res) => { A.clearCookie(res, A.COOKIE); res.json({
 // gate everything that is not the login screen, the admin area, or the health check
 app.use(async (req, res, next) => {
   if (req.path.startsWith('/api/health') || req.path.startsWith('/api/models')) return next();
+  if (req.path.startsWith('/api/bot/')) return next();   // bot channel: shared secret, checked in its own handler
   if (req.path === '/welcome' || req.path === '/api/login' || req.path === '/api/logout') return next();
   if (req.path === '/favicon.ico') return next();
 
@@ -265,6 +266,40 @@ app.post('/api/ask', async (req, res) => {
     ? { used: usedAfter, left: null, cap: null, unlimited: true }
     : { used: usedAfter, left: Math.max(0, CAP - usedAfter), cap: CAP };
   res.json(Object.assign({ convId: id, intro: result.intro, answer: result.answer, steps: result.steps, trap: result.trap, confidence: result.confidence, provider: result.provider }, quota));
+});
+
+/* ---------------- bot channel (Telegram bot, shared secret, no code gate) ---------------- */
+const BOT_SECRET = process.env.BOT_SECRET || '';
+function botOK(req) {
+  const got = String(req.get('x-bot-key') || '');
+  if (!BOT_SECRET || got.length !== BOT_SECRET.length) return false;
+  try { return crypto.timingSafeEqual(Buffer.from(got), Buffer.from(BOT_SECRET)); } catch (e) { return false; }
+}
+const botHits = new Map();   // simple per-minute guard so one leaked key cannot burn the day
+function botLimited(key) {
+  const now = Date.now();
+  const rec = botHits.get(key) || { n: 0, t: now };
+  if (now - rec.t > 60e3) { rec.n = 0; rec.t = now; }
+  rec.n++; botHits.set(key, rec);
+  return rec.n > 30;
+}
+app.post('/api/bot/ask', async (req, res) => {
+  if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
+  const body = req.body || {};
+  const text = typeof body.text === 'string' ? body.text.trim().slice(0, 2000) : '';
+  if (!text) return res.status(400).json({ error: 'empty' });
+  const chat = String(body.chat || 'anon').slice(0, 40);
+  if (botLimited(chat)) return res.status(429).json({ error: 'busy', message: 'استنى شوية وجرب تاني.' });
+  const history = Array.isArray(body.history)
+    ? body.history.slice(-8).map(m => ({ role: m && m.role === 'assistant' ? 'assistant' : 'user', text: String((m && m.text) || '').slice(0, 1500) }))
+    : [];
+  try {
+    const r = await solveWithFallback({ image: '', text, history });
+    return res.json({ intro: r.intro, steps: r.steps, answer: r.answer, trap: r.trap, confidence: r.confidence, provider: r.provider });
+  } catch (e) {
+    console.error('[bot] providers failed', new Date().toISOString(), String((e && e.message) || e).slice(0, 400));
+    return res.status(503).json({ error: 'providers', retry: true, message: 'الإجابة اتأخرت. ابعت تاني بعد شوية.' });
+  }
 });
 
 setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) => { if (c.last < cut) convs.delete(k); }); }, 10 * 60e3).unref();
