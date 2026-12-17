@@ -107,6 +107,78 @@ const HELP = [
 const histories = new Map();   // chatId -> [{role,text}]
 const practice = new Map();    // chatId -> {i, ans:{}}
 
+/* ------------------------- load protection -------------------------
+   One student can't flood the provider, and a crowd can't take the
+   service down: per-user gap, a small queue, a cache, and clear words
+   instead of silence when a provider answers 429. */
+const ASK_GAP = 45 * 1000;      // one AI question per chat per 45s
+const MAX_INFLIGHT = 3;         // solver calls running at the same time
+const MAX_QUEUE = 25;           // waiting students before we say "busy"
+const CACHE_TTL = 6 * 3600e3;   // same question answered within 6h: reuse
+const CACHE_MAX = 600;
+const lastAsk = new Map();      // chatId -> ts of last AI question
+const askCache = new Map();     // normalised question -> {body, t}
+const waiters = [];
+let inflight = 0;
+
+function normKey(text) {
+  return String(text || '').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ').trim().slice(0, 300);
+}
+function cacheGet(k) {
+  const c = askCache.get(k);
+  if (!c) return null;
+  if (Date.now() - c.t > CACHE_TTL) { askCache.delete(k); return null; }
+  return c.body;
+}
+function cacheSet(k, body) {
+  if (askCache.size >= CACHE_MAX) {
+    const first = askCache.keys().next();
+    if (!first.done) askCache.delete(first.value);
+  }
+  askCache.set(k, { body: body, t: Date.now() });
+}
+function queued(fn) {
+  return new Promise(function (resolve, reject) {
+    const run = function () {
+      inflight++;
+      Promise.resolve().then(fn).then(resolve, reject).finally(function () {
+        inflight--;
+        const next = waiters.shift();
+        if (next) next();
+      });
+    };
+    if (inflight < MAX_INFLIGHT) run();
+    else if (waiters.length < MAX_QUEUE) waiters.push(run);
+    else { const e = new Error('queue full'); e.kind = 'busy'; reject(e); }
+  });
+}
+function errorText(e) {
+  const m = String((e && e.message) || e);
+  if (e && e.kind === 'busy') return 'الخدمة مزحومة دلوقتي 🙏 جرّب بعد دقيقة.';
+  if (/429|exhausted|quota|rate.?limit/i.test(m)) return 'الطلبات كتير دلوقتي. استنى دقيقة وجرّب تاني 🙏';
+  if (/timed out/i.test(m)) return 'الرد اتأخر عن المعتاد. ابعت تاني بعد شوية.';
+  return 'السؤال وصل بس الإجابة اتأخرت. ابعت تاني بعد شوية.';
+}
+
+/* channels the bot is added to are logged so the subscription gate can be
+   pointed at the right one without guessing a chat id */
+const seenChats = new Map();   // id -> {id, username, title, type, why, at}
+function noteChat(chat, why) {
+  if (!chat || !chat.id) return;
+  const type = chat.type || '';
+  if (type !== 'channel' && type !== 'supergroup' && type !== 'group') return;
+  seenChats.set(chat.id, {
+    id: chat.id, username: chat.username || '', title: chat.title || '',
+    type: type, why: why, at: new Date().toISOString()
+  });
+  console.log('[tg] chat seen why=%s id=%s username=%s title=%s', why, chat.id, chat.username || '-', chat.title || '-');
+}
+
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -431,6 +503,28 @@ async function onCallback(cq) {
 /* ------------------------------ messages ------------------------------ */
 async function askAndReply(chatId, text) {
   const history = histories.get(chatId) || [];
+  const now = Date.now();
+  const prev = lastAsk.get(chatId) || 0;
+  if (now - prev < ASK_GAP) {
+    const wait = Math.ceil((ASK_GAP - (now - prev)) / 1000);
+    console.log('[tg] rate limited chat=%s wait=%ds', chatId, wait);
+    return send(chatId, '⏳ استنى شوية — سؤال كل ' + plan.AR(45) + ' ثانية. جرّب تاني بعد ' + plan.AR(wait) + ' ثانية.', { reply_markup: MAIN_KB });
+  }
+  lastAsk.set(chatId, now);
+
+  const key = normKey(text);
+  const fresh = !history.length && key.length >= 8;
+  if (fresh) {
+    const hit = cacheGet(key);
+    if (hit) {
+      console.log('[tg] cache hit chat=%s', chatId);
+      return send(chatId, hit, { reply_markup: { inline_keyboard: [
+        [{ text: '🔁 مسألة تانية', callback_data: 'again' }, { text: '📝 امتحنّي', callback_data: 'exam' }],
+        [{ text: '📚 المواد', callback_data: 'subjects' }]
+      ] } });
+    }
+  }
+
   await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
   let thinkingId = null;
   const thinkTimer = setTimeout(() => {
@@ -444,16 +538,17 @@ async function askAndReply(chatId, text) {
   };
   let data;
   try {
-    data = await solveWithFallback({ image: '', text, history: history.slice(-8) });
+    data = await queued(() => solveWithFallback({ image: '', text, history: history.slice(-8) }));
   } catch (e) {
     await clearThinking();
-    console.error('[tg] solver failed', String((e && e.message) || e).slice(0, 300));
-    return send(chatId, 'السؤال وصل بس الإجابة اتأخرت. ابعت تاني بعد شوية.', { reply_markup: MAIN_KB });
+    console.error('[tg] solver failed chat=%s inflight=%d waiting=%d %s', chatId, inflight, waiters.length, String((e && e.message) || e).slice(0, 300));
+    return send(chatId, errorText(e), { reply_markup: MAIN_KB });
   }
   await clearThinking();
   const body = shapeAnswer(data);
   if (!body) return send(chatId, 'مقدرتش أطلع إجابة واضحة. جرّب تصيغ السؤال تاني.', { reply_markup: MAIN_KB });
-  console.log('[tg] answered chat=%s chars=%d provider=%s', chatId, body.length, data.provider || '?');
+  console.log('[tg] answered chat=%s chars=%d provider=%s inflight=%d waiting=%d', chatId, body.length, data.provider || '?', inflight, waiters.length);
+  if (fresh) cacheSet(key, body);
   try {
     await send(chatId, body, {
       reply_markup: { inline_keyboard: [
@@ -522,6 +617,33 @@ function register(app) {
   if (!TOKEN) { console.log('[tg] no TELEGRAM_BOT_TOKEN — bot channel idle'); return; }
   plan.load();
 
+  // read-only peek at what the bot has seen, so the gate can be pointed at the
+  // real channel: /api/admin/tg?k=<ADMIN_TOKEN>
+  app.get('/api/admin/tg', function (req, res) {
+    const k = String((req.query && req.query.k) || '');
+    if (!process.env.ADMIN_TOKEN || k !== process.env.ADMIN_TOKEN) return res.status(401).json({ error: 'unauthorised' });
+    res.json({
+      gate: CHANNEL_ID || '',
+      gateOn: !!CHANNEL_ID,
+      chats: Array.from(seenChats.values()),
+      inflight: inflight,
+      waiting: waiters.length,
+      cacheSize: askCache.size,
+      usersAsking: lastAsk.size,
+      uptimeSec: Math.round(process.uptime())
+    });
+  });
+
+  // keep the maps from growing without bound on a long-lived process
+  setInterval(function () {
+    const cut = Date.now() - 60 * 60e3;
+    lastAsk.forEach(function (t, k) { if (t < cut) lastAsk.delete(k); });
+    if (histories.size > 4000) {
+      let n = histories.size - 3000;
+      histories.forEach(function (v, k) { if (n-- > 0) histories.delete(k); });
+    }
+  }, 10 * 60e3).unref();
+
   app.post(HOOK_PATH, (req, res) => {
     const got = String(req.get('x-telegram-bot-api-secret-token') || '');
     if (got !== HOOK_SECRET) return res.status(401).end();
@@ -542,6 +664,20 @@ function register(app) {
           console.log('[tg] gate blocked chat=%s', from);
           return;
         }
+        if (upd.my_chat_member) {
+          const c = upd.my_chat_member.chat;
+          const st = (upd.my_chat_member.new_chat_member && upd.my_chat_member.new_chat_member.status) || '?';
+          noteChat(c, 'my_chat_member:' + st);
+          return;
+        }
+        if (upd.chat_member) { noteChat(upd.chat_member.chat, 'chat_member'); return; }
+        if (upd.channel_post) {
+          noteChat(upd.channel_post.chat, 'channel_post');
+          return;
+        }
+        if (upd.message && upd.message.chat && upd.message.chat.type !== 'private') {
+          noteChat(upd.message.chat, 'message');   // groups still get answered
+        }
         if (upd.callback_query) return await onCallback(upd.callback_query);
         if (upd.message) return await onMessage(upd.message);
       } catch (e) {
@@ -558,7 +694,7 @@ function register(app) {
         body: JSON.stringify({
           url: SITE + HOOK_PATH,
           secret_token: HOOK_SECRET,
-          allowed_updates: ['message', 'callback_query'],
+          allowed_updates: ['message', 'callback_query', 'my_chat_member', 'chat_member', 'channel_post'],
           drop_pending_updates: true
         })
       });
@@ -587,6 +723,7 @@ function register(app) {
   setTimeout(() => setHook(1), 1500);
   console.log('[tg] bot channel registered at /api/bot/tg/<secret>');
   console.log('[tg] subscription gate: %s', CHANNEL_ID ? ('on for ' + CHANNEL_ID) : 'off (CHANNEL_ID not set)');
+  console.log('[tg] load guard: gap=%ds inflight=%d queue=%d cache=%d', Math.round(ASK_GAP / 1000), MAX_INFLIGHT, MAX_QUEUE, CACHE_MAX);
 }
 
 module.exports = { register, HOOK_PATH };
