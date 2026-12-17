@@ -329,6 +329,35 @@ function botLimited(key) {
   rec.n++; botHits.set(key, rec);
   return rec.n > 30;
 }
+app.post('/api/bot/solve', async (req, res) => {
+  if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
+  const b = req.body || {};
+  const t0 = Date.now();
+  try {
+    const solver = require('./solver');
+    const doc = require('./solution_doc');
+    const sh = await solver.sheet(String(b.question || ''), String(b.subject || '').slice(0, 40));
+    const out = { ok: true, ms: Date.now() - t0, sheet: sh };
+    if (b.mode === 'pdf' || b.raw) {
+      const html = doc.solutionDoc(sh, { subject: b.subject });
+      const pdfmod = require('./pdf');
+      if (!pdfmod.available()) return res.json({ ok: false, reason: 'no-renderer', sheet: sh });
+      const buf = await pdfmod.htmlToPdf(html);
+      console.log('[bot] solve pdf bytes=%d ms=%d', buf.length, Date.now() - t0);
+      if (b.raw) {
+        res.setHeader('content-type', 'application/pdf');
+        res.setHeader('content-disposition', 'inline; filename="solution.pdf"');
+        return res.end(buf);
+      }
+      out.pdf = { bytes: buf.length };
+    }
+    return res.json(out);
+  } catch (e) {
+    console.error('[bot] solve failed %s', String((e && e.message) || e).slice(0, 200));
+    return res.status(503).json({ ok: false, reason: String((e && e.message) || e).slice(0, 160) });
+  }
+});
+
 app.post('/api/bot/research', async (req, res) => {
   if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
   const b = req.body || {};
