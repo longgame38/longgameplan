@@ -19,18 +19,19 @@ const HOOK_PATH = '/api/bot/tg/' + HOOK_SECRET;
 const CHANNEL_ID = (process.env.CHANNEL_ID || '').trim();
 const CHANNEL_URL = (process.env.CHANNEL_URL || '').trim() ||
   (CHANNEL_ID.startsWith('@') ? 'https://t.me/' + CHANNEL_ID.slice(1) : '');
-const GATE_TTL = 3 * 60 * 1000;          // cache the membership answer per chat
+const GATE_TTL = 60 * 1000;              // cache the membership answer per chat (short: a student may join now)
 const gateCache = new Map();             // chatId -> {ok, t}
 
-async function isSubscriber(chatId) {
+async function isSubscriber(chatId, fresh) {
   if (!CHANNEL_ID) return true;
   const now = Date.now();
   const c = gateCache.get(chatId);
-  if (c && now - c.t < GATE_TTL) return c.ok;
+  if (!fresh && c && now - c.t < GATE_TTL) return c.ok;
   let ok = false;
   try {
     const r = await api('getChatMember', { chat_id: CHANNEL_ID, user_id: chatId });
     const st = r && r.result && r.result.status;
+    console.log('[tg] gate check chat=%s channel=%s status=%s fresh=%s', chatId, CHANNEL_ID, st || '?', !!fresh);
     ok = st === 'member' || st === 'administrator' || st === 'creator';
   } catch (e) {
     const msg = String((e && e.message) || '');
@@ -409,7 +410,7 @@ async function onCallback(cq) {
   if (parts[0] === 'pr') return startPractice(chatId, msgId);
   if (parts[0] === 'regate') {
     gateCache.delete(chatId);
-    const ok = await isSubscriber(chatId);
+    const ok = await isSubscriber(chatId, true);
     if (!ok) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'لسه مش شايفك في القناة', show_alert: true }).catch(() => {});
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: 'تمام ✅\nاختار:', parse_mode: 'HTML', reply_markup: menuKb() });
   }
@@ -939,7 +940,9 @@ function register(app) {
       try {
         const from = (upd.message && upd.message.chat && upd.message.chat.id) ||
                      (upd.callback_query && upd.callback_query.from && upd.callback_query.from.id);
-        if (from && !(await isSubscriber(from))) {
+        const isRegate = !!(upd.callback_query && String(upd.callback_query.data || '') === 'regate');
+        if (from && isRegate) gateCache.delete(from);
+        if (from && !(await isSubscriber(from, isRegate))) {
           if (upd.callback_query) {
             await api('answerCallbackQuery', { callback_query_id: upd.callback_query.id }).catch(() => {});
             const mid = upd.callback_query.message && upd.callback_query.message.message_id;
