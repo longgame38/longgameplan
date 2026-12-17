@@ -7,6 +7,7 @@ const { solveWithFallback } = require('./providers');
 const { CHAPTERS, QUESTIONS } = require('./practice');
 const plan = require('./schedule');
 const hard = require('./hardq');
+const research = require('./research');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const BOT_SECRET = process.env.BOT_SECRET || '';
@@ -51,10 +52,11 @@ const GATE_TEXT = '<b>اشترك الأول</b>\nالبوت ده لطلبة ال
 const BTN_ASK = 'اسأل مسألة';
 const BTN_EXAM = 'امتحنّي';
 const BTN_SUBJECTS = 'المواد';
+const BTN_RESEARCH = 'البحث';
 const BTN_PLAN = 'الجدول';
 const BTN_HARD = 'أسئلة صعبة';
 const MAIN_KB = {
-  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_SUBJECTS }]],
+  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_RESEARCH }, { text: BTN_SUBJECTS }]],
   resize_keyboard: true,
   is_persistent: true,
   input_field_placeholder: 'اكتب سؤالك أو اختار من الأزرار'
@@ -411,6 +413,58 @@ async function onCallback(cq) {
   if (parts[0] === 'menu') {
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: 'اختار:', parse_mode: 'HTML', reply_markup: menuKb() });
   }
+  if (parts[0] === 'research') {
+    const e = researchEntry();
+    rs.set(chatId, { step: 'subject' });
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: e.text, parse_mode: 'HTML', reply_markup: e.kb });
+  }
+  if (parts[0] === 'rs') {
+    const sub = research.SUBJECTS[Number(parts[1])];
+    if (!sub) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(() => {});
+    rs.set(chatId, { subject: sub, step: 'question' });
+    return api('editMessageText', {
+      chat_id: chatId, message_id: msgId, text: askQuestion(sub), parse_mode: 'HTML',
+      reply_markup: { inline_keyboard: [[{ text: '🪄 ساعدني أصيغ السؤال', callback_data: 'rq|' + parts[1] }], [{ text: '🔙 المواد', callback_data: 'research' }]] }
+    });
+  }
+  if (parts[0] === 'rq') {
+    const sub = research.SUBJECTS[Number(parts[1])];
+    if (!sub) return;
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز ٣ صيغ…' }).catch(() => {});
+    await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
+    let text;
+    try {
+      text = await queued(() => research.questions(sub));
+    } catch (e) {
+      return send(chatId, 'مقدرتش أقترح صيغ دلوقتي. اكتب سؤالك بنفسك وأنا أكمّل معاك.', { reply_markup: MAIN_KB });
+    }
+    rs.set(chatId, { subject: sub, step: 'question' });
+    return send(chatId, withRule('<b>٣ صيغ مقترحة لسؤال البحث — ' + esc(sub) + '</b>\n' + esc(text) + '\n\nاختار واحدة وابعتها زي ما هي، أو عدّلها.'));
+  }
+  if (parts[0] === 'rx') {
+    const st = rs.get(chatId);
+    if (!st || !st.planText) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ بحث جديد الأول', show_alert: false }).catch(() => {});
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الملف…' }).catch(() => {});
+    try {
+      const html = research.exportHtml({ subject: st.subject, question: st.question, planText: st.planText, sources: st.sources });
+      await sendDoc(chatId, 'research-plan.html', html, 'خطة البحث + الأسئلة + المصادر. افتحه في Word أو اطبعه PDF.');
+      console.log('[tg] research export chat=%s', chatId);
+    } catch (e) {
+      console.error('[tg] research export failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 160));
+      await send(chatId, 'مقدرتش أبعت الملف دلوقتي. جرّب تاني.', { reply_markup: MAIN_KB });
+    }
+    return;
+  }
+  if (parts[0] === 'rr') {
+    const st = rs.get(chatId) || { subject: research.SUBJECTS[0] };
+    st.step = 'draft';
+    rs.set(chatId, st);
+    return api('editMessageText', {
+      chat_id: chatId, message_id: msgId,
+      text: '<b>مراجعة المسودة</b>\nابعت مسودتك زي ما هي (نص عادي، أي طول).\n\nهقولك إيه الناقص، وإيه اللي محتاج مصدر، وإيه اللي ضعيف أو شكله منسوخ، وإزاي تنسّق المراجع.\n\n<i>' + research.RULE + '</i>',
+      parse_mode: 'HTML'
+    });
+  }
   if (parts[0] === 'hs') {
     const subs = hard.subjects();
     const si = Number(parts[1]);
@@ -549,6 +603,78 @@ async function onCallback(cq) {
   }
 }
 
+/* ------------------------------ research project ------------------------------ */
+const rs = new Map();   // chatId -> { subject, step: 'question' | 'draft', question }
+
+function researchEntry() {
+  const rows = research.SUBJECTS.map((sub, i) => [{ text: sub, callback_data: 'rs|' + i }]);
+  rows.push([{ text: '🔙 القائمة', callback_data: 'menu' }]);
+  return {
+    text: '<b>مساعد البحث</b>\nمشروع البكالوريا البحثي: ٤ مشروعات، ١٥ درجة جوه كل مادة، والتقييم فردي في الجلسات.\n\nأنا بساعدك تعمل البحث بنفسك: خطة، أسئلة إرشادية، مصادر، ومراجعة مسودتك — مش بكتب البحث عنك.\n\nاختار المادة:',
+    kb: { inline_keyboard: rows }
+  };
+}
+
+function askQuestion(subject) {
+  return '<b>' + esc(subject) + '</b>\nاكتب سؤال البحث اللي عايز تشتغل عليه في سطر أو اتنين.\n\nمش عارف تبدأ منين؟ دوس «ساعدني أصيغ السؤال» وأنا أقترح عليك ٣ صيغ تختار منها.';
+}
+
+function withRule(t) { return t + '\n\n<i>' + research.RULE + '</i>'; }
+
+function sourcesText(list) {
+  return '<b>مصادر تبدأ منها</b>\n' + list.map((s, i) => (i + 1) + '. <a href="' + esc(s.u) + '">' + esc(s.t) + '</a>').join('\n');
+}
+
+function planKeyboard() {
+  return { inline_keyboard: [
+    [{ text: '📄 ملف الخطة', callback_data: 'rx' }, { text: '✍️ راجع مسودتي', callback_data: 'rr' }],
+    [{ text: '🔁 بحث تاني', callback_data: 'research' }]
+  ] };
+}
+
+async function sendDoc(chatId, filename, content, caption) {
+  const form = new FormData();
+  form.append('chat_id', String(chatId));
+  form.append('document', new Blob([content], { type: 'text/html; charset=utf-8' }), filename);
+  if (caption) form.append('caption', caption);
+  const r = await fetch('https://api.telegram.org/bot' + TOKEN + '/sendDocument', { method: 'POST', body: form });
+  const j = await r.json().catch(function () { return {}; });
+  if (!r.ok || j.ok === false) throw new Error('sendDocument ' + r.status + ' ' + JSON.stringify(j.description || '').slice(0, 120));
+  return j;
+}
+
+async function researchPlan(chatId, state) {
+  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
+  const src = research.sources(state.subject, state.question);
+  let text;
+  try {
+    text = await queued(() => research.plan(state.subject, state.question, src));
+  } catch (e) {
+    console.error('[tg] research plan failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
+    return send(chatId, 'مقدرتش أجهّز الخطة دلوقتي. جرّب تاني بعد شوية.', { reply_markup: MAIN_KB });
+  }
+  state.planText = text;
+  state.sources = src;
+  state.step = 'plan';
+  rs.set(chatId, state);
+  console.log('[tg] research plan chat=%s subject=%s chars=%d', chatId, state.subject, text.length);
+  await send(chatId, withRule(sourcesText(src)), { reply_markup: MAIN_KB });
+  return send(chatId, withRule('<b>خطة البحث</b>\n' + esc(text)), { reply_markup: planKeyboard() });
+}
+
+async function researchReview(chatId, state) {
+  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
+  let text;
+  try {
+    text = await queued(() => research.review(state.subject, state.draft));
+  } catch (e) {
+    console.error('[tg] research review failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
+    return send(chatId, 'المراجعة اتأخرت. ابعت المسودة تاني بعد شوية.', { reply_markup: MAIN_KB });
+  }
+  console.log('[tg] research review chat=%s chars=%d', chatId, text.length);
+  return send(chatId, withRule('<b>مراجعة مسودتك</b>\n' + esc(text)), { reply_markup: planKeyboard() });
+}
+
 /* ------------------------------ messages ------------------------------ */
 async function askAndReply(chatId, text) {
   const t0 = Date.now();
@@ -678,6 +804,21 @@ async function onMessage(msg) {
   if (text === BTN_PLAN || text === '/schedule') {
     console.log('[tg] schedule chat=%s days=%d', chatId, plan.days().length);
     return send(chatId, '<b>الخطة</b>\n' + plan.AR(plan.days().length) + ' يوم. دوس على اليوم اللي عايزه:', { reply_markup: daysKeyboard(0) });
+  }
+  if (text === BTN_RESEARCH || text === '/research') {
+    const e = researchEntry();
+    rs.set(chatId, { step: 'subject' });
+    console.log('[tg] research entry chat=%s', chatId);
+    return send(chatId, e.text, { reply_markup: e.kb });
+  }
+  const rstate = rs.get(chatId);
+  if (rstate && rstate.step === 'question') {
+    rstate.question = text;
+    return researchPlan(chatId, rstate);
+  }
+  if (rstate && rstate.step === 'draft') {
+    rstate.draft = text;
+    return researchReview(chatId, rstate);
   }
   if (text === BTN_SUBJECTS || text === '/subjects') {
     const rows = SUBJECTS.map(([name, url]) => [{ text: name, url: url }]);
