@@ -601,6 +601,19 @@ body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
 .sv-clear{border:0;background:#f1ece0;color:#6b6459;border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:15px}
 .sv-foot{font-size:11.5px;color:#8b8375;padding:0 16px 14px;line-height:1.7;background:#fffdf8}
 </style>
+<style id="daypick">
+.sp-daypick{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px;margin:4px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sp-daypick::-webkit-scrollbar{display:none}
+.sp-daybtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;
+cursor:pointer;background:var(--white,#fffdf8);border:1.5px solid var(--hair,#e8e1d4);border-radius:12px;
+padding:8px 13px;min-width:60px;color:var(--ink,#221f1b);transition:background .15s ease,color .15s ease,border-color .15s ease}
+.sp-daybtn-n{font-size:14px;font-weight:700;line-height:1}
+.sp-daybtn-d{font-size:10px;color:var(--ink2,#5f574c);white-space:nowrap}
+.sp-daybtn.is-on{background:#0e4f4a;border-color:#0e4f4a;color:#fff}
+.sp-daybtn.is-on .sp-daybtn-d{color:#cfe4df}
+.sp-day[hidden]{display:none!important}
+.sp-week-hidden{display:none!important}
+</style>
 </head>
 <style id="dhikr-css">
 @import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
@@ -1392,5 +1405,45 @@ body{padding-bottom:104px}
     .catch(function(){ /* silence: the verse must never get in the way */ });
 })();
 </script>
+<script id="daypick">
+(function(){
+  var days=[].slice.call(document.querySelectorAll('.sp-day'));
+  var first=document.querySelector('.sp-days');
+  if(!days.length||!first) return;
+  var nav=document.createElement('nav');
+  nav.className='sp-daypick';
+  nav.setAttribute('aria-label','أيام الخطة');
+  days.forEach(function(card,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='sp-daybtn';
+    var num=card.getAttribute('data-day')||String(i+1);
+    var nameEl=card.querySelector('.sp-day-name');
+    b.innerHTML='<span class="sp-daybtn-n">'+num+'</span><span class="sp-daybtn-d">'+((nameEl&&nameEl.textContent)||'')+'</span>';
+    b.addEventListener('click',function(){ select(i,true); });
+    nav.appendChild(b);
+  });
+  first.parentNode.insertBefore(nav,first);
+  [].forEach.call(document.querySelectorAll('.sp-days'),function(d){
+    var p=d.previousElementSibling;
+    if(p&&p.tagName==='H2') p.classList.add('sp-week-hidden');
+  });
+  function select(i,scroll){
+    i=Math.max(0,Math.min(days.length-1,i));
+    days.forEach(function(c,j){ if(j===i){c.removeAttribute('hidden');}else{c.setAttribute('hidden','');} });
+    [].forEach.call(nav.children,function(b,j){
+      b.classList.toggle('is-on',j===i);
+      b.setAttribute('aria-pressed',j===i?'true':'false');
+    });
+    try{localStorage.setItem('sp-day-sel',String(i));}catch(e){}
+    if(scroll){ try{ nav.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }catch(e){} }
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem('sp-day-sel'); }catch(e){}
+  var off=0;
+  try{ off=Math.round((new Date().setHours(0,0,0,0)-new Date('2026-12-19T00:00:00').getTime())/86400000); }catch(e){}
+  var initial=saved!==null?(parseInt(saved,10)||0):off;
+  select(initial,false);
+})();
+</script>
 </body>
-             </html>
+  </html>
