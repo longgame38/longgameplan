@@ -710,7 +710,8 @@ function register(app) {
         if (upd.callback_query) return await onCallback(upd.callback_query);
         if (upd.message) return await onMessage(upd.message);
       } catch (e) {
-        console.error('[tg] handler', String((e && e.message) || e).slice(0, 300));
+        const m = String((e && e.message) || e);
+        if (!/message is not modified/i.test(m)) console.error('[tg] handler', m.slice(0, 300));
       }
     });
   });
@@ -724,7 +725,7 @@ function register(app) {
           url: SITE + HOOK_PATH,
           secret_token: HOOK_SECRET,
           allowed_updates: ['message', 'callback_query', 'my_chat_member', 'chat_member', 'channel_post'],
-          drop_pending_updates: true
+          drop_pending_updates: false   // never throw away a message that arrived while we were deploying
         })
       });
       const j = await r.json().catch(() => ({}));
