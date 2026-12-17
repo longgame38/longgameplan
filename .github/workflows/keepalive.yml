@@ -1,0 +1,22 @@
+# Keeps the free Render web service awake with a request every 10 minutes.
+# Render spins a free service down after 15 minutes idle and takes about a
+# minute to wake it, so this keeps answer time flat. Free plan grants 750
+# instance hours per workspace per month; one always-on service uses 720-744.
+name: keep-alive
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping the service
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 45 https://longgameplan-solver.onrender.com/api/health || echo 000)
+            echo "attempt $i -> $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "service did not answer 200"; exit 1
