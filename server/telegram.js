@@ -646,6 +646,14 @@ function register(app) {
     });
   });
 
+  // re-point the webhook on demand: /api/admin/tg/rehook?k=<ADMIN_TOKEN>
+  app.get('/api/admin/tg/rehook', function (req, res) {
+    const k = String((req.query && req.query.k) || '');
+    if (!process.env.ADMIN_TOKEN || k !== process.env.ADMIN_TOKEN) return res.status(401).json({ error: 'unauthorised' });
+    setHook(1);
+    res.json({ ok: true, note: 'setWebhook called; check the logs for [tg] webhook set / hook info' });
+  });
+
   // keep the maps from growing without bound on a long-lived process
   setInterval(function () {
     const cut = Date.now() - 60 * 60e3;
@@ -658,9 +666,18 @@ function register(app) {
 
   app.post(HOOK_PATH, (req, res) => {
     const got = String(req.get('x-telegram-bot-api-secret-token') || '');
-    if (got !== HOOK_SECRET) return res.status(401).end();
-    res.status(200).json({ ok: true });               // ack fast; Telegram retries on anything else
     const upd = req.body || {};
+    const kind = Object.keys(upd).filter(function (k) { return k !== 'update_id'; }).join(',') || 'empty';
+    const who = (upd.message && upd.message.chat && upd.message.chat.id) ||
+                (upd.callback_query && upd.callback_query.from && upd.callback_query.from.id) ||
+                (upd.my_chat_member && upd.my_chat_member.chat && upd.my_chat_member.chat.id) ||
+                (upd.channel_post && upd.channel_post.chat && upd.channel_post.chat.id) || '-';
+    if (got !== HOOK_SECRET) {
+      console.log('[tg] webhook 401 (header %s, len %d) type=%s chat=%s', got ? 'present' : 'missing', got.length, kind, who);
+      return res.status(401).end();
+    }
+    console.log('[tg] update type=%s chat=%s', kind, who);
+    res.status(200).json({ ok: true });               // ack fast; Telegram retries on anything else
     setImmediate(async () => {
       try {
         const from = (upd.message && upd.message.chat && upd.message.chat.id) ||
@@ -713,6 +730,14 @@ function register(app) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.ok === false) throw new Error(JSON.stringify(j).slice(0, 200));
       console.log('[tg] webhook set:', SITE + '/api/bot/tg/…');
+      try {
+        const info = await (await fetch('https://api.telegram.org/bot' + TOKEN + '/getWebhookInfo')).json();
+        const r = (info && info.result) || {};
+        console.log('[tg] hook info: url=%s pending=%d last_error=%s',
+          r.url || '(none)', r.pending_update_count || 0, r.last_error_message || '-');
+      } catch (e) {
+        console.log('[tg] hook info failed', String((e && e.message) || e).slice(0, 120));
+      }
       const post = (method, body) => fetch('https://api.telegram.org/bot' + TOKEN + '/' + method, {
         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
       }).catch(() => {});
