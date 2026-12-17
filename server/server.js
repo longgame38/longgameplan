@@ -394,7 +394,10 @@ async function pvFlush() {
         headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=minimal' }, pvH()),
         body: JSON.stringify({ identity: identity, day: day, n: cur + add })
       });
-      if (w.ok) pvBuf.set(key, Math.max(0, (pvBuf.get(key) || 0) - add));
+      if (w.ok) {
+        pvBuf.set(key, Math.max(0, (pvBuf.get(key) || 0) - add));
+        console.log('[pv] %s %s +%d -> %d', day, page, add, cur + add);
+      }
     } catch (e) {
       console.log('[pv] flush failed %s %s', key, String((e && e.message) || e).slice(0, 100));
     }
