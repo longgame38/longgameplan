@@ -107,6 +107,45 @@ app.use(async (req, res, next) => {
 });
 
 /* ---------------- admin ---------------- */
+app.get('/api/admin/views', async (req, res) => {
+  if (!A.isAdmin(req)) return res.status(401).json({ error: 'unauthorised' });
+  if (!pvReady()) return res.json({ ok: false, message: 'Supabase مش متظبط' });
+  try {
+    const since = cairoDay(-7);
+    const r = await fetch(PV_URL + '/rest/v1/' + PV_TABLE + '?identity=like.' + encodeURIComponent('pv:*') + '&day=gte.' + since + '&select=identity,day,n&limit=5000', { headers: pvH() });
+    const rows = r.ok ? await r.json() : [];
+    const today = cairoDay(0);
+    const byDay = {};
+    const byPage = {};
+    let todayTotal = 0;
+    rows.forEach(function (row) {
+      const n = Number(row.n) || 0;
+      const page = String(row.identity || '').replace(/^pv:/, '');
+      byDay[row.day] = (byDay[row.day] || 0) + n;
+      if (row.day === today) { todayTotal += n; byPage[page] = (byPage[page] || 0) + n; }
+    });
+    // pending (not yet flushed) views count too
+    pvBuf.forEach(function (n, k) {
+      const cut = k.indexOf('|');
+      const day = k.slice(0, cut), page = k.slice(cut + 1);
+      byDay[day] = (byDay[day] || 0) + n;
+      if (day === today) { todayTotal += n; byPage[page] = (byPage[page] || 0) + n; }
+    });
+    const last7 = [];
+    for (let i = 6; i >= 0; i--) { const d = cairoDay(-i); last7.push({ day: d, views: byDay[d] || 0 }); }
+    const top = Object.keys(byPage).map(function (p) { return { page: p, views: byPage[p] }; })
+      .sort(function (a, b) { return b.views - a.views; }).slice(0, 5);
+    let users = -1;
+    try {
+      const ur = await fetch(PV_URL + '/rest/v1/' + PV_TABLE + '?identity=like.' + encodeURIComponent('bot:tg:*') + '&select=identity', { headers: pvH() });
+      if (ur.ok) { const urows = await ur.json(); users = Array.isArray(urows) ? urows.length : -1; }
+    } catch (e) {}
+    res.json({ ok: true, today: todayTotal, todayDate: today, last7: last7, top: top, botUsers: users });
+  } catch (e) {
+    res.status(500).json({ ok: false, message: String((e && e.message) || e).slice(0, 120) });
+  }
+});
+
 app.get('/admin', (req, res) => res.sendFile(path.join(ROOT, 'admin.html')));
 
 app.get('/api/admin/codes', async (req, res) => {
@@ -315,6 +354,55 @@ catch (e) { console.error('[tg] init failed', String((e && e.message) || e).slic
 
 setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) => { if (c.last < cut) convs.delete(k); }); }, 10 * 60e3).unref();
 
+/* page views: one row per page per day in the same usage table, counted on the
+   server so a refresh or a bot can't double it. No IPs, no personal data. */
+const PV_TABLE = process.env.SUPABASE_USAGE_TABLE || 'usage';
+const PV_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const PV_KEY = process.env.SUPABASE_SERVICE_KEY || '';
+const pvBuf = new Map();          // 'YYYY-MM-DD|/path' -> pending count
+const pvH = () => ({ apikey: PV_KEY, authorization: 'Bearer ' + PV_KEY, 'content-type': 'application/json' });
+function pvReady() { return !!(PV_URL && PV_KEY); }
+function cairoDay(offsetDays) {
+  const d = new Date(Date.now() + (offsetDays || 0) * 86400e3);
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+function pvPage(p) {
+  let x = String(p || '/').split('?')[0];
+  if (x.endsWith('/index.html')) x = x.slice(0, -10);
+  if (x === '') x = '/';
+  return x.slice(0, 120);
+}
+function pvCount(page) {
+  if (!pvReady()) return;
+  const k = cairoDay(0) + '|' + pvPage(page);
+  pvBuf.set(k, (pvBuf.get(k) || 0) + 1);
+}
+async function pvFlush() {
+  if (!pvReady() || !pvBuf.size) return;
+  const entries = Array.from(pvBuf.entries());
+  for (const pair of entries) {
+    const key = pair[0], add = pair[1];
+    const cut = key.indexOf('|');
+    const day = key.slice(0, cut), page = key.slice(cut + 1);
+    const identity = 'pv:' + page;
+    try {
+      const r = await fetch(PV_URL + '/rest/v1/' + PV_TABLE + '?identity=eq.' + encodeURIComponent(identity) + '&day=eq.' + day + '&select=n', { headers: pvH() });
+      let cur = 0;
+      if (r.ok) { const rows = await r.json(); if (rows.length) cur = Number(rows[0].n) || 0; }
+      const w = await fetch(PV_URL + '/rest/v1/' + PV_TABLE, {
+        method: 'POST',
+        headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=minimal' }, pvH()),
+        body: JSON.stringify({ identity: identity, day: day, n: cur + add })
+      });
+      if (w.ok) pvBuf.set(key, Math.max(0, (pvBuf.get(key) || 0) - add));
+    } catch (e) {
+      console.log('[pv] flush failed %s %s', key, String((e && e.message) || e).slice(0, 100));
+    }
+  }
+  pvBuf.forEach(function (v, k) { if (v <= 0) pvBuf.delete(k); });
+}
+setInterval(pvFlush, 15e3).unref();
+
 /* one WhatsApp line in the footer of every page, injected in one place so no
    page can miss it and no page has to be edited by hand */
 const WA_LINE = '<p class="wa-line" style="margin:22px auto 0;text-align:center;font-size:13.5px;line-height:1.9;'
@@ -342,6 +430,7 @@ app.use(function (req, res, next) {
     }
     res.set('content-type', 'text/html; charset=utf-8');
     res.send(hit.body);
+    pvCount(req.path);
   });
 });
 
