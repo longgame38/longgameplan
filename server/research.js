@@ -87,14 +87,14 @@ async function outline(subject, question, srcList, team) {
     'دي المصادر المتاحة (مرقّمة) — استخدم أرقامها في الاقتباس:',
     list,
     '',
-    'اكتب الإطار بالشكل ده بالظبط، بالعناوين دي حرفياً:',
+    'اكتب الإطار بالشكل ده بالظبط، بالعناوين دي حرفياً، ومن غير أي ترحيب أو مقدمة — أول سطر يكون «## بيانات الغلاف»:',
     '## بيانات الغلاف',
     'سطر لكل: العنوان المقترح | المادة | أسماء الفريق (سيب مكان للأسماء) | المدرسة (مكان فاضي) | المعلم (مكان فاضي) | التاريخ (مكان فاضي).',
     '## الفهرس',
     'قائمة الأقسام بأرقامها زي ما هيظهر في البحث (بدون أرقام صفحات، هتتحسب آلياً).',
     '## خطة الأقسام',
     'لكل قسم:',
-    '### القسم (رقمه وعنوانه)',
+    'استخدم ٣ علامات مربع (###) قبل عنوان كل قسم بالظبط، زي: ### القسم ١: المقدمة',
     '- المحتوى المطلوب: سطرين بالظبط.',
     '- الأسئلة اللي لازم تتجاوب: من ٣ لـ٥ أسئلة إرشادية.',
     '- مصادره: أرقام المصادر المناسبة زي [1] [3].',
@@ -163,8 +163,8 @@ function exportDoc(o) {
   const body = esc(o.planText || '').split('\n').map(function (line) {
     const t = line.trim();
     if (!t) return '<p class="sp"></p>';
-    if (/^##\s/.test(t)) return '<h2>' + esc(t.replace(/^##\s*/, '')) + '</h2>';
-    if (/^###\s/.test(t)) return '<h3>' + esc(t.replace(/^###\s*/, '')) + '</h3>';
+    if (/^#{1,2}\s/.test(t)) return '<h2>' + esc(t.replace(/^#+\s*/, '')) + '</h2>';
+    if (/^#{3,4}\s/.test(t)) return '<h3>' + esc(t.replace(/^#+\s*/, '')) + '</h3>';
     if (/^-\s/.test(t)) return '<p class="li">• ' + esc(t.replace(/^-\s*/, '')) + '</p>';
     return '<p>' + esc(t) + '</p>';
   }).join('');
@@ -206,8 +206,11 @@ function exportDoc(o) {
 }
 
 function buildIndex(planText) {
+  const FIXED = ['بيانات الغلاف', 'الفهرس', 'خطة الأقسام', 'أسئلة المناقشة'];
   const heads = String(planText || '').split('\n').map(function (l) { return l.trim(); })
-    .filter(function (l) { return /^###\s/.test(l); }).map(function (l) { return l.replace(/^###\s*/, ''); });
+    .filter(function (l) { return /^#{2,4}\s/.test(l); })
+    .map(function (l) { return l.replace(/^#+\s*/, '').trim(); })
+    .filter(function (h) { return h && FIXED.indexOf(h) < 0; });
   if (!heads.length) return '<p>—</p>';
   return '<ol>' + heads.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>';
 }
