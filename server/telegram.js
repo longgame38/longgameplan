@@ -269,7 +269,7 @@ function hqText(list, i) {
   return t;
 }
 
-function hqKeyboard(list, i) {
+function hqKeyboard(list, i, si) {
   const q = list[i];
   const letters = ['أ', 'ب', 'ج', 'د'];
   const rows = [];
@@ -281,6 +281,7 @@ function hqKeyboard(list, i) {
     if (row.length === 2) { rows.push(row); row = []; }
   });
   if (row.length) rows.push(row);
+  if (si !== undefined) rows.push([{ text: '🔙 رجوع للوحدات', callback_data: 'hs|' + si }]);
   return { inline_keyboard: rows };
 }
 
@@ -379,23 +380,25 @@ async function onCallback(cq) {
     const si = Number(parts[1]);
     const sub = subs[si];
     if (!sub) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(() => {});
-    const rows = hard.lessons(sub).map((les, li) => [{ text: les, callback_data: 'hl|' + si + '|' + li }]);
+    const us = hard.units(sub);
+    const rows = us.map((u, ui) => [{ text: u + ' · ' + plan.AR(hard.unitCount(sub, u)) + ' سؤال', callback_data: 'hu|' + si + '|' + ui }]);
     rows.push([{ text: '🔙 المواد', callback_data: 'hard' }]);
-    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: '<b>' + esc(sub) + '</b>\nاختار الدرس:', parse_mode: 'HTML', reply_markup: { inline_keyboard: rows } });
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: '<b>' + esc(sub) + '</b>\n' + plan.AR(us.length) + ' وحدة. اختار الوحدة:', parse_mode: 'HTML', reply_markup: { inline_keyboard: rows } });
   }
   if (parts[0] === 'hard') {
     const e = hardEntry();
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: e.text, parse_mode: 'HTML', reply_markup: e.kb });
   }
-  if (parts[0] === 'hl') {
+  if (parts[0] === 'hu') {
     const subs = hard.subjects();
-    const sub = subs[Number(parts[1])];
-    const lesson = sub ? hard.lessons(sub)[Number(parts[2])] : null;
-    const list = (sub && lesson) ? hard.pick(sub, lesson) : [];
-    if (!list.length) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'مفيش أسئلة في الدرس ده', show_alert: false }).catch(() => {});
-    hq.set(chatId, { list, i: 0, ans: {} });
-    console.log('[tg] hard start chat=%s lesson=%s n=%d', chatId, lesson || '?', list.length);
-    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: hqText(list, 0), parse_mode: 'HTML', reply_markup: hqKeyboard(list, 0) });
+    const si = Number(parts[1]);
+    const sub = subs[si];
+    const unit = sub ? hard.units(sub)[Number(parts[2])] : null;
+    const list = (sub && unit) ? hard.pickUnit(sub, unit) : [];
+    if (!list.length) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'مفيش أسئلة في الوحدة دي', show_alert: false }).catch(() => {});
+    hq.set(chatId, { list, i: 0, ans: {}, si: si });
+    console.log('[tg] hard start chat=%s unit=%s n=%d', chatId, unit, list.length);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: hqText(list, 0), parse_mode: 'HTML', reply_markup: hqKeyboard(list, 0, si) });
   }
   if (parts[0] === 'ha') {
     const st = hq.get(chatId);
@@ -419,7 +422,7 @@ async function onCallback(cq) {
     if (!st) return;
     const i = Number(parts[1]);
     st.i = i;
-    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: hqText(st.list, i), parse_mode: 'HTML', reply_markup: hqKeyboard(st.list, i) });
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: hqText(st.list, i), parse_mode: 'HTML', reply_markup: hqKeyboard(st.list, i, st.si) });
   }
   if (parts[0] === 'hend') {
     const st = hq.get(chatId) || { list: [], ans: {} };
