@@ -215,6 +215,7 @@ async function onCallback(cq) {
   }
   if (parts[0] === 'd') {
     const v = await dayView(chatId, Number(parts[1]));
+    console.log('[tg] day view chat=%s idx=%s chars=%d', chatId, parts[1], v.text.length);
     return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: v.text, reply_markup: v.kb });
   }
   if (parts[0] === 'done') {
@@ -355,6 +356,7 @@ async function onMessage(msg) {
     return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
   }
   if (text === BTN_PLAN || text === '/schedule') {
+    console.log('[tg] schedule chat=%s days=%d', chatId, plan.days().length);
     return send(chatId, '<b>الخطة</b>\n' + plan.AR(plan.days().length) + ' يوم. دوس على اليوم اللي عايزه:', { reply_markup: daysKeyboard(0) });
   }
   if (text === BTN_SUBJECTS || text === '/subjects') {
