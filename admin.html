@@ -83,6 +83,14 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
     <div class="lock"><span class="mark">EO</span><span class="who"><b>Eng.Omar</b><span>لوحة الأكواد</span></span></div>
     <a class="back" id="siteLink" href="/">الموقع</a>
   </div>
+  <h1>الزيارات</h1>
+  <div class="panel" id="viewsPanel" style="margin-bottom:22px">
+    <div id="vToday" style="font-size:15px;font-weight:800;color:var(--em)">…</div>
+    <div id="v7" style="margin-top:10px;font-size:13px;line-height:2;color:var(--ink2)"></div>
+    <div id="vTop" style="margin-top:10px;font-size:13px;line-height:2;color:var(--ink2)"></div>
+    <div id="vUsers" style="margin-top:10px;font-size:13px;color:var(--ink2)"></div>
+  </div>
+
   <h1>الأكواد</h1>
   <p class="sub">كل سطر ده شخص. زوّد حد، ادي له الكود واللينك، واقفل الكود بسويتش في أي وقت.</p>
 
@@ -228,6 +236,20 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
   document.getElementById('cpLink').addEventListener('click',function(){ copy(nbLink.textContent,'اللينك اتنسخ'); });
   nm.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addBtn.click(); } });
   load();
+  (function(){
+    function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+    fetch('/api/admin/views').then(function(r){return r.json();}).then(function(j){
+      if(!j || !j.ok){ document.getElementById('vToday').textContent='الزيارات: مش متاح دلوقتي'; return; }
+      document.getElementById('vToday').textContent='النهاردة: ' + ar(j.today) + ' زيارة';
+      document.getElementById('v7').innerHTML = '<b>آخر ٧ أيام</b><br>' + j.last7.map(function(d){
+        return d.day + ' — ' + ar(d.views);
+      }).join('<br>');
+      document.getElementById('vTop').innerHTML = '<b>أكتر ٥ صفحات النهاردة</b><br>' + (j.top.length ? j.top.map(function(t){
+        return t.page + ' — ' + ar(t.views);
+      }).join('<br>') : 'مفيش زيارات لسه');
+      document.getElementById('vUsers').textContent = 'مستخدمين البوت (من الجدول): ' + (j.botUsers < 0 ? '—' : ar(j.botUsers));
+    }).catch(function(){ document.getElementById('vToday').textContent='الزيارات: مش قادر أجيبها'; });
+  })();
 })();
 </script>
 </body>
