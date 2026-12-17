@@ -132,16 +132,20 @@ function pairs() {
 async function solveRaw(opts) {
   const system = String((opts && opts.system) || '');
   const user = String((opts && opts.user) || '');
+  const image = opts && opts.image ? imgPart(opts.image) : null;
   const maxTokens = Math.min(2000, Math.max(200, (opts && opts.maxTokens) || 1200));
   const errors = [];
   const started = Date.now();
-  for (const pair of pairs()) {
+  let list = pairs();
+  // only models that can read a picture get the picture
+  if (image) list = list.filter(function (pr) { return pr[0] === 'gemini' || /vl|vision/i.test(pr[1]); });
+  for (const pair of list) {
     const name = pair[0], model = pair[1], key = name + ':' + model;
     if (!KEY[name]) continue;
     if ((down.get(key) || 0) > Date.now()) continue;
     if (Date.now() - started > 40000) { errors.push('deadline'); break; }
     try {
-      const raw = await withTimeout(CALL_RAW[name]({ system: system, user: user, model: model, maxTokens: maxTokens }), TIMEOUTS[name] || 15000, name);
+      const raw = await withTimeout(CALL_RAW[name]({ system: system, user: user, model: model, maxTokens: maxTokens, image: image }), TIMEOUTS[name] || 15000, name);
       const text = String(raw || '').trim();
       if (!text) throw new Error(name + ': empty answer');
       down.delete(key);
@@ -159,7 +163,9 @@ async function rawGemini(o) {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: o.system }] },
-      contents: [{ parts: [{ text: o.user }] }],
+      contents: [{ parts: o.image
+        ? [{ text: o.user }, { inline_data: { mime_type: o.image.mime, data: o.image.b64 } }]
+        : [{ text: o.user }] }],
       generationConfig: { temperature: 0.3, maxOutputTokens: o.maxTokens }
     })
   });
@@ -174,7 +180,9 @@ async function rawGroq(o) {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.groq },
     body: JSON.stringify({
       model: o.model,
-      messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.user }],
+      messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.image
+        ? [{ type: 'text', text: o.user }, { type: 'image_url', image_url: { url: 'data:' + o.image.mime + ';base64,' + o.image.b64 } }]
+        : o.user }],
       temperature: 0.3, max_tokens: o.maxTokens
     })
   });
@@ -188,7 +196,9 @@ async function rawOpenRouter(o) {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.openrouter },
     body: JSON.stringify({
       model: o.model,
-      messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.user }],
+      messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.image
+        ? [{ type: 'text', text: o.user }, { type: 'image_url', image_url: { url: 'data:' + o.image.mime + ';base64,' + o.image.b64 } }]
+        : o.user }],
       temperature: 0.3, max_tokens: o.maxTokens
     })
   });
