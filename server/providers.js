@@ -1,4 +1,4 @@
-// Ordered fallback Gemini -> Groq -> OpenRouter, with conversation history support.
+// Ordered fallback across providers and models, with conversation history support.
 'use strict';
 const KEY = {
   gemini: process.env.GEMINI_API_KEY,
@@ -6,6 +6,14 @@ const KEY = {
   openrouter: process.env.OPENROUTER_API_KEY
 };
 const ORDER = ['gemini', 'groq', 'openrouter'];
+
+// several models per provider: free limits are per model, so a rotation
+// multiplies how many students one service can answer before anything runs out
+const MODELS = {
+  gemini: ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'],
+  groq: ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'allam-2-7b'],
+  openrouter: ['google/gemma-4-31b-it:free', 'google/gemma-4-26b-a4b-it:free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-super-vl:free']
+};
 
 const SYS = [
   'أنت مدرّس تانية بكالوريا في مصر (مسار الهندسة وعلوم الحاسب). بترد على الطالب بالعامية المصرية البسيطة.',
@@ -19,7 +27,6 @@ const SYS = [
   'trap: سطر واحد يقول الطالب يخد باله من إيه في سؤال زي ده (الغلطة الشائعة). لو مفيش، سيبه فاضي.',
   'confidence: رقم من 0 لـ 1.'
 ].join('\n');
-
 function imgPart(dataUrl) {
   const m = /^data:(image\/[a-z+]+);base64,(.+)$/i.exec(dataUrl || '');
   return m ? { mime: m[1], b64: m[2] } : { mime: 'image/jpeg', b64: String(dataUrl || '').replace(/^data:[^,]*,/, '') };
@@ -48,13 +55,14 @@ function userText(input) {
 function classify(name, status) {
   if (status === 429) return Object.assign(new Error(name + ' exhausted'), { kind: 'exhausted' });
   if (status === 401 || status === 403) return Object.assign(new Error(name + ' invalid'), { kind: 'invalid' });
+  if (status === 402 || status === 404) return Object.assign(new Error(name + ' unavailable'), { kind: 'unavailable' });
   return new Error(name + ' ' + status);
 }
 
-async function askGemini(input) {
+async function askGemini(input, model) {
   const parts = [{ text: SYS + '\n\n' + userText(input) }];
   if (input.image) { const p = imgPart(input.image); parts.push({ inline_data: { mime_type: p.mime, data: p.b64 } }); }
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=' + KEY.gemini;
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + (model || 'gemini-flash-latest') + ':generateContent?key=' + KEY.gemini;
   const r = await fetch(url, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 1400 } })
@@ -65,26 +73,26 @@ async function askGemini(input) {
     .map(function (p) { return p.text || ''; }).join('');
 }
 
-async function askGroq(input) {
+async function askGroq(input, model) {
   const content = [{ type: 'text', text: SYS + '\n\n' + userText(input) }];
   if (input.image) { const p = imgPart(input.image); content.push({ type: 'image_url', image_url: { url: 'data:' + p.mime + ';base64,' + p.b64 } }); }
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.groq },
-    body: JSON.stringify({ model: 'qwen/qwen3.8-27b', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+    body: JSON.stringify({ model: model || 'qwen/qwen3.8-27b', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
   });
   if (!r.ok) throw classify('groq', r.status);
   const j = await r.json();
   return (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
 }
 
-async function askOpenRouter(input) {
+async function askOpenRouter(input, model) {
   const content = [{ type: 'text', text: SYS + '\n\n' + userText(input) }];
   if (input.image) { const p = imgPart(input.image); content.push({ type: 'image_url', image_url: { url: 'data:' + p.mime + ';base64,' + p.b64 } }); }
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.openrouter },
-    body: JSON.stringify({ model: 'google/gemma-4-31b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+    body: JSON.stringify({ model: model || 'google/gemma-4-31b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
   });
   if (!r.ok) throw classify('openrouter', r.status);
   const j = await r.json();
@@ -93,18 +101,8 @@ async function askOpenRouter(input) {
 
 const CALL = { gemini: askGemini, groq: askGroq, openrouter: askOpenRouter };
 const TIMEOUTS = { gemini: 12000, groq: 15000, openrouter: 15000 };
+const BUDGET_MS = 32000;         // never keep a student waiting longer than this
 
-/* a provider that just failed is skipped for a while, so one slow or
-   exhausted provider can't make every student wait for its timeout */
-const down = new Map();          // name -> ts until which it is skipped
-function markDown(name, e) {
-  const m = String((e && e.message) || e);
-  const ms = (e && e.kind === 'invalid') ? 30 * 60e3
-    : (/429|exhausted|quota/i.test(m) ? 2 * 60e3
-    : (/timed out|unparseable|fetch failed|ECONN|socket/i.test(m) ? 3 * 60e3 : 60e3));
-  down.set(name, Date.now() + ms);
-  console.log('[prov] %s skipped for %ds (%s)', name, Math.round(ms / 1000), m.slice(0, 140));
-}
 function withTimeout(promise, ms, name) {
   return new Promise(function (resolve, reject) {
     const t = setTimeout(function () { reject(new Error(name + ': timed out after ' + Math.round(ms / 1000) + 's')); }, ms);
@@ -112,17 +110,34 @@ function withTimeout(promise, ms, name) {
   });
 }
 
-async function solveWithFallback(input, attempts) {
+/* a provider+model that just failed is skipped for a while, so one slow or
+   exhausted pair can't make every student wait for its timeout */
+const down = new Map();          // 'name:model' -> ts until which it is skipped
+function markDown(key, e) {
+  const m = String((e && e.message) || e);
+  const ms = (e && e.kind === 'invalid') ? 30 * 60e3
+    : (/429|exhausted|quota/i.test(m) ? 2 * 60e3
+    : (/timed out|unparseable|fetch failed|ECONN|socket/i.test(m) ? 3 * 60e3 : 60e3));
+  down.set(key, Date.now() + ms);
+  console.log('[prov] %s skipped for %ds (%s)', key, Math.round(ms / 1000), m.slice(0, 140));
+}
+
+function pairs() {
+  const out = [];
+  for (const name of ORDER) for (const model of (MODELS[name] || [])) out.push([name, model]);
+  return out;
+}
+
+async function solveWithFallback(input) {
   const errors = [];
-  const passes = Math.max(1, attempts || 2);
-  for (let pass = 0; pass < passes; pass++) {
-  if (pass > 0) await new Promise(function (r) { setTimeout(r, 1500); });
-  for (const name of ORDER) {
-    if (!KEY[name]) { errors.push(name + ': missing'); continue; }
-    const skipUntil = down.get(name) || 0;
-    if (skipUntil > Date.now()) { errors.push(name + ': cooling down'); continue; }
+  const started = Date.now();
+  for (const pair of pairs()) {
+    const name = pair[0], model = pair[1], key = name + ':' + model;
+    if (!KEY[name]) { continue; }
+    if ((down.get(key) || 0) > Date.now()) { continue; }
+    if (Date.now() - started > BUDGET_MS) { errors.push('deadline'); break; }
     try {
-      const raw = await withTimeout(CALL[name](input), TIMEOUTS[name] || 20000, name);
+      const raw = await withTimeout(CALL[name](input, model), TIMEOUTS[name] || 15000, name);
       const parsed = parseJson(raw);
       if (!parsed) throw new Error(name + ': unparseable answer');
       const steps = Array.isArray(parsed.steps) ? parsed.steps.map(function (st) {
@@ -131,20 +146,20 @@ async function solveWithFallback(input, attempts) {
         }
         return { title: '', detail: String(st == null ? '' : st).slice(0, 900) };
       }) : [];
-      down.delete(name);
+      down.delete(key);
       return {
         intro: String(parsed.intro || '').slice(0, 600),
         answer: parsed.answer || '',
         steps: steps,
         trap: String(parsed.trap || '').slice(0, 400),
         confidence: typeof parsed.confidence === 'number' ? parsed.confidence : null,
-        provider: name
+        provider: name,
+        model: model
       };
     } catch (e) {
-      markDown(name, e);
-      errors.push('pass' + (pass + 1) + ' ' + name + ': ' + e.message);
+      markDown(key, e);
+      errors.push(key + ': ' + e.message);
     }
-  }
   }
   throw new Error('all providers failed: ' + errors.join(' | '));
 }
@@ -163,7 +178,6 @@ async function providerHealth() {
   }
   return out;
 }
-
 
 async function listModels(name) {
   const out = { gemini: [], groq: [], openrouter: [] };
@@ -191,4 +205,4 @@ async function listModels(name) {
   return out;
 }
 
-module.exports = { solveWithFallback, providerHealth, listModels, ORDER, down };
+module.exports = { solveWithFallback, providerHealth, listModels, ORDER, MODELS, down };
