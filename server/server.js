@@ -319,7 +319,7 @@ setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) =>
    page can miss it and no page has to be edited by hand */
 const WA_LINE = '<p class="wa-line" style="margin:22px auto 0;text-align:center;font-size:13.5px;line-height:1.9;'
   + 'font-family:inherit;color:#cbbf9f">واتساب: '
-  + '<a href="https://wa.me/201522068037?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D9%88%D8%AF%20%D8%B0%D8%A7%D9%83%D8%B1%20%D8%A8%D8%B3%D9%87%D9%88%D9%84%D8%A9" '
+  + '<a href="https://wa.me/201522068037" '
   + 'target="_blank" rel="noopener" style="color:#e8c98a;font-weight:800;text-decoration:none;letter-spacing:.02em">01522068037</a></p>';
 const htmlCache = new Map();   // file -> {src, body}
 
