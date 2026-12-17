@@ -33,8 +33,11 @@ async function isSubscriber(chatId) {
     const st = r && r.result && r.result.status;
     ok = st === 'member' || st === 'administrator' || st === 'creator';
   } catch (e) {
-    console.error('[tg] getChatMember failed', String((e && e.message) || e).slice(0, 160));
-    ok = false;
+    const msg = String((e && e.message) || '');
+    console.error('[tg] getChatMember failed: %s', msg.slice(0, 160));
+    // a broken gate (bot not an admin in the channel, wrong channel id, Telegram hiccup)
+    // must not lock every student out: fail open and shout in the log instead
+    ok = /member list is inaccessible|chat not found|not enough rights|too many requests|timed out|ETIMEDOUT|fetch failed/i.test(msg) ? true : false;
   }
   gateCache.set(chatId, { ok, t: now });
   return ok;
