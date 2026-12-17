@@ -82,9 +82,12 @@ async function closeBrowser() {
 }
 
 function withFonts(html, css) {
+  // the export doc carries its own print footer (@page bottom-center). Chromium
+  // prints our numbered footer as well, so the doc's one would show twice.
+  const clean = String(html).replace(/@page\s*\{[^{}]*\{[^{}]*\}[^{}]*\}/g, '');
   const tag = '<style>' + css + '</style>';
-  if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, tag + '</head>');
-  return tag + html;
+  if (/<\/head>/i.test(clean)) return clean.replace(/<\/head>/i, tag + '</head>');
+  return tag + clean;
 }
 
 /* returns a Buffer with a real PDF, or throws */
