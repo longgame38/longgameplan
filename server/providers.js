@@ -92,7 +92,19 @@ async function askOpenRouter(input) {
 }
 
 const CALL = { gemini: askGemini, groq: askGroq, openrouter: askOpenRouter };
-const TIMEOUTS = { gemini: 25000, groq: 20000, openrouter: 20000 };
+const TIMEOUTS = { gemini: 12000, groq: 15000, openrouter: 15000 };
+
+/* a provider that just failed is skipped for a while, so one slow or
+   exhausted provider can't make every student wait for its timeout */
+const down = new Map();          // name -> ts until which it is skipped
+function markDown(name, e) {
+  const m = String((e && e.message) || e);
+  const ms = (e && e.kind === 'invalid') ? 30 * 60e3
+    : (/429|exhausted|quota/i.test(m) ? 2 * 60e3
+    : (/timed out|unparseable|fetch failed|ECONN|socket/i.test(m) ? 3 * 60e3 : 60e3));
+  down.set(name, Date.now() + ms);
+  console.log('[prov] %s skipped for %ds (%s)', name, Math.round(ms / 1000), m.slice(0, 140));
+}
 function withTimeout(promise, ms, name) {
   return new Promise(function (resolve, reject) {
     const t = setTimeout(function () { reject(new Error(name + ': timed out after ' + Math.round(ms / 1000) + 's')); }, ms);
@@ -107,6 +119,8 @@ async function solveWithFallback(input, attempts) {
   if (pass > 0) await new Promise(function (r) { setTimeout(r, 1500); });
   for (const name of ORDER) {
     if (!KEY[name]) { errors.push(name + ': missing'); continue; }
+    const skipUntil = down.get(name) || 0;
+    if (skipUntil > Date.now()) { errors.push(name + ': cooling down'); continue; }
     try {
       const raw = await withTimeout(CALL[name](input), TIMEOUTS[name] || 20000, name);
       const parsed = parseJson(raw);
@@ -117,6 +131,7 @@ async function solveWithFallback(input, attempts) {
         }
         return { title: '', detail: String(st == null ? '' : st).slice(0, 900) };
       }) : [];
+      down.delete(name);
       return {
         intro: String(parsed.intro || '').slice(0, 600),
         answer: parsed.answer || '',
@@ -126,6 +141,7 @@ async function solveWithFallback(input, attempts) {
         provider: name
       };
     } catch (e) {
+      markDown(name, e);
       errors.push('pass' + (pass + 1) + ' ' + name + ': ' + e.message);
     }
   }
@@ -175,4 +191,4 @@ async function listModels(name) {
   return out;
 }
 
-module.exports = { solveWithFallback, providerHealth, listModels, ORDER };
+module.exports = { solveWithFallback, providerHealth, listModels, ORDER, down };
