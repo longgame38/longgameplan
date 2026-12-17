@@ -7,10 +7,19 @@ function esc(s) {
 }
 
 /* Latin and maths inside an Arabic line flip their brackets in RTL. Every run
-   that holds a Latin letter is isolated left-to-right so (u·v) stays (u·v). */
+   between two Arabic words that carries a latin letter, a digit or a maths sign
+   is isolated left-to-right, so (u·v) stays (u·v) and a whole equation or a
+   line of code stays in one piece. */
+const NON_ARABIC = /[^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/g;
 function iso(text) {
-  return esc(text).replace(/[A-Za-z0-9][A-Za-z0-9_^{}()\[\]*+\-\/=<>.,'·×÷%]*/g, function (m) {
-    return /[A-Za-z]/.test(m) ? '<span dir="ltr" style="unicode-bidi:isolate">' + m + '</span>' : m;
+  return esc(text).replace(NON_ARABIC, function (m) {
+    if (!/[A-Za-z0-9\u0394\u03A9\u03C0\u03B8\u221A\u00B1=+\-*\/^()<>]/.test(m)) return m;
+    const body = m.replace(/^[\s:;،؛]+/, '');
+    const lead = m.slice(0, m.length - body.length);
+    const core = body.replace(/\s+$/, '');
+    const tail = body.slice(core.length);
+    if (!core) return m;
+    return lead + '<span dir="ltr" style="unicode-bidi:isolate">' + core + '</span>' + tail;
   });
 }
 
