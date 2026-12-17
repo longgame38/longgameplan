@@ -343,7 +343,7 @@ app.post('/api/bot/research', async (req, res) => {
       const src = research.sources(subject, q);
       const t0 = Date.now();
       const text = await research.outline(subject, q, src, b.team);
-      const html = research.exportDoc({ subject: subject, title: q, question: q, planText: text, sources: src });
+      const html = research.exportDoc({ subject: subject, title: q, question: q, planText: text, sources: src, shortSources: true });
       const pdfmod = require('./pdf');
       if (!pdfmod.available()) return res.json({ mode: mode, ok: false, reason: 'no-renderer', ms: Date.now() - t0 });
       try {
