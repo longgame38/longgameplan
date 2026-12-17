@@ -8,6 +8,7 @@ const { CHAPTERS, QUESTIONS } = require('./practice');
 const plan = require('./schedule');
 const hard = require('./hardq');
 const research = require('./research');
+const solverUi = require('./solver_ui');
 const catalog = require('./catalog');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
@@ -58,10 +59,11 @@ const BTN_ASK = 'اسأل مسألة';
 const BTN_EXAM = 'امتحنّي';
 const BTN_SUBJECTS = 'المواد';
 const BTN_RESEARCH = 'البحث';
+const BTN_SOLVE = 'ورقة حل';
 const BTN_PLAN = 'الجدول';
 const BTN_HARD = 'أسئلة صعبة';
 const MAIN_KB = {
-  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_RESEARCH }, { text: BTN_SUBJECTS }]],
+  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_RESEARCH }, { text: BTN_SOLVE }], [{ text: BTN_SUBJECTS }]],
   resize_keyboard: true,
   is_persistent: true,
   input_field_placeholder: 'اكتب سؤالك أو اختار من الأزرار'
@@ -497,6 +499,26 @@ async function onCallback(cq) {
     }
     return;
   }
+  if (parts[0] === 'spdf') {
+    const s = ss.get(chatId);
+    if (!s || !s.sheet) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابعت السؤال تاني', show_alert: false }).catch(() => {});
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الـPDF…' }).catch(() => {});
+    try {
+      const buf = await solverUi.pdf(s.sheet, s.subject);
+      if (buf) {
+        await sendPdf(chatId, 'solution.pdf', buf, 'ورقة الحل PDF — شرح وتدريب، مش تسليم واجب.');
+        console.log('[tg] solve pdf chat=%s bytes=%d', chatId, buf.length);
+        return;
+      }
+    } catch (e) {
+      console.error('[tg] solve pdf failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 160));
+    }
+    return send(chatId, 'الـPDF مطلعش دلوقتي. جرّب تاني بعد شوية.', { reply_markup: MAIN_KB });
+  }
+  if (parts[0] === 'snew') {
+    ss.set(chatId, { step: 'q' });
+    return send(chatId, solverUi.INTRO, { reply_markup: MAIN_KB });
+  }
   if (parts[0] === 'rr') {
     const st = rs.get(chatId) || { subject: research.SUBJECTS[0] };
     st.step = 'draft';
@@ -647,6 +669,7 @@ async function onCallback(cq) {
 
 /* ------------------------------ research project ------------------------------ */
 const rs = new Map();   // chatId -> { subject, step: 'question' | 'draft', question }
+const ss = new Map();   // chatId -> { step: 'q', sheet, subject } — ورقة حل
 
 function researchEntry() {
   const rows = research.SUBJECTS.map((sub, i) => [{ text: sub, callback_data: 'rs|' + i }]);
@@ -819,11 +842,49 @@ async function askAndReply(chatId, text) {
   histories.set(chatId, history.slice(-8));
 }
 
+/* the biggest photo of a message, as a data URL the model can read */
+async function photoDataUrl(msg) {
+  const photos = msg.photo || [];
+  const p = photos[photos.length - 1];
+  if (!p) return null;
+  const j = await api('getFile', { file_id: p.file_id });
+  const fp = j && j.result && j.result.file_path;
+  if (!fp) return null;
+  const r = await fetch('https://api.telegram.org/file/bot' + TOKEN + '/' + fp);
+  if (!r.ok) return null;
+  const buf = Buffer.from(await r.arrayBuffer());
+  const mime = /\.png$/i.test(fp) ? 'image/png' : 'image/jpeg';
+  return 'data:' + mime + ';base64,' + buf.toString('base64');
+}
+
+async function solveSheet(chatId, question, image) {
+  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(function () {});
+  let sh;
+  try {
+    sh = await solverUi.make(question || '', '', image || null);
+  } catch (e) {
+    console.error('[tg] solve failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 160));
+    return send(chatId, 'مقدرتش أحل السؤال دلوقتي. جرّب تاني بعد شوية.', { reply_markup: MAIN_KB });
+  }
+  ss.set(chatId, { step: 'q', sheet: sh, subject: '' });
+  console.log('[tg] solve chat=%s steps=%d chars=%d', chatId, sh.steps.length, (sh.answer || '').length);
+  return send(chatId, solverUi.text(sh), { reply_markup: solverUi.kb() });
+}
+
+async function solvePhoto(chatId, msg) {
+  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(function () {});
+  let data;
+  try { data = await photoDataUrl(msg); } catch (e) { data = null; }
+  if (!data) return send(chatId, 'مقدرتش أقرا الصورة. ابعتها تاني أو اكتب السؤال.', { reply_markup: MAIN_KB });
+  return solveSheet(chatId, '', data);
+}
+
 async function onMessage(msg) {
   const chatId = msg.chat && msg.chat.id;
   if (!chatId) return;
   const text = String(msg.text || '').trim();
 
+  if (!text && msg.photo && msg.photo.length) return solvePhoto(chatId, msg);
   if (!text) {
     return send(chatId, 'ابعت سؤالك مكتوب، أو دوس «امتحنّي» وأنا أسألك.', { reply_markup: MAIN_KB });
   }
@@ -858,12 +919,19 @@ async function onMessage(msg) {
     console.log('[tg] schedule chat=%s days=%d', chatId, plan.days().length);
     return send(chatId, '<b>الخطة</b>\n' + plan.AR(plan.days().length) + ' يوم. دوس على اليوم اللي عايزه:', { reply_markup: daysKeyboard(0) });
   }
+  if (text === BTN_SOLVE || text === '/solve') {
+    ss.set(chatId, { step: 'q' });
+    console.log('[tg] solve entry chat=%s', chatId);
+    return send(chatId, solverUi.INTRO, { reply_markup: MAIN_KB });
+  }
   if (text === BTN_RESEARCH || text === '/research') {
     const e = researchEntry();
     rs.set(chatId, { step: 'subject' });
     console.log('[tg] research entry chat=%s', chatId);
     return send(chatId, e.text, { reply_markup: e.kb });
   }
+  const sstate = ss.get(chatId);
+  if (sstate && sstate.step === 'q') return solveSheet(chatId, text, null);
   const rstate = rs.get(chatId);
   if (rstate && rstate.step === 'question') {
     rstate.question = text;
