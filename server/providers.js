@@ -5,7 +5,7 @@ const KEY = {
   groq: process.env.GROQ_API_KEY,
   openrouter: process.env.OPENROUTER_API_KEY
 };
-const ORDER = ['gemini', 'groq', 'openrouter'];
+const ORDER = ['groq', 'gemini', 'openrouter'];   // groq measured fastest; gemini next
 
 // several models per provider: free limits are per model, so a rotation
 // multiplies how many students one service can answer before anything runs out
@@ -65,7 +65,7 @@ async function askGemini(input, model) {
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + (model || 'gemini-flash-latest') + ':generateContent?key=' + KEY.gemini;
   const r = await fetch(url, {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 700 } })
+    body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 1000, response_mime_type: 'application/json' } })
   });
   if (!r.ok) throw classify('gemini', r.status);
   const j = await r.json();
@@ -79,7 +79,7 @@ async function askGroq(input, model) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.groq },
-    body: JSON.stringify({ model: model || 'qwen/qwen3.8-27b', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 700 })
+    body: JSON.stringify({ model: model || 'qwen/qwen3.8-27b', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1000, response_format: { type: 'json_object' } })
   });
   if (!r.ok) throw classify('groq', r.status);
   const j = await r.json();
@@ -92,7 +92,7 @@ async function askOpenRouter(input, model) {
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.openrouter },
-    body: JSON.stringify({ model: model || 'google/gemma-4-31b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 700 })
+    body: JSON.stringify({ model: model || 'google/gemma-4-31b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1000 })
   });
   if (!r.ok) throw classify('openrouter', r.status);
   const j = await r.json();
