@@ -332,12 +332,17 @@ function botLimited(key) {
 app.post('/api/bot/research', async (req, res) => {
   if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
   const b = req.body || {};
-  const mode = b.mode === 'review' ? 'review' : (b.mode === 'questions' ? 'questions' : 'plan');
+  const mode = ['review','questions','outline'].indexOf(b.mode) >= 0 ? b.mode : 'plan';
   const subject = String(b.subject || '').slice(0, 60);
   const research = require('./research');
   try {
     if (mode === 'review') return res.json({ mode: mode, text: await research.review(subject, String(b.draft || '').slice(0, 6000)) });
     if (mode === 'questions') return res.json({ mode: mode, text: await research.questions(subject) });
+    if (mode === 'outline') {
+      const q = String(b.question || '').slice(0, 500);
+      const src = research.sources(subject, q);
+      return res.json({ mode: mode, text: await research.outline(subject, q, src, b.team), sources: src });
+    }
     const text = await research.plan(subject, String(b.question || '').slice(0, 500));
     return res.json({ mode: mode, text: text, sources: research.sources(subject, b.question) });
   } catch (e) {
