@@ -332,12 +332,29 @@ function botLimited(key) {
 app.post('/api/bot/research', async (req, res) => {
   if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
   const b = req.body || {};
-  const mode = ['review','questions','outline'].indexOf(b.mode) >= 0 ? b.mode : 'plan';
+  const mode = ['review','questions','outline','pdf'].indexOf(b.mode) >= 0 ? b.mode : 'plan';
   const subject = String(b.subject || '').slice(0, 60);
   const research = require('./research');
   try {
     if (mode === 'review') return res.json({ mode: mode, text: await research.review(subject, String(b.draft || '').slice(0, 6000)) });
     if (mode === 'questions') return res.json({ mode: mode, text: await research.questions(subject) });
+    if (mode === 'pdf') {
+      const q = String(b.question || '').slice(0, 500);
+      const src = research.sources(subject, q);
+      const t0 = Date.now();
+      const text = await research.outline(subject, q, src, b.team);
+      const html = research.exportDoc({ subject: subject, title: q, question: q, planText: text, sources: src });
+      const pdfmod = require('./pdf');
+      if (!pdfmod.available()) return res.json({ mode: mode, ok: false, reason: 'no-renderer', ms: Date.now() - t0 });
+      try {
+        const buf = await pdfmod.htmlToPdf(html);
+        console.log('[bot] pdf ok bytes=%d ms=%d', buf.length, Date.now() - t0);
+        return res.json({ mode: mode, ok: true, bytes: buf.length, ms: Date.now() - t0 });
+      } catch (e) {
+        console.error('[bot] pdf failed %s', String((e && e.message) || e).slice(0, 200));
+        return res.json({ mode: mode, ok: false, reason: String((e && e.message) || e).slice(0, 200), ms: Date.now() - t0 });
+      }
+    }
     if (mode === 'outline') {
       const q = String(b.question || '').slice(0, 500);
       const src = research.sources(subject, q);
