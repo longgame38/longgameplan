@@ -130,6 +130,30 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/* the short label a printed page shows instead of a long encoded search url */
+function hostOf(u) {
+  const m = String(u || '').match(/^https?:\/\/([^\/?#]+)/i);
+  return m ? m[1].replace(/^www\./i, '') : String(u || '');
+}
+
+/* the model repeats the cover data and the index inside the body; the printed
+   document already has both as their own pages, so drop the repeats */
+function dropSections(planText, names) {
+  const drop = (names || []).map(function (n) { return String(n).trim(); });
+  const out = [];
+  let skipLevel = 0;
+  String(planText || '').split('\n').forEach(function (line) {
+    const m = line.trim().match(/^(#{1,6})\s*(.*)$/);
+    if (!m) { if (!skipLevel) out.push(line); return; }
+    const lvl = m[1].length;
+    const name = m[2].trim().replace(/[:：]\s*$/, '');
+    if (skipLevel && lvl <= skipLevel) skipLevel = 0;
+    if (!skipLevel && drop.indexOf(name) >= 0) { skipLevel = lvl; return; }
+    if (!skipLevel) out.push(line);
+  });
+  return out.join('\n');
+}
+
 /* a printable page the student can open in Word or print to PDF */
 function exportHtml(o) {
   const src = (o.sources || []).map(function (s, i) {
@@ -158,9 +182,11 @@ function exportHtml(o) {
 /* A4, RTL, page numbers, cover and index — prints to PDF in one click */
 function exportDoc(o) {
   const src = (o.sources || []).map(function (s, i) {
-    return '<li value="' + (i + 1) + '"><a href="' + esc(s.u) + '">' + esc(s.t) + '</a><br><span class="u">[' + (i + 1) + '] ' + esc(s.u) + '</span></li>';
+    const n = i + 1;
+    if (o.shortSources) return '<li value="' + n + '">' + esc(s.t) + '<br><span class="u">[' + n + '] ' + esc(hostOf(s.u)) + '</span></li>';
+    return '<li value="' + n + '"><a href="' + esc(s.u) + '">' + esc(s.t) + '</a><br><span class="u">[' + n + '] ' + esc(s.u) + '</span></li>';
   }).join('');
-  const body = esc(o.planText || '').split('\n').map(function (line) {
+  const body = esc(dropSections(o.planText, ['بيانات الغلاف', 'الفهرس'])).split('\n').map(function (line) {
     const t = line.trim();
     if (!t) return '<p class="sp"></p>';
     if (/^#{1,2}\s/.test(t)) return '<h2>' + esc(t.replace(/^#+\s*/, '')) + '</h2>';
@@ -215,4 +241,4 @@ function buildIndex(planText) {
   return '<ol>' + heads.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>';
 }
 
-module.exports = { SUBJECTS, RULE, plan, outline, questions, review, sources, exportHtml, exportDoc, buildIndex };
+module.exports = { SUBJECTS, RULE, plan, outline, questions, review, sources, exportHtml, exportDoc, buildIndex, dropSections };
