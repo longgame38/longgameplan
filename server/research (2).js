@@ -1,0 +1,122 @@
+// «مساعد البحث» — the research-project helper for 2nd-year Bakalorya.
+// It builds a frame the student works in: plan, guiding questions, real sources,
+// and a review of their own draft. It never writes the essay for them.
+'use strict';
+const { solveRaw } = require('./providers');
+
+const SUBJECTS = ['اللغة العربية', 'اللغة الإنجليزية', 'التاريخ', 'البرمجة والذكاء الاصطناعي'];
+
+const RULE = 'ده إطار للشغل — البحث لازم يكون كلامك إنت، والمناقشة فردية.';
+
+const SYS = [
+  'أنت مدرّس تانية بكالوريا في مصر (مسار الهندسة وعلوم الحاسب)، وبتمشي مع الطالب في مشروعه البحثي خطوة خطوة.',
+  'قواعد المشروع: ١٥ درجة جوه كل مادة من ٤ مواد، التقييم فردي في جلسات (٢٢ ديسمبر، ١١ يناير، ١٠ فبراير، ٢٢ فبراير، ١٦ مارس، والعرض النهائي ٢٩ مارس ٢٠٢٧).',
+  'الوزارة سمحت بالذكاء الاصطناعي بشرط التحقق من المعلومة وتوثيق المصادر والإشارة لاستخدامه، وممنوع النسخ واللصق.',
+  'ممنوع منعاً باتاً إنك تكتب نص البحث أو فقرات جاهزة ينسخها الطالب. إنت بتدي إطار فقط: خطة أقسام، أسئلة إرشادية، مصادر، ومراجعة نقدية لمسودته.',
+  'اكتب بالعامية المصرية البسيطة، بعناوين واضحة، ومن غير حشو.'
+].join('\n');
+
+function clean(s, max) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, max || 600); }
+
+async function plan(subject, question, srcList) {
+  const list = (srcList || []).map(function (x, i) { return '[' + (i + 1) + '] ' + x.t + ' — ' + x.u; }).join('\n');
+  const user = [
+    'المادة: ' + clean(subject, 60),
+    'سؤال البحث بتاع الطالب: ' + clean(question, 500),
+    '',
+    'دي قائمة المصادر المتاحة، مرقّمة:',
+    list,
+    '',
+    'طلّع للطالب إطار بحث بالشكل ده بالظبط:',
+    '1) عنوان مقترح للبحث (سطر واحد).',
+    '2) أقسام البحث: مقدمة، من ٣ لـ٥ أقسام رئيسية، خاتمة — لكل قسم سطر واحد يوضح إيه اللي هيتكتب فيه.',
+    '3) تحت كل قسم: من ٣ لـ٥ أسئلة إرشادية الطالب يجاوبها بنفسه عشان يكتب القسم.',
+    '4) تحت كل قسم كمان سطر «مصادره:» فيه أرقام المصادر المناسبة للقسم ده من القائمة (زي: [1] [3]).',
+    '5) ٣ أفكار لربط البحث بالواقع المصري أو بمادة ' + clean(subject, 40) + '.',
+    'قواعد صارمة:',
+    '- أي رقم أو تاريخ أو إحصائية تذكرها لازم جنبها رقم مصدرها من القائمة زي [2].',
+    '- لو المعلومة مش موجودة في المصادر المتاحة، اكتب «محتاج مصدر» واقترح يدور فين، ومتقولهاش كأنها حقيقة.',
+    '- ممنوع تكتب أي فقرة جاهزة من نص البحث. خطة وأسئلة ومصادر بس.'
+  ].join('\n');
+  const r = await solveRaw({ system: SYS, user: user, maxTokens: 1500 });
+  return r.text;
+}
+
+async function review(subject, draft) {
+  const user = [
+    'المادة: ' + clean(subject, 60),
+    'دي مسودة الطالب:',
+    '"""',
+    String(draft || '').slice(0, 6000),
+    '"""',
+    '',
+    'راجعها كأستاذ بيمتحن شغل فردي، وبالشكل ده:',
+    '1) إيه الناقص في البنية (مقدمة/أقسام/خاتمة/مراجع).',
+    '2) كل جملة أو فكرة محتاجة مصدر — اذكرها واقترح نوع المصدر اللي يدور عليه.',
+    '3) إيه اللي ضعيف أو عام أو شكله منسوخ، وإزاي يعيد كتابته بأسلوبه.',
+    '3-ب) أي جملة في المسودة من غير مصدر: اكتبها زي ما هي بين علامتين تنصيص وعلّم عليها «ناقصة توثيق»، وقول يدور على مصدرها فين.',
+    '4) تنسيق المراجع: إزاي يكتبها صح (اسم المؤلف، السنة، العنوان، الناشر/اللينك).',
+    '5) ٣ أسئلة متوقعة في المناقشة الفردية عن الشغل ده.',
+    'ممنوع تعيد كتابة أي جزء من المسودة. تعليقات وأسئلة بس.'
+  ].join('\n');
+  const r = await solveRaw({ system: SYS, user: user, maxTokens: 1400 });
+  return r.text;
+}
+
+async function questions(subject) {
+  const user = [
+    'المادة: ' + clean(subject, 60),
+    'الطالب مش عارف يصيغ سؤال البحث. اقترح عليه ٣ صيغ مختلفة لسؤال بحث مناسب للمادة دي وللمرحلة،',
+    'كل صيغة في سطر لوحدها مرقّمة، وكل واحدة قابلة للبحث (مش عامة)، وبعد كل صيغة سطر صغير يقول هي بتقيس إيه.',
+    'ممنوع تكتب أي جزء من البحث نفسه.'
+  ].join('\n');
+  const r = await solveRaw({ system: SYS, user: user, maxTokens: 700 });
+  return r.text;
+}
+
+/* sources are built from search endpoints on real, stable sites: a search URL is
+   always a working link, while a model-invented deep link is often dead */
+function sources(subject, question) {
+  const q = clean(question, 160) || clean(subject, 60);
+  const e = encodeURIComponent(q);
+  const ar = encodeURIComponent(clean(subject, 40));
+  return [
+    { t: 'موسوعة بريتانيكا — بحث عن "' + q + '"', u: 'https://www.britannica.com/search?query=' + e },
+    { t: 'ويكيبيديا العربية — بحث', u: 'https://ar.wikipedia.org/w/index.php?search=' + e },
+    { t: 'Google Scholar — أبحاث محكّمة', u: 'https://scholar.google.com/scholar?q=' + e },
+    { t: 'دار المنظومة — رسائل وأبحاث عربية', u: 'https://search.mandumah.com/Search/Results?lookfor=' + e },
+    { t: 'كتب Google — كتب كاملة', u: 'https://www.google.com/search?tbm=bks&q=' + e },
+    { t: 'موقع الوزارة — قرارات ومستندات', u: 'https://moe.gov.eg/' },
+    { t: 'بنك أسئلة البكالوريا (نفس مصدر مراجعاتك)', u: 'https://elbakalorya.com/?s=' + ar }
+  ];
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* a printable page the student can open in Word or print to PDF */
+function exportHtml(o) {
+  const src = (o.sources || []).map(function (s, i) {
+    return '<li value="' + (i + 1) + '"><a href="' + esc(s.u) + '">' + esc(s.t) + '</a><br><span class="u">[' + (i + 1) + '] ' + esc(s.u) + '</span></li>';
+  }).join('');
+  const body = esc(o.planText || '').replace(/\n/g, '<br>');
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<title>خطة البحث — ' + esc(o.subject || '') + '</title><style>'
+    + 'body{font-family:"Noto Naskh Arabic",Tahoma,serif;line-height:1.9;max-width:760px;margin:32px auto;padding:0 18px;color:#221f1b}'
+    + 'h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px;color:#0e4f4a;border-bottom:2px solid #c9a15c;padding-bottom:4px}'
+    + '.meta{color:#5f574c;font-size:13px;margin:0 0 18px}'
+    + '.plan{background:#fffdf8;border:1px solid #e8e1d4;border-radius:12px;padding:16px;font-size:14.5px}'
+    + 'ol{padding:0 20px 0 0}li{margin:0 0 10px;font-size:14px}.u{color:#8b8375;font-size:11.5px;direction:ltr;display:inline-block}'
+    + '.rule{margin-top:24px;background:#f6f1e6;border-right:4px solid #a8843f;padding:10px 12px;font-size:13px}'
+    + '@media print{body{margin:0}}'
+    + '</style></head><body>'
+    + '<h1>خطة البحث — ' + esc(o.subject || '') + '</h1>'
+    + '<p class="meta">سؤال البحث: ' + esc(o.question || '') + ' · تانية بكالوريا</p>'
+    + '<h2>إطار العمل</h2><div class="plan">' + body + '</div>'
+    + '<h2>المراجع (استخدم رقم المرجع جنب كل فقرة)</h2><ol>' + src + '</ol>'
+    + '<p class="rule">' + RULE + ' واذكر إنك استخدمت مساعد ذكاء اصطناعي في التخطيط، مع ذكر المصادر اللي رجعت لها.</p>'
+    + '</body></html>';
+}
+
+module.exports = { SUBJECTS, RULE, plan, questions, review, sources, exportHtml };
