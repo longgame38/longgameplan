@@ -5,6 +5,7 @@
 const crypto = require('crypto');
 const { solveWithFallback } = require('./providers');
 const { CHAPTERS, QUESTIONS } = require('./practice');
+const plan = require('./schedule');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const BOT_SECRET = process.env.BOT_SECRET || '';
@@ -15,8 +16,9 @@ const HOOK_PATH = '/api/bot/tg/' + HOOK_SECRET;
 const BTN_ASK = 'اسأل مسألة';
 const BTN_EXAM = 'امتحنّي';
 const BTN_SUBJECTS = 'المواد';
+const BTN_PLAN = 'الجدول';
 const MAIN_KB = {
-  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_SUBJECTS }]],
+  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_SUBJECTS }, { text: BTN_PLAN }]],
   resize_keyboard: true,
   is_persistent: true,
   input_field_placeholder: 'اكتب سؤالك أو اختار من الأزرار'
@@ -123,6 +125,43 @@ function shapeAnswer(d) {
   return out.join('\n\n');
 }
 
+/* ------------------------------ plan ------------------------------ */
+const PAGE = 15;
+
+function identityOf(chatId) { return 'sch:tg:' + chatId; }
+
+function daysKeyboard(page) {
+  const ds = plan.days();
+  const start = page * PAGE;
+  const slice = ds.slice(start, start + PAGE);
+  const rows = [];
+  let row = [];
+  slice.forEach((d, i) => {
+    row.push({ text: 'يوم ' + plan.AR(d.day), callback_data: 'd|' + (start + i) });
+    if (row.length === 3) { rows.push(row); row = []; }
+  });
+  if (row.length) rows.push(row);
+  const nav = [];
+  if (page > 0) nav.push({ text: '◀️ اللي قبله', callback_data: 'pg|' + (page - 1) });
+  if (start + PAGE < ds.length) nav.push({ text: 'اللي بعده ▶️', callback_data: 'pg|' + (page + 1) });
+  if (nav.length) rows.push(nav);
+  return { inline_keyboard: rows };
+}
+
+async function dayView(chatId, index) {
+  const ds = plan.days();
+  const d = ds[index];
+  if (!d) return 'مفيش يوم بالرقم ده.';
+  const mask = await plan.getMask(identityOf(chatId));
+  const done = (mask & (1 << index)) !== 0;
+  const text = (done ? '✅ ' : '') + plan.dayText(index);
+  const kb = { inline_keyboard: [
+    [{ text: done ? '✔️ متعلم عليه خلص' : '✅ علّم إن خلص', callback_data: 'done|' + index }],
+    [{ text: '🔙 رجوع للجدول', callback_data: 'pg|' + Math.floor(index / PAGE) }]
+  ] };
+  return { text, kb };
+}
+
 /* ------------------------------ practice ------------------------------ */
 function qText(i) {
   const q = QUESTIONS[i];
@@ -167,6 +206,23 @@ async function onCallback(cq) {
   if (!chatId) return;
 
   if (parts[0] === 'pr') return startPractice(chatId, msgId);
+  if (parts[0] === 'pg') {
+    return api('editMessageText', {
+      chat_id: chatId, message_id: msgId, parse_mode: 'HTML',
+      text: '<b>الخطة</b>\n' + plan.AR(plan.days().length) + ' يوم. دوس على اليوم اللي عايزه:',
+      reply_markup: daysKeyboard(Number(parts[1]) || 0)
+    });
+  }
+  if (parts[0] === 'd') {
+    const v = await dayView(chatId, Number(parts[1]));
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: v.text, reply_markup: v.kb });
+  }
+  if (parts[0] === 'done') {
+    const idx = Number(parts[1]);
+    await plan.markDay(identityOf(chatId), idx);
+    const v = await dayView(chatId, idx);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: 'تم ✅\n\n' + v.text, reply_markup: v.kb });
+  }
   if (parts[0] === 'ask') return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
   if (parts[0] === 'again') return send(chatId, 'ابعت المسألة الجديدة.', { reply_markup: MAIN_KB });
   if (parts[0] === 'exam') { practice.delete(chatId); return startPractice(chatId, null); }
@@ -298,6 +354,9 @@ async function onMessage(msg) {
   if (text === BTN_ASK) {
     return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
   }
+  if (text === BTN_PLAN || text === '/schedule') {
+    return send(chatId, '<b>الخطة</b>\n' + plan.AR(plan.days().length) + ' يوم. دوس على اليوم اللي عايزه:', { reply_markup: daysKeyboard(0) });
+  }
   if (text === BTN_SUBJECTS || text === '/subjects') {
     const rows = SUBJECTS.map(([name, url]) => [{ text: name, url: url }]);
     rows.push([{ text: 'تدريب — تطبيقات الويب', callback_data: 'pr|0' }]);
@@ -309,6 +368,7 @@ async function onMessage(msg) {
 /* ------------------------------ wiring ------------------------------ */
 function register(app) {
   if (!TOKEN) { console.log('[tg] no TELEGRAM_BOT_TOKEN — bot channel idle'); return; }
+  plan.load();
 
   app.post(HOOK_PATH, (req, res) => {
     const got = String(req.get('x-telegram-bot-api-secret-token') || '');
@@ -346,6 +406,7 @@ function register(app) {
         { command: 'help', description: 'البوت بيعمل إيه' },
         { command: 'subjects', description: 'المواد والملفات' },
         { command: 'practice', description: 'امتحنّي في فصل' },
+        { command: 'schedule', description: 'جدول المذاكرة' },
         { command: 'reset', description: 'امسح المحادثة' }
       ] });
       await post('setMyDescription', { description: 'مساعد مذاكرة تانية بكالوريا: بيحل المسائل بالخطوات، وبيختبرك في الفصول، وبيوصلك لملفات كل مادة.' });
