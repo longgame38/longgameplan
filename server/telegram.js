@@ -256,7 +256,7 @@ function hardEntry() {
   if (!n) {
     return { text: '<b>أسئلة صعبة</b>\nالبنك لسه فاضي — أول ما توصل الأسئلة هتلاقيها هنا، مقسمة مادة ومادة ودرس ودرس.', kb: { inline_keyboard: [[{ text: '🔙 القائمة', callback_data: 'menu' }]] } };
   }
-  const rows = hard.subjects().map((sub) => [{ text: sub, callback_data: 'hs|' + sub }]);
+  const rows = hard.subjects().map((sub, si) => [{ text: sub, callback_data: 'hs|' + si }]);
   return { text: '<b>أسئلة صعبة</b>\n' + n + ' سؤال. اختار المادة:', kb: { inline_keyboard: rows } };
 }
 
@@ -375,8 +375,11 @@ async function onCallback(cq) {
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: 'اختار:', parse_mode: 'HTML', reply_markup: menuKb() });
   }
   if (parts[0] === 'hs') {
-    const sub = parts[1];
-    const rows = hard.lessons(sub).map((les) => [{ text: les, callback_data: 'hl|' + sub + '|' + les }]);
+    const subs = hard.subjects();
+    const si = Number(parts[1]);
+    const sub = subs[si];
+    if (!sub) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(() => {});
+    const rows = hard.lessons(sub).map((les, li) => [{ text: les, callback_data: 'hl|' + si + '|' + li }]);
     rows.push([{ text: '🔙 المواد', callback_data: 'hard' }]);
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: '<b>' + esc(sub) + '</b>\nاختار الدرس:', parse_mode: 'HTML', reply_markup: { inline_keyboard: rows } });
   }
@@ -385,10 +388,13 @@ async function onCallback(cq) {
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: e.text, parse_mode: 'HTML', reply_markup: e.kb });
   }
   if (parts[0] === 'hl') {
-    const list = hard.pick(parts[1], parts[2]);
+    const subs = hard.subjects();
+    const sub = subs[Number(parts[1])];
+    const lesson = sub ? hard.lessons(sub)[Number(parts[2])] : null;
+    const list = (sub && lesson) ? hard.pick(sub, lesson) : [];
     if (!list.length) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'مفيش أسئلة في الدرس ده', show_alert: false }).catch(() => {});
     hq.set(chatId, { list, i: 0, ans: {} });
-    console.log('[tg] hard start chat=%s lesson=%s n=%d', chatId, parts[2], list.length);
+    console.log('[tg] hard start chat=%s lesson=%s n=%d', chatId, lesson || '?', list.length);
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: hqText(list, 0), parse_mode: 'HTML', reply_markup: hqKeyboard(list, 0) });
   }
   if (parts[0] === 'ha') {
