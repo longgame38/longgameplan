@@ -349,6 +349,11 @@ app.post('/api/bot/research', async (req, res) => {
       try {
         const buf = await pdfmod.htmlToPdf(html);
         console.log('[bot] pdf ok bytes=%d ms=%d', buf.length, Date.now() - t0);
+        if (b.raw) {
+          res.setHeader('content-type', 'application/pdf');
+          res.setHeader('content-disposition', 'inline; filename="research.pdf"');
+          return res.end(buf);
+        }
         return res.json({ mode: mode, ok: true, bytes: buf.length, ms: Date.now() - t0 });
       } catch (e) {
         console.error('[bot] pdf failed %s', String((e && e.message) || e).slice(0, 200));
