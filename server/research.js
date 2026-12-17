@@ -210,7 +210,7 @@ function buildIndex(planText) {
   const heads = String(planText || '').split('\n').map(function (l) { return l.trim(); })
     .filter(function (l) { return /^#{2,4}\s/.test(l); })
     .map(function (l) { return l.replace(/^#+\s*/, '').trim(); })
-    .filter(function (h) { return h && FIXED.indexOf(h) < 0; });
+    .filter(function (h) { return h && FIXED.indexOf(h) < 0 && !/^عضو\s/.test(h) && !/أسئلة المناقشة/.test(h); });
   if (!heads.length) return '<p>—</p>';
   return '<ol>' + heads.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>';
 }
