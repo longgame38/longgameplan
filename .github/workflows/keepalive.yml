@@ -1,11 +1,12 @@
-# Keeps the free Render web service awake with a request every 10 minutes.
+# Keeps the free Render web service awake with a request every 5 minutes.
 # Render spins a free service down after 15 minutes idle and takes about a
 # minute to wake it, so this keeps answer time flat. Free plan grants 750
 # instance hours per workspace per month; one always-on service uses 720-744.
+# The 5-minute cadence (not 10) leaves room for GitHub's scheduling delays.
 name: keep-alive
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 jobs:
   ping:
