@@ -217,7 +217,13 @@ async function askAndReply(chatId, text) {
   }
   const body = shapeAnswer(data);
   if (!body) return send(chatId, 'مقدرتش أطلع إجابة واضحة. جرّب تصيغ السؤال تاني.', { reply_markup: MAIN_KB });
-  await send(chatId, body, { reply_markup: MAIN_KB });
+  console.log('[tg] answered chat=%s chars=%d provider=%s', chatId, body.length, data.provider || '?');
+  try {
+    await send(chatId, body, { reply_markup: MAIN_KB });
+  } catch (e) {
+    console.error('[tg] send failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
+    throw e;
+  }
   history.push({ role: 'user', text: text });
   history.push({ role: 'assistant', text: String(data.answer || '') });
   histories.set(chatId, history.slice(-8));
