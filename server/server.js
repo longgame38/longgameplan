@@ -369,6 +369,10 @@ app.post('/api/bot/ask', async (req, res) => {
 try { require('./telegram').register(app); }
 catch (e) { console.error('[tg] init failed', String((e && e.message) || e).slice(0, 200)); }
 
+/* the research bot: same service, its own token and webhook path */
+try { require('./research_bot').register(app); }
+catch (e) { console.error('[tg2] init failed', String((e && e.message) || e).slice(0, 200)); }
+
 setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) => { if (c.last < cut) convs.delete(k); }); }, 10 * 60e3).unref();
 
 /* page views: one row per page per day in the same usage table, counted on the
