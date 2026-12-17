@@ -74,6 +74,41 @@ async function questions(subject) {
   return r.text;
 }
 
+/* the full frame the student hands in: cover data, index, sections with their
+   own questions and sources, and the questions each team member may face */
+async function outline(subject, question, srcList, team) {
+  const list = (srcList || []).map(function (x, i) { return '[' + (i + 1) + '] ' + x.t + ' — ' + x.u; }).join('\n');
+  const members = (team || []).length ? (team || []).join(' · ') : '٤ أعضاء (اكتب أسماءهم في الغلاف)';
+  const user = [
+    'المادة: ' + clean(subject, 60),
+    'موضوع البحث: ' + clean(question, 500),
+    'أعضاء الفريق: ' + members,
+    '',
+    'دي المصادر المتاحة (مرقّمة) — استخدم أرقامها في الاقتباس:',
+    list,
+    '',
+    'اكتب الإطار بالشكل ده بالظبط، بالعناوين دي حرفياً:',
+    '## بيانات الغلاف',
+    'سطر لكل: العنوان المقترح | المادة | أسماء الفريق (سيب مكان للأسماء) | المدرسة (مكان فاضي) | المعلم (مكان فاضي) | التاريخ (مكان فاضي).',
+    '## الفهرس',
+    'قائمة الأقسام بأرقامها زي ما هيظهر في البحث (بدون أرقام صفحات، هتتحسب آلياً).',
+    '## خطة الأقسام',
+    'لكل قسم:',
+    '### القسم (رقمه وعنوانه)',
+    '- المحتوى المطلوب: سطرين بالظبط.',
+    '- الأسئلة اللي لازم تتجاوب: من ٣ لـ٥ أسئلة إرشادية.',
+    '- مصادره: أرقام المصادر المناسبة زي [1] [3].',
+    '## أسئلة المناقشة',
+    'لكل عضو في الفريق، حسب دوره (باحث / كاتب / مراجع ومصادر / عارض): ٣ أسئلة متوقعة + سطر عن إزاي يستعد.',
+    'قواعد صارمة:',
+    '- أي رقم أو تاريخ أو إحصائية جنبها رقم مصدرها [n].',
+    '- لو معلومة مش في المصادر: اكتب «محتاج مصدر» واقترح يدور فين، ومتقولهاش كحقيقة.',
+    '- ممنوع أي فقرة جاهزة من نص البحث. إطار وأسئلة ومصادر بس.'
+  ].join('\n');
+  const r = await solveRaw({ system: SYS, user: user, maxTokens: 1900 });
+  return r.text;
+}
+
 /* sources are built from search endpoints on real, stable sites: a search URL is
    always a working link, while a model-invented deep link is often dead */
 function sources(subject, question) {
@@ -119,4 +154,62 @@ function exportHtml(o) {
     + '</body></html>';
 }
 
-module.exports = { SUBJECTS, RULE, plan, questions, review, sources, exportHtml };
+
+/* A4, RTL, page numbers, cover and index — prints to PDF in one click */
+function exportDoc(o) {
+  const src = (o.sources || []).map(function (s, i) {
+    return '<li value="' + (i + 1) + '"><a href="' + esc(s.u) + '">' + esc(s.t) + '</a><br><span class="u">[' + (i + 1) + '] ' + esc(s.u) + '</span></li>';
+  }).join('');
+  const body = esc(o.planText || '').split('\n').map(function (line) {
+    const t = line.trim();
+    if (!t) return '<p class="sp"></p>';
+    if (/^##\s/.test(t)) return '<h2>' + esc(t.replace(/^##\s*/, '')) + '</h2>';
+    if (/^###\s/.test(t)) return '<h3>' + esc(t.replace(/^###\s*/, '')) + '</h3>';
+    if (/^-\s/.test(t)) return '<p class="li">• ' + esc(t.replace(/^-\s*/, '')) + '</p>';
+    return '<p>' + esc(t) + '</p>';
+  }).join('');
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<title>بحث — ' + esc(o.subject || '') + '</title><style>'
+    + '@page{size:A4;margin:20mm 18mm 22mm}'
+    + '@page{@bottom-center{content:"صفحة " counter(page);font-size:11px;color:#777}}'
+    + 'body{font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;line-height:1.95;color:#1d1b17;margin:0}'
+    + '.cover{page-break-after:always;text-align:center;padding-top:55mm}'
+    + '.cover .kicker{letter-spacing:.12em;font-size:12px;color:#8a6a2a}'
+    + '.cover h1{font-size:30px;margin:14px 0 6px;line-height:1.4}'
+    + '.cover .sub{color:#5f574c;font-size:14px;margin-bottom:34px}'
+    + '.cover table{margin:0 auto;border-collapse:collapse;font-size:14px}'
+    + '.cover td{padding:7px 14px;border-bottom:1px solid #e8e1d4;text-align:right}'
+    + '.cover td:first-child{color:#8a6a2a;font-weight:700;white-space:nowrap}'
+    + 'h2{font-size:19px;color:#0e4f4a;border-bottom:2px solid #c9a15c;padding-bottom:5px;margin:26px 0 12px;page-break-after:avoid}'
+    + 'h3{font-size:16px;color:#221f1b;margin:18px 0 6px;page-break-after:avoid}'
+    + 'p{margin:0 0 9px;font-size:14.5px}.li{margin:0 0 7px;padding-right:10px}'
+    + '.sp{height:8px}'
+    + 'ol{padding:0 22px 0 0}ol li{font-size:13.5px;margin-bottom:9px}'
+    + '.u{color:#8b8375;font-size:11.5px;direction:ltr;display:inline-block}'
+    + '.rule{background:#f6f1e6;border-right:4px solid #a8843f;padding:10px 12px;font-size:13px;margin-top:22px}'
+    + '.index{page-break-after:always}.index ol{font-size:15px;line-height:2.1}'
+    + '</style></head><body>'
+    + '<div class="cover"><div class="kicker">جمهورية مصر العربية · نظام البكالوريا المصرية · تانية بكالوريا</div>'
+    + '<h1>' + esc(o.title || o.question || '') + '</h1>'
+    + '<div class="sub">' + esc(o.subject || '') + '</div>'
+    + '<table>'
+    + '<tr><td>الفريق</td><td>………………………………………………………………</td></tr>'
+    + '<tr><td>المدرسة</td><td>………………………………………………………………</td></tr>'
+    + '<tr><td>المعلم</td><td>………………………………………………………………</td></tr>'
+    + '<tr><td>التاريخ</td><td>………………………………………………………………</td></tr>'
+    + '</table></div>'
+    + '<div class="index"><h2>الفهرس</h2>' + buildIndex(o.planText) + '</div>'
+    + body
+    + '<h2>المراجع (رقم المرجع جنب كل فقرة)</h2><ol>' + src + '</ol>'
+    + '<p class="rule">' + RULE + ' واذكر إنك استخدمت مساعد ذكاء اصطناعي في التخطيط، مع ذكر المصادر اللي رجعت لها.</p>'
+    + '</body></html>';
+}
+
+function buildIndex(planText) {
+  const heads = String(planText || '').split('\n').map(function (l) { return l.trim(); })
+    .filter(function (l) { return /^###\s/.test(l); }).map(function (l) { return l.replace(/^###\s*/, ''); });
+  if (!heads.length) return '<p>—</p>';
+  return '<ol>' + heads.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>';
+}
+
+module.exports = { SUBJECTS, RULE, plan, outline, questions, review, sources, exportHtml, exportDoc, buildIndex };
