@@ -4,6 +4,7 @@
 'use strict';
 const crypto = require('crypto');
 const research = require('./research');
+const solverUi = require('./solver_ui');
 const catalog = require('./catalog');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN_2 || '';
@@ -62,6 +63,7 @@ async function sendDoc(chatId, filename, content, caption) {
 }
 
 const st = new Map();   // chatId -> { step, subject, question, planText, sources, draft }
+const sst = new Map();   // chatId -> { step: 'q', sheet } — ورقة حل
 
 async function sendPdf(chatId, filename, buf, caption) {
   const form = new FormData();
@@ -170,6 +172,26 @@ async function onCallback(cq) {
     st.set(chatId, { subject: sub, step: 'question' });
     return send(chatId, withRule('<b>٣ صيغ مقترحة — ' + esc(sub) + '</b>\n' + esc(text) + '\n\nاختار واحدة وابعتها زي ما هي، أو عدّلها.'));
   }
+  if (parts[0] === 'spdf') {
+    const s2 = sst.get(chatId);
+    if (!s2 || !s2.sheet) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابعت السؤال تاني', show_alert: false }).catch(function () {});
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الـPDF…' }).catch(function () {});
+    try {
+      const buf = await solverUi.pdf(s2.sheet, '');
+      if (buf) {
+        await sendPdf(chatId, 'solution.pdf', buf, 'ورقة الحل PDF — شرح وتدريب، مش تسليم واجب.');
+        console.log('[tg2] solve pdf chat=%s bytes=%d', chatId, buf.length);
+        return;
+      }
+    } catch (e) {
+      console.error('[tg2] solve pdf failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 160));
+    }
+    return send(chatId, 'الـPDF مطلعش دلوقتي. جرّب تاني بعد شوية.');
+  }
+  if (parts[0] === 'snew') {
+    sst.set(chatId, { step: 'q' });
+    return send(chatId, solverUi.INTRO, { reply_markup: subjectKb() });
+  }
   if (parts[0] === 'exp') {
     const s = st.get(chatId);
     if (!s || !s.planText) return send(chatId, 'ابدأ بحث جديد الأول.');
@@ -207,11 +229,56 @@ async function onCallback(cq) {
   }
 }
 
+/* the biggest photo of a message, as a data URL the model can read */
+async function photoDataUrl(msg) {
+  const photos = msg.photo || [];
+  const p = photos[photos.length - 1];
+  if (!p) return null;
+  const j = await api('getFile', { file_id: p.file_id });
+  const fp = j && j.result && j.result.file_path;
+  if (!fp) return null;
+  const r = await fetch('https://api.telegram.org/file/bot' + TOKEN + '/' + fp);
+  if (!r.ok) return null;
+  const buf = Buffer.from(await r.arrayBuffer());
+  const mime = /\.png$/i.test(fp) ? 'image/png' : 'image/jpeg';
+  return 'data:' + mime + ';base64,' + buf.toString('base64');
+}
+
+async function solveSheet(chatId, question, image) {
+  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(function () {});
+  let sh;
+  try {
+    sh = await solverUi.make(question || '', '', image || null);
+  } catch (e) {
+    console.error('[tg2] solve failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 160));
+    return send(chatId, 'مقدرتش أحل السؤال دلوقتي. جرّب تاني بعد شوية.');
+  }
+  sst.set(chatId, { step: 'q', sheet: sh });
+  console.log('[tg2] solve chat=%s steps=%d chars=%d', chatId, sh.steps.length, (sh.answer || '').length);
+  return send(chatId, solverUi.text(sh), { reply_markup: solverUi.kb() });
+}
+
+async function solvePhoto(chatId, msg) {
+  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(function () {});
+  let data;
+  try { data = await photoDataUrl(msg); } catch (e) { data = null; }
+  if (!data) return send(chatId, 'مقدرتش أقرا الصورة. ابعتها تاني أو اكتب السؤال.');
+  return solveSheet(chatId, '', data);
+}
+
 async function onMessage(msg) {
   const chatId = msg.chat && msg.chat.id;
   if (!chatId) return;
   const text = String(msg.text || '').trim();
+  if (!text && msg.photo && msg.photo.length) return solvePhoto(chatId, msg);
   if (!text) return send(chatId, 'ابعت رسالة نصية، أو /start للبداية.');
+  if (text === 'ورقة حل' || text === '/solve') {
+    sst.set(chatId, { step: 'q' });
+    console.log('[tg2] solve entry chat=%s', chatId);
+    return send(chatId, solverUi.INTRO, { reply_markup: subjectKb() });
+  }
+  const sstate = sst.get(chatId);
+  if (sstate && sstate.step === 'q' && !text.startsWith('/')) return solveSheet(chatId, text, null);
   if (text === '/start' || text === '/help' || text === '/new') {
     st.set(chatId, { step: 'subject' });
     return send(chatId, WELCOME, { reply_markup: subjectKb() });
