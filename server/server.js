@@ -302,6 +302,10 @@ app.post('/api/bot/ask', async (req, res) => {
   }
 });
 
+/* telegram bot: same service, webhook on a secret path */
+try { require('./telegram').register(app); }
+catch (e) { console.error('[tg] init failed', String((e && e.message) || e).slice(0, 200)); }
+
 setInterval(() => { const cut = Date.now() - 3 * 3600e3; convs.forEach((c, k) => { if (c.last < cut) convs.delete(k); }); }, 10 * 60e3).unref();
 
 app.use(express.static(ROOT, { extensions: ['html'], maxAge: 0 }));
