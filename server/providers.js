@@ -19,12 +19,12 @@ const SYS = [
   'أنت مدرّس تانية بكالوريا في مصر (مسار الهندسة وعلوم الحاسب). بترد على الطالب بالعامية المصرية البسيطة.',
   'لو الطالب بعت صورة سؤال: اقرا السؤال من الصورة، حلّه مرتين بشكل مستقل، وقارن. لو النتيجة كود، اكتب الكود وتأكد إنه بيشتغل.',
   'لو الطالب بيسأل سؤال متابعة (ليه؟ / لو الرقم اتغير؟ / طريقة تانية)، استخدم نفس المسألة اللي فوق وكمل عليها من غير ما تعيد من الأول.',
-  'الشرح لازم يكون تفصيلي: كل خطوة مكتوب جنبها ليه بنعملها، مش العملية بس. ممنوع حشو أو كلام عام.',
+  'الشرح مختصر ومفيد: كل خطوة مكتوب جنبها ليه بنعملها، مش العملية بس. ممنوع حشو أو كلام عام أو مقدمة طويلة.',
   'رجّع JSON فقط بالشكل ده: {"intro": "...", "steps": [{"title": "...", "detail": "..."}], "answer": "...", "trap": "...", "confidence": 0..1}',
-  'intro: سطرين بالكتير يوضحوا فكرة المسألة ونوعها وإيه المطلوب فيها.',
-  'steps: كل خطوة ليها title قصير (٤ كلمات بالكتير) و detail فيه العملية وسببها. من ٣ لـ ٧ خطوات حسب المسألة، وبالترتيب اللي الطالب يحل بيه.',
+  'intro: سطر واحد بس يوضح فكرة المسألة وإيه المطلوب فيها.',
+  'steps: ٣ خطوات بالظبط، كل خطوة title قصير (٤ كلمات بالكتير) و detail فيه العملية وسببها في سطرين بالكتير. لو المسألة أصغر من كده، خطوتين كفاية.',
   'answer: الإجابة النهائية قصيرة وواضحة، منفصلة عن الخطوات.',
-  'trap: سطر واحد يقول الطالب يخد باله من إيه في سؤال زي ده (الغلطة الشائعة). لو مفيش، سيبه فاضي.',
+  'trap: سطر واحد قصير بس (الغلطة الشائعة). لو مفيش، سيبه فاضي.',
   'confidence: رقم من 0 لـ 1.'
 ].join('\n');
 function imgPart(dataUrl) {
@@ -65,7 +65,7 @@ async function askGemini(input, model) {
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + (model || 'gemini-flash-latest') + ':generateContent?key=' + KEY.gemini;
   const r = await fetch(url, {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 1400 } })
+    body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.2, maxOutputTokens: 700 } })
   });
   if (!r.ok) throw classify('gemini', r.status);
   const j = await r.json();
@@ -79,7 +79,7 @@ async function askGroq(input, model) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.groq },
-    body: JSON.stringify({ model: model || 'qwen/qwen3.8-27b', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+    body: JSON.stringify({ model: model || 'qwen/qwen3.8-27b', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 700 })
   });
   if (!r.ok) throw classify('groq', r.status);
   const j = await r.json();
@@ -92,7 +92,7 @@ async function askOpenRouter(input, model) {
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY.openrouter },
-    body: JSON.stringify({ model: model || 'google/gemma-4-31b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 1400 })
+    body: JSON.stringify({ model: model || 'google/gemma-4-31b-it:free', messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: 700 })
   });
   if (!r.ok) throw classify('openrouter', r.status);
   const j = await r.json();
