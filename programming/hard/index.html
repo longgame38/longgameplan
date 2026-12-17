@@ -437,6 +437,17 @@ border-bottom:1px solid rgba(14,79,74,.35);padding:6px 2px;align-self:center}
   .q-opt{font-size:14.5px;padding:13px 13px}
   .q-end .big{font-size:38px}
 }
+
+/* ---------- readable ghost button, clean source line, visible focus ---------- */
+.q-actions .btn-ghost{background:#fffdf8;color:#0e4f4a;border:1.5px solid #cbbf9f;box-shadow:none}
+.q-actions .btn-ghost:hover{background:#f3ecdd;border-color:#a8843f}
+.q-actions .btn-ghost:active{background:#ece2cd}
+.q-src{direction:rtl;unicode-bidi:isolate}
+.q-src a{display:inline-block;color:#0e4f4a;text-decoration:none;border-bottom:1px solid rgba(14,79,74,.40);
+padding:0 1px;unicode-bidi:isolate;word-break:break-word}
+.q-src a:hover{border-bottom-color:#0e4f4a;background:#f3ecdd}
+.q-opt:focus-visible,.btn:focus-visible,.q-lnk:focus-visible,.q-daybtn:focus-visible{outline:2.5px solid #0e4f4a;outline-offset:2px}
+.q-opt:hover:not(:disabled){border-color:#a8843f}
 </style>
 
 <style id="motion">
