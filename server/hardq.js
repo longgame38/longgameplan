@@ -1,8 +1,6 @@
-// «أسئلة صعبة» — the hard-question bank.
+// «أسئلة صعبة» — the hard-question bank (final batches, 212 questions).
 // Shape: { id, subject, lesson, difficulty, question, options[4], correct_index, explanation, source_name, source_url, needs_text? }
 // needs_text: the question needs the unit's passage from the book to answer honestly.
-// Two web-app questions (a 404 one and a backend-processing one) were dropped as duplicates of the
-// programming bank; replacements are pending in an updated batch file.
 'use strict';
 
 const QUESTIONS = [
@@ -857,6 +855,346 @@ const QUESTIONS = [
   "source_url": "https://aymanaboelela.com/news/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D8%A7%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA"
  },
  {
+  "id": "prog-051",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-1: طرق جمع البيانات",
+  "difficulty": "متوسط",
+  "question": "البيانات الأولية هي التي:",
+  "options": [
+   "نُشرت من قبل جهة رسمية",
+   "تُجمَع من جديد لغرضك المحدّد",
+   "أحدث زمنيًّا",
+   "أكبر حجمًا"
+  ],
+  "correct_index": 1,
+  "explanation": "البيانات الأولية بتتجمع من جديد لغرضك المحدد. الثانوية بيانات موجودة أصلًا اتجمعت لغرض تاني، والفرق ده هو أساس الاختيار بينهم.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-052",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-1: طرق جمع البيانات",
+  "difficulty": "صعب",
+  "question": "المعاينة الطبقية تختلف عن العشوائية البسيطة بأنّها:",
+  "options": [
+   "تضمن تمثيل كل فئة",
+   "أرخص",
+   "أدقّ حسابيًّا",
+   "أسرع"
+  ],
+  "correct_index": 0,
+  "explanation": "المعاينة الطبقية بتضمن تمثيل كل فئة في العينة، بعكس العشوائية البسيطة اللي ممكن تطلع فئة غايبة. ده الفرق العملي المهم.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-053",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-1: طرق جمع البيانات",
+  "difficulty": "صعب",
+  "question": "خطورة تحيّز المعاينة أنّه:",
+  "options": [
+   "يبطئ التحليل",
+   "يعطي إجابة واثقة وهي غلط",
+   "يقلّل العينة",
+   "يزيد التكلفة"
+  ],
+  "correct_index": 1,
+  "explanation": "أخطر حاجة في تحيز المعاينة إنه بيطلعلك إجابة واثقة وهي غلط، فالثقة نفسها بتخدعك. المشكلة مش في حجم العينة ولا في طريقة التحليل.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-054",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-1: طرق جمع البيانات",
+  "difficulty": "متوسط",
+  "question": "المجتمع (Population) في المعاينة يعني:",
+  "options": [
+   "السكان",
+   "المستجيبين",
+   "الجزء المدروس",
+   "المجموعة كاملة محلّ التحليل"
+  ],
+  "correct_index": 3,
+  "explanation": "المجتمع في المعاينة هو المجموعة الكاملة اللي بنحللها، والعينة جزء منها. الخلط بينهم بيخلي الطالب يحسب النسبة على العينة كأنها المجتمع.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-055",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات",
+  "difficulty": "صعب",
+  "question": "من بين المصادر التالية، المصدر الذي ليس جهة رسمية هو:",
+  "options": [
+   "الأمم المتحدة",
+   "الجهاز المركزي للإحصاء",
+   "البنك الدولي",
+   "كاجل (Kaggle)"
+  ],
+  "correct_index": 3,
+  "explanation": "كاجل (Kaggle) منصة مجتمعية مش جهة رسمية زي البنك الدولي أو الأمم المتحدة. التصنيف ده بيفرق في تقييم موثوقية البيانات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-056",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات",
+  "difficulty": "صعب",
+  "question": "واجهة برمجة التطبيقات (API) في سياق البيانات المفتوحة هي:",
+  "options": [
+   "ملف بيانات",
+   "قواعد لتفاعل البرمجيات ووسيلة للحصول على البيانات",
+   "موقع ويب",
+   "قاعدة بيانات"
+  ],
+  "correct_index": 1,
+  "explanation": "الـAPI قواعد لتفاعل البرمجيات ووسيلة منظمة للحصول على البيانات. مش ملف ولا موقع ولا قاعدة بيانات، لكنها الاتفاق اللي بيخلي برنامج يطلب من برنامج.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-057",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات",
+  "difficulty": "متوسط",
+  "question": "World Bank Open Data يُستخدم أساسًا في:",
+  "options": [
+   "الترجمة",
+   "بيانات الطقس",
+   "المقارنات الدولية والاتجاهات الاقتصادية",
+   "مسابقات التعلّم الآلي"
+  ],
+  "correct_index": 2,
+  "explanation": "بيانات البنك الدولي المفتوحة بتستخدم أساسًا في المقارنات الدولية وتحليل الاتجاهات الاقتصادية والاجتماعية. مش بيانات محلية ولا بيانات شركات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-058",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات",
+  "difficulty": "متوسط",
+  "question": "البيانات المفتوحة عادةً ما تُصنَّف على أنّها:",
+  "options": [
+   "ثانوية",
+   "تجريبية",
+   "خام",
+   "أولية"
+  ],
+  "correct_index": 0,
+  "explanation": "البيانات المفتوحة بتتصنف عادةً كبيانات ثانوية لأنك بتستخدم بيانات جهة تانية جمعتها لغرضها. الأولية هي اللي بتجمعها بنفسك.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
+ },
+ {
+  "id": "prog-059",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-1: الاستدلال الإحصائي",
+  "difficulty": "صعب",
+  "question": "القيمة الاحتمالية (p-value) هي احتمال:",
+  "options": [
+   "أنّ فرضية العدم صحيحة",
+   "الحصول على نتيجة بنفس التطرّف بافتراض صحّة فرضية العدم",
+   "أنّ الفرضية البديلة صحيحة",
+   "أنّ العينة ممثِّلة"
+  ],
+  "correct_index": 1,
+  "explanation": "الـp-value هي احتمال الحصول على نتيجة بنفس التطرف (أو أكتر) بافتراض صحة فرضية العدم. مش احتمال إن الفرضية صح ولا غلط.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-060",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-1: الاستدلال الإحصائي",
+  "difficulty": "امتحان",
+  "question": "في تجربة على 100,000 مستخدم ارتفعت نسبة النقر من 0.4% إلى 0.44% بدلالة إحصائية، فالنتيجة:",
+  "options": [
+   "خطأ في الحساب",
+   "غير ذات دلالة",
+   "مهمّة عمليًّا",
+   "ذات دلالة إحصائية لكن أثرها العملي ضئيل"
+  ],
+  "correct_index": 3,
+  "explanation": "النتيجة دالة إحصائيًا لكن أثرها العملي ضئيل: الفرق نص نقطة مئوية على عينة كبيرة. الدلالة الإحصائية مش معناها إن الفرق مهم في الواقع.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-061",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-1: الاستدلال الإحصائي",
+  "difficulty": "صعب",
+  "question": "خطأ النوع الأول يعني:",
+  "options": [
+   "رفض فرضية العدم وهي صحيحة",
+   "عينة صغيرة",
+   "قياسًا غير دقيق",
+   "قبول فرضية خاطئة"
+  ],
+  "correct_index": 0,
+  "explanation": "خطأ النوع الأول هو رفض فرضية العدم وهي صحيحة. النوع التاني هو عدم رفضها وهي غلط. الاتنين بيتلخبطوا في الامتحان.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-062",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-1: الاستدلال الإحصائي",
+  "difficulty": "صعب",
+  "question": "مستوى ثقة 95% يعني أنّه لو تكرّر المسح 100 مرة:",
+  "options": [
+   "العينة تمثّل 95%",
+   "95 من النتائج صحيحة",
+   "حوالي 95 فترة تحتوي المتوسط الحقيقي",
+   "الخطأ 5%"
+  ],
+  "correct_index": 2,
+  "explanation": "مستوى ثقة 95% معناه إن لو تكرر المسح 100 مرة، حوالي 95 فترة منها هتحتوي المتوسط الحقيقي. مش معناها إن 95% من البيانات صح.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-063",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-2: استخدام تحليل الانحدار وتقييمه",
+  "difficulty": "صعب",
+  "question": "معادلة تنبؤ متوافقة مع البيانات:",
+  "options": [
+   "تثبت السببية",
+   "لا تثبت السببية",
+   "تثبتها إذا زاد R²",
+   "تثبتها مع عينة كبيرة"
+  ],
+  "correct_index": 1,
+  "explanation": "المعادلة المتوافقة مع البيانات بتثبت الارتباط مش السببية. السببية محتاجة تصميم تجربة أو دليل إضافي، مش انحدار ناجح.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-064",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-2: استخدام تحليل الانحدار وتقييمه",
+  "difficulty": "صعب",
+  "question": "الفرق بين RMSE و MAE أنّ RMSE:",
+  "options": [
+   "يعطي وزنًا أكبر للفروق الكبيرة",
+   "بلا وحدة",
+   "يقيس التباين",
+   "أصغر دائمًا"
+  ],
+  "correct_index": 0,
+  "explanation": "RMSE بيدي وزن أكبر للفروق الكبيرة لأنه بيربّع الفروق قبل الجمع، وMAE بياخد القيمة المطلقة. عشان كده RMSE بيتأثر بالأخطاء الكبيرة أكتر.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-065",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-2: استخدام تحليل الانحدار وتقييمه",
+  "difficulty": "صعب",
+  "question": "معامل التحديد R² يقيس:",
+  "options": [
+   "حجم الخطأ",
+   "قدر ما يفسّره النموذج من التباين",
+   "عدد المتغيرات",
+   "حجم العينة"
+  ],
+  "correct_index": 1,
+  "explanation": "R² بيقيس قدر ما يفسره النموذج من التباين في المتغير التابع. مش معناها إن النموذج صحيح سببيًا ولا إن التنبؤ مضمون.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-066",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-2: استخدام تحليل الانحدار وتقييمه",
+  "difficulty": "صعب",
+  "question": "نتائج تحليل الانحدار يجب أن تُعامَل على أنّها:",
+  "options": [
+   "تقدير أوّلي فقط",
+   "حقيقة مطلقة",
+   "وجهة نظر واحدة تقدّمها البيانات",
+   "خطأ محتمل"
+  ],
+  "correct_index": 2,
+  "explanation": "نتايج الانحدار بتتعامل كوجهة نظر واحدة بتقدمها البيانات، مش حقيقة نهائية. لازم تتقارن بنماذج تانية وبتفسير بشري.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-067",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-3: تمثيل البيانات المرئي والتواصل",
+  "difficulty": "متوسط",
+  "question": "العلاقة بين متغيرين كمّيين تُمثَّل بـ:",
+  "options": [
+   "مخطط الانتشار",
+   "الأعمدة",
+   "الخريطة الحرارية",
+   "المخطط الفسيفسائي"
+  ],
+  "correct_index": 0,
+  "explanation": "العلاقة بين متغيرين كميين بتتمثل بمخطط الانتشار. المخطط الفسيفسائي للفئات، والخريطة الحرارية لأكتر من متغيرين.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-068",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-3: تمثيل البيانات المرئي والتواصل",
+  "difficulty": "صعب",
+  "question": "الخريطة الحرارية تُستخدم عندما تحتاج عرض:",
+  "options": [
+   "متغير واحد",
+   "ثلاثة متغيرات أو أكثر في وقت واحد",
+   "الزمن فقط",
+   "الفئات فقط"
+  ],
+  "correct_index": 1,
+  "explanation": "الخريطة الحرارية بتستخدم لما تحتاج تعرض ثلاثة متغيرات أو أكتر في وقت واحد، لأن اللون بيضيف بُعد تالت.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-069",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-3: تمثيل البيانات المرئي والتواصل",
+  "difficulty": "صعب",
+  "question": "التزاحم (Overplotting) يحدث عندما:",
+  "options": [
+   "تختلف الوحدات",
+   "تكون البيانات قليلة",
+   "تتراكم النقاط فتخفي بعضها",
+   "يكون الرسم صغيرًا"
+  ],
+  "correct_index": 2,
+  "explanation": "التزاحم (overplotting) بيحصل لما النقاط تتراكم فوق بعضها فتخفي بعضها، والحل شفافية أو تجميع أو حجم نقطة أصغر.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
+  "id": "prog-070",
+  "subject": "البرمجة والذكاء الاصطناعي",
+  "lesson": "الدرس 6-3: تمثيل البيانات المرئي والتواصل",
+  "difficulty": "صعب",
+  "question": "الرسم البياني وحده:",
+  "options": [
+   "دليل إثبات",
+   "بديل عن التحليل",
+   "رسالة كاملة",
+   "ليس رسالة — يحتاج سردًا"
+  ],
+  "correct_index": 3,
+  "explanation": "الرسم البياني لوحده مش رسالة، محتاج سرد يوضح إيه اللي المفروض تشوفه فيه. الرسم من غير تفسير بيسيب كل واحد يفهمه بطريقته.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-6/"
+ },
+ {
   "id": "ar-001",
   "subject": "اللغة العربية",
   "lesson": "الوحدة الأولى — الدرس الأول: العلم بين القانون والضمير",
@@ -1365,6 +1703,40 @@ const QUESTIONS = [
   "explanation": "المطلع بيقابل بين النسيان اللي بيصنعه تعاقب الليل والنهار، والذاكرة اللي بيستدعيها الشاعر. مش مقابلة ليل ونهار بس ولا صبا وشيخوخة ولا وطن ومنفى.",
   "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة السادسة",
   "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-6/"
+ },
+ {
+  "id": "ar-031",
+  "subject": "اللغة العربية",
+  "lesson": "نحو — النعت والبدل والفرق بينهما",
+  "difficulty": "متوسط",
+  "question": "«أسهم هذا الرجل في صياغة القوانين». كلمة (الرجل) تُعرب:",
+  "options": [
+   "نعتًا مرفوعًا",
+   "بدلًا مطابقًا مرفوعًا",
+   "فاعلًا مرفوعًا",
+   "مضافًا إليه مجرورًا"
+  ],
+  "correct_index": 2,
+  "explanation": "كلمة «الرجل» فاعل مرفوع للفعل «أسهم»، مش نعت ولا بدل، لأنها اللي قامت بالفعل. النعت والبدل يتبعان اسمًا قبلهما، وهنا مفيش متبوع قبلها.",
+  "source_name": "كتاب الأداءات والتقييمات — وزارة التربية والتعليم (اللغة العربية، الصف الثاني بكالوريا)",
+  "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Arabic-EB-Assessments-1.pdf"
+ },
+ {
+  "id": "ar-032",
+  "subject": "اللغة العربية",
+  "lesson": "نحو — النعت والبدل والفرق بينهما",
+  "difficulty": "صعب",
+  "question": "«يسري المجتمع بخطى ثابتة نحو بناء مستقبل ملؤه الأمل». النعت الجملة هنا هو:",
+  "options": [
+   "بخطى ثابتة",
+   "نحو بناء",
+   "ملؤه الأمل",
+   "ثابتة"
+  ],
+  "correct_index": 2,
+  "explanation": "«ملؤه الأمل» جملة في محل جر نعت لـ«مستقبل». «ثابتة» نعت مفرد لـ«خطى»، و«بخطى ثابتة» جار ومجرور، و«نحو بناء» شبه جملة، والجملة هي المطلوبة.",
+  "source_name": "كتاب الأداءات والتقييمات — وزارة التربية والتعليم (اللغة العربية، الصف الثاني بكالوريا)",
+  "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Arabic-EB-Assessments-1.pdf"
  },
  {
   "id": "hist-001",
@@ -1877,6 +2249,176 @@ const QUESTIONS = [
   "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-6/"
  },
  {
+  "id": "hist-031",
+  "subject": "التاريخ",
+  "lesson": "الوحدة الأولى: مصر بين الماضي والحاضر — الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)",
+  "difficulty": "متوسط",
+  "question": "انتقلت مصر من التبعية للإمبراطورية البيزنطية إلى ولاية في الدولة الإسلامية بالفتح الإسلامي سنة:",
+  "options": [
+   "1517م",
+   "1798م",
+   "641م",
+   "525 ق.م"
+  ],
+  "correct_index": 2,
+  "explanation": "الفتح الإسلامي لمصر كان سنة 641م، وده اللي نقل مصر من تبعية بيزنطة لولاية إسلامية. التواريخ التانية مش من الدرس.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة الأولى",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-1/"
+ },
+ {
+  "id": "hist-032",
+  "subject": "التاريخ",
+  "lesson": "الوحدة الأولى: مصر بين الماضي والحاضر — الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)",
+  "difficulty": "صعب",
+  "question": "الدولة الوحيدة من الدول التي قامت في مصر واستقلت تمامًا عن الخلافة العباسية هي:",
+  "options": [
+   "الأيوبية",
+   "الطولونية",
+   "الإخشيدية",
+   "الفاطمية"
+  ],
+  "correct_index": 3,
+  "explanation": "الدولة الفاطمية هي الوحيدة اللي استقلت تمامًا عن الخلافة العباسية. الطولونية والإخشيدية كانوا شبه مستقلين لكن الفاطمية دولة خلافة منافسة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة الأولى",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-1/"
+ },
+ {
+  "id": "hist-033",
+  "subject": "التاريخ",
+  "lesson": "الوحدة الأولى: مصر بين الماضي والحاضر — الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)",
+  "difficulty": "متوسط",
+  "question": "أسَّس مدينة الفسطاط لتكون مركزًا للحكم والإدارة:",
+  "options": [
+   "عمرو بن العاص",
+   "أحمد بن طولون",
+   "الفاطميون",
+   "صلاح الدين الأيوبي"
+  ],
+  "correct_index": 0,
+  "explanation": "عمرو بن العاص أسس الفسطاط مركزًا للحكم والإدارة بعد الفتح. القاهرة بُنيت بعدين على يد جوهر الصقلي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة الأولى",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-1/"
+ },
+ {
+  "id": "hist-034",
+  "subject": "التاريخ",
+  "lesson": "الوحدة الأولى: مصر بين الماضي والحاضر — الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)",
+  "difficulty": "متوسط",
+  "question": "ضمَّت الدولة العثمانية مصر إلى حكمها سنة:",
+  "options": [
+   "1867م",
+   "1517م",
+   "1805م",
+   "1798م"
+  ],
+  "correct_index": 1,
+  "explanation": "العثمانيين ضموا مصر سنة 1517م بعد معركة مرج دابق. ده التاريخ اللي بيسأل عنه الدرس.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة الأولى",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-1/"
+ },
+ {
+  "id": "hist-035",
+  "subject": "التاريخ",
+  "lesson": "الوحدة الأولى: مصر بين الماضي والحاضر — الدرس الثالث: التحولات الكبرى في مصر (العصر الوسيط)",
+  "difficulty": "صعب",
+  "question": "أصبحت العربية لغة الإدارة والمعاملات الرسمية في مصر خاصةً مع:",
+  "options": [
+   "قيام الدولة الفاطمية",
+   "بداية الحكم العثماني",
+   "الفتح الإسلامي مباشرةً",
+   "تعريب الدواوين في العصر الأموي"
+  ],
+  "correct_index": 3,
+  "explanation": "العربية بقت لغة الإدارة مع تعريب الدواوين في العصر الأموي. التعريب بدأ بالأمويين واتعمق بعدين، مش في العصر العثماني.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة الأولى",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-1/"
+ },
+ {
+  "id": "hist-036",
+  "subject": "التاريخ",
+  "lesson": "الوحدة السادسة: السلام العالمي بين الواقع والمأمول — الدرس الثالث: المنظمات الدولية والإقليمية",
+  "difficulty": "متوسط",
+  "question": "دخل ميثاق الأمم المتحدة حيز التنفيذ في:",
+  "options": [
+   "22 مارس 1945م",
+   "24 أكتوبر 1945م",
+   "10 ديسمبر 1948م",
+   "29 أكتوبر 1956م"
+  ],
+  "correct_index": 1,
+  "explanation": "ميثاق الأمم المتحدة دخل حيز التنفيذ في 24 أكتوبر 1945م، والتاريخ ده هو اللي بيتحتفل بيه كيوم الأمم المتحدة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة السادسة",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-6/"
+ },
+ {
+  "id": "hist-037",
+  "subject": "التاريخ",
+  "lesson": "الوحدة السادسة: السلام العالمي بين الواقع والمأمول — الدرس الثالث: المنظمات الدولية والإقليمية",
+  "difficulty": "صعب",
+  "question": "الجهاز الذي مُنِح صلاحيات إصدار قرارات ملزِمة وفرض العقوبات لمواجهة تهديدات السلم والأمن الدوليين هو:",
+  "options": [
+   "الأمانة العامة",
+   "الجمعية العامة",
+   "مجلس الأمن",
+   "محكمة العدل الدولية"
+  ],
+  "correct_index": 2,
+  "explanation": "مجلس الأمن هو الجهاز اللي ليه صلاحيات إصدار قرارات ملزمة وفرض عقوبات. الجمعية العامة بتناقش وتوصي لكن قراراتها مش ملزمة بنفس الشكل.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة السادسة",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-6/"
+ },
+ {
+  "id": "hist-038",
+  "subject": "التاريخ",
+  "lesson": "الوحدة السادسة: السلام العالمي بين الواقع والمأمول — الدرس الثالث: المنظمات الدولية والإقليمية",
+  "difficulty": "متوسط",
+  "question": "تأسست جامعة الدول العربية في:",
+  "options": [
+   "22 مارس 1945م",
+   "24 أكتوبر 1945م",
+   "1948م",
+   "1963م"
+  ],
+  "correct_index": 0,
+  "explanation": "جامعة الدول العربية تأسست في 22 مارس 1945م. تاريخ تاني مش من الدرس.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة السادسة",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-6/"
+ },
+ {
+  "id": "hist-039",
+  "subject": "التاريخ",
+  "lesson": "الوحدة السادسة: السلام العالمي بين الواقع والمأمول — الدرس الثالث: المنظمات الدولية والإقليمية",
+  "difficulty": "صعب",
+  "question": "تحوَّلت «منظمة الوحدة الإفريقية» التي تأسست سنة 1963م إلى الاتحاد الإفريقي سنة:",
+  "options": [
+   "1993م",
+   "2002م",
+   "2011م",
+   "1969م"
+  ],
+  "correct_index": 1,
+  "explanation": "منظمة الوحدة الإفريقية (1963) اتحولت للاتحاد الإفريقي سنة 2002م. 1963 تاريخ التأسيس مش التحول.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة السادسة",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-6/"
+ },
+ {
+  "id": "hist-040",
+  "subject": "التاريخ",
+  "lesson": "الوحدة السادسة: السلام العالمي بين الواقع والمأمول — الدرس الثالث: المنظمات الدولية والإقليمية",
+  "difficulty": "صعب",
+  "question": "تحوَّلت «منظمة المؤتمر الإسلامي» التي تأسست سنة 1969م إلى منظمة التعاون الإسلامي سنة:",
+  "options": [
+   "1948م",
+   "2002م",
+   "2011م",
+   "1963م"
+  ],
+  "correct_index": 2,
+  "explanation": "منظمة المؤتمر الإسلامي (1969) اتحولت لمنظمة التعاون الإسلامي سنة 2011م. التغيير كان في الاسم والميثاق.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة السادسة",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-6/"
+ },
+ {
   "id": "eng-001",
   "subject": "اللغة الإنجليزية",
   "lesson": "Unit 1 — Vocabulary",
@@ -2027,7 +2569,8 @@ const QUESTIONS = [
   "correct_index": 0,
   "explanation": "False معناها النص قال العكس، وNot Given معناها النص ماجابش سيرة النقطة أصلًا. ده الفرق الجوهري اللي بيتسأل عليه دايمًا في أسئلة True/False/Not Given.",
   "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 3",
-  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-3/"
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-3/",
+  "needs_text": true
  },
  {
   "id": "eng-010",
@@ -2392,6 +2935,176 @@ const QUESTIONS = [
   "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-10/"
  },
  {
+  "id": "eng-031",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — Chapter 1 — A Dream of Adventure",
+  "difficulty": "متوسط",
+  "question": "At the start of the novel, Edward Malone works as:",
+  "options": [
+   "a zoologist",
+   "a reporter on the Daily Gazette",
+   "a schoolteacher",
+   "an explorer"
+  ],
+  "correct_index": 1,
+  "explanation": "مالون بيشتغل مراسل في الديلي جازيت من أول الرواية، وده اللي بيوصله لقصة تشالنجر. مش عالم حيوانات ولا مدرس ولا مستكشف في البداية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-032",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — Chapter 2 — Professor Challenger’s Secret",
+  "difficulty": "صعب",
+  "question": "Challenger invites Malone back into the house because Malone:",
+  "options": [
+   "offered to publish his story",
+   "fought him bravely",
+   "refused to press charges and admitted his own trick",
+   "apologised for being a reporter"
+  ],
+  "correct_index": 2,
+  "explanation": "تشالنجر رجّع مالون للبيت لأنه رفض يقدّم بلاغ ضده واعترف بحيلته هو نفسه. الاعتذار ولا محاولة النشر ولا الشجاعة مش سبب الرجوع.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-033",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — Chapter 2 — Professor Challenger’s Secret",
+  "difficulty": "متوسط",
+  "question": "The animal drawn in Maple White’s sketchbook, with plates along its back, is a:",
+  "options": [
+   "plesiosaur",
+   "toxodon",
+   "pterodactyl",
+   "stegosaurus"
+  ],
+  "correct_index": 3,
+  "explanation": "الحيوان المرسوم في كراسة مابل وايت بصفائح على ظهره هو الستيجوصور. البلصور والتوكسودون والتيروداكتيل مخلوقات تانية في الرواية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-034",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — Chapter 2 — Professor Challenger’s Secret",
+  "difficulty": "صعب",
+  "question": "Which piece of Challenger’s evidence is a PHYSICAL object?",
+  "options": [
+   "the curved bone with dried membrane",
+   "the reference book",
+   "the sketchbook",
+   "the photograph"
+  ],
+  "correct_index": 0,
+  "explanation": "الدليل المادي الوحيد بين أدلة تشالنجر هو العظمة المنحنية بالغشاء الجاف، لأنها جسم فعلي. الكراسة والكتاب والصورة أدلة وثائقية مش مادية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-035",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — Chapter 2 — Professor Challenger’s Secret",
+  "difficulty": "صعب",
+  "question": "Complete Challenger’s reply: “I do not believe. I ______.”",
+  "options": [
+   "imagine",
+   "hope",
+   "know",
+   "suspect"
+  ],
+  "correct_index": 2,
+  "explanation": "تشالنجر رد بـ«I do not believe. I know» لأنه بيرفض فكرة الإيمان ويحولها لمعرفة عنده. imagine وhope وsuspect أفعال بتضعف الموقف.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-036",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — Chapter 2 — Professor Challenger’s Secret",
+  "difficulty": "صعب",
+  "question": "“One item alone might have been explained away. Together they were much harder to dismiss.” This states the principle of:",
+  "options": [
+   "eyewitness testimony",
+   "peer review",
+   "scientific isolation",
+   "cumulative evidence"
+  ],
+  "correct_index": 3,
+  "explanation": "الجملة بتوصف مبدأ الأدلة التراكمية: دليل واحد ممكن يتفسر، لكن الأدلة مع بعض بيصعب تجاهلها. مش شهادة شاهد ولا تحكيم أقران ولا عزل علمي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-037",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — Chapter 3 — The Expedition Is Chosen",
+  "difficulty": "صعب",
+  "question": "When Malone visits Gladys before sailing, he decides NOT to say that:",
+  "options": [
+   "he might die",
+   "he is doing it for her",
+   "Challenger is difficult",
+   "the location is secret"
+  ],
+  "correct_index": 1,
+  "explanation": "مالون قرر ميقلش لجلاديس إنه مسافر عشانها، لأنه عايز يبان إنه بيدور على المجد لنفسه. إنه ممكن يموت وتشالنجر صعب والموقع سري حاجات تانية قالها أو ما قالهاش.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-038",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — أسئلة تحليل ومقارنة",
+  "difficulty": "امتحان",
+  "question": "Whose testimony would be MOST convincing to the scientific community, and why?",
+  "options": [
+   "Challenger’s, because he is the expert",
+   "Summerlee’s, because he publicly opposed the claim first",
+   "Malone’s, because he is a journalist",
+   "Lord John’s, because he is famous"
+  ],
+  "correct_index": 1,
+  "explanation": "شهادة سمرلي هي الأكتر إقناعًا للمجتمع العلمي لأنه كان معارض للتشكيك في البداية، فتأييده بيبقى دليل قوي. تشالنجر خبير لكنه متهم بالتحيز، ومالون صحفي ولورد جون مشتهر بس مش عالم.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-039",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — أسئلة تحليل ومقارنة",
+  "difficulty": "صعب",
+  "question": "“Truth does not become false because fools refuse to accept it.” This statement is:",
+  "options": [
+   "a joke",
+   "said by Summerlee",
+   "logically wrong",
+   "logically right but strategically useless for Challenger"
+  ],
+  "correct_index": 3,
+  "explanation": "العبارة صح منطقيًا لكنها مش مفيدة استراتيجيًا لتشالنجر، لأنها بتقفل باب الإقناع بدل ما تفتحه. مش نكتة ولا من سمرلي ولا غلط منطقي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
+  "id": "eng-040",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "The Lost World — أسئلة تحليل ومقارنة",
+  "difficulty": "صعب",
+  "question": "Summerlee agrees to test Challenger’s claim in person mainly because:",
+  "options": [
+   "he wants the fame",
+   "a scientist who demands testing cannot refuse to do it",
+   "Challenger paid him",
+   "the Institute ordered him"
+  ],
+  "correct_index": 1,
+  "explanation": "سمرلي وافق يختبر الادعاء بنفسه لأنه عالم بيطالب بالاختبار، فمينفعش يرفض يخضع له. الشهرة والفلوس وأمر المعهد مش أسباب.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — قصة الإنجليزي",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-qesa-english-1/"
+ },
+ {
   "id": "web-001",
   "subject": "تدريب تطبيقات الويب",
   "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب",
@@ -2441,6 +3154,23 @@ const QUESTIONS = [
   "explanation": "الكلمة المفتاحية في تعريف تطبيق الويب إنه بيشتغل من خلال المتصفح من غير تنصيب برنامج مخصص. السرعة والمجانية والعمل بلا إنترنت مش شرط في التعريف.",
   "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
   "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-004",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات",
+  "difficulty": "صعب",
+  "question": "«مجاني» في البيانات المفتوحة يعني:",
+  "options": [
+   "بلا مقابل لكن بشروط استخدام",
+   "بلا مصدر",
+   "بلا ترخيص",
+   "بلا قواعد"
+  ],
+  "correct_index": 0,
+  "explanation": "«مجاني» في البيانات المفتوحة معناه بلا مقابل لكن بشروط استخدام، مش بلا مصدر ولا ترخيص ولا قواعد. ده مهم في تدريب الويب لأن أي API أو بيانات بتستخدمها ليك حقوق والتزامات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
  },
  {
   "id": "web-005",
@@ -2594,6 +3324,23 @@ const QUESTIONS = [
   "explanation": "500 معناها خطأ في الخادم نفسه. 404 الصفحة غير موجودة، وإعادة التوجيه 3xx، والنجاح 2xx.",
   "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 3",
   "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"
+ },
+ {
+  "id": "web-014",
+  "subject": "تدريب تطبيقات الويب",
+  "lesson": "الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات",
+  "difficulty": "متوسط",
+  "question": "ذكر المصدر عند استخدام بيانات مفتوحة:",
+  "options": [
+   "مطلوب للأبحاث فقط",
+   "مطلوب للنشر التجاري فقط",
+   "اختياري",
+   "مطلوب"
+  ],
+  "correct_index": 3,
+  "explanation": "ذكر المصدر عند استخدام بيانات مفتوحة مطلوب مش اختياري، وده شرط استخدام مش مجاملة. اللي بيستخدم بيانات في تطبيق لازم يوثّق مصدرها.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — البرمجة، الفصل 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-5/"
  },
  {
   "id": "web-015",
