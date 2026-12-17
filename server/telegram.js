@@ -169,6 +169,42 @@ function errorText(e) {
   return 'السؤال وصل بس الإجابة اتأخرت. ابعت تاني بعد شوية.';
 }
 
+/* one row per chat that ever talked to the bot, so "how many users" is a
+   real number and not a guess (the in-memory maps die on every deploy) */
+const SUPA_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const SUPA_KEY = process.env.SUPABASE_SERVICE_KEY || '';
+const SUPA_TABLE = process.env.SUPABASE_USAGE_TABLE || 'usage';
+const SEEN_DAY = '2000-01-01';
+const seenUsers = new Set();
+function supaHeaders() {
+  return { apikey: SUPA_KEY, authorization: 'Bearer ' + SUPA_KEY, 'content-type': 'application/json' };
+}
+async function rememberUser(chatId) {
+  if (!SUPA_URL || !SUPA_KEY || !chatId) return;
+  const key = String(chatId);
+  if (seenUsers.has(key)) return;
+  seenUsers.add(key);
+  try {
+    const r = await fetch(SUPA_URL + '/rest/v1/' + SUPA_TABLE, {
+      method: 'POST',
+      headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=minimal' }, supaHeaders()),
+      body: JSON.stringify({ identity: 'bot:tg:' + key, day: SEEN_DAY, n: 1 })
+    });
+    console.log('[tg] user seen chat=%s ok=%s totalThisRun=%d', key, r.ok, seenUsers.size);
+  } catch (e) {
+    console.log('[tg] user record failed chat=%s %s', key, String((e && e.message) || e).slice(0, 100));
+  }
+}
+async function countUsers() {
+  if (!SUPA_URL || !SUPA_KEY) return -1;
+  try {
+    const r = await fetch(SUPA_URL + '/rest/v1/' + SUPA_TABLE + '?identity=like.' + encodeURIComponent('bot:tg:*') + '&day=eq.' + SEEN_DAY + '&select=identity', { headers: supaHeaders() });
+    if (!r.ok) return -1;
+    const rows = await r.json();
+    return Array.isArray(rows) ? rows.length : -1;
+  } catch (e) { return -1; }
+}
+
 /* channels the bot is added to are logged so the subscription gate can be
    pointed at the right one without guessing a chat id */
 const seenChats = new Map();   // id -> {id, username, title, type, why, at}
@@ -704,6 +740,7 @@ function register(app) {
       return res.status(401).end();
     }
     console.log('[tg] update type=%s chat=%s', kind, who);
+    if (who && who !== '-') rememberUser(who);
     res.status(200).json({ ok: true });               // ack fast; Telegram retries on anything else
     setImmediate(async () => {
       try {
@@ -788,6 +825,7 @@ function register(app) {
   setTimeout(() => setHook(1), 1500);
   console.log('[tg] bot channel registered at /api/bot/tg/<secret>');
   console.log('[tg] subscription gate: %s', CHANNEL_ID ? ('on for ' + CHANNEL_ID) : 'off (CHANNEL_ID not set)');
+  countUsers().then(function (n) { console.log('[tg] users recorded so far: %d', n); });
   console.log('[tg] load guard: gap=%ds perMinute=%d globalPerMinute=%d inflight=%d queue=%d cache=%d', Math.round(ASK_GAP / 1000), ASK_PER_MIN, GLOBAL_PER_MIN, MAX_INFLIGHT, MAX_QUEUE, CACHE_MAX);
 }
 
