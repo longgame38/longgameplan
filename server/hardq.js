@@ -1,5 +1,6 @@
 // «أسئلة صعبة» — the hard-question bank.
-// Shape of every item: { id, subject, lesson, difficulty, question, options[4], correct_index, explanation, source_name, source_url }
+// Shape: { id, subject, lesson, difficulty, question, options[4], correct_index, explanation, source_name, source_url, needs_text? }
+// needs_text: the question needs the unit's passage from the book to answer honestly.
 // Nothing is loaded from an external file: the batches are pasted into QUESTIONS below.
 'use strict';
 
@@ -1873,9 +1874,523 @@ const QUESTIONS = [
   "explanation": "رؤية مصر للسلام ثلاث مراحل: حفظ السلام، ثم بناء السلام، ثم استدامة السلام. التفاوض والتحكيم والتنفيذ مسارات مش المراحل التلاتة.",
   "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — تاريخ الوحدة السادسة",
   "source_url": "https://elbakalorya.com/asila-ikhtiyar-tarikh-wehda-6/"
+ },
+ {
+  "id": "eng-001",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 1 — Vocabulary",
+  "difficulty": "صعب",
+  "question": "“The tendency to post only the best moments online, creating a false image of reality” is called:",
+  "options": [
+   "social comparison",
+   "the highlight-reel effect",
+   "the nudge effect",
+   "self-efficacy"
+  ],
+  "correct_index": 1,
+  "explanation": "ده تعريف the highlight-reel effect: الناس بتنشر أحلى اللحظات بس فتطلع صورة غير حقيقية للحياة. social comparison وnudge وself-efficacy مفاهيم تانية في نفس الدرس.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 1",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-1/"
+ },
+ {
+  "id": "eng-002",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 1 — Grammar",
+  "difficulty": "امتحان",
+  "question": "Complete: “If social media ______ less popular, teenagers would feel less pressure.”",
+  "options": [
+   "had been",
+   "will be",
+   "is",
+   "were"
+  ],
+  "correct_index": 3,
+  "explanation": "جملة شرطية تانية (unreal past) في الحالة الافتراضية، فالفعل be بياخد were مع كل الضمائر. had been للشرط التالت، وwill be/is مابيمشيش مع would في الجواب.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 1",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-1/"
+ },
+ {
+  "id": "eng-003",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 1 — Reading & Media Language",
+  "difficulty": "صعب",
+  "question": "Having an “internal locus of control” means believing that:",
+  "options": [
+   "outcomes are random",
+   "only luck matters",
+   "external forces determine outcomes",
+   "one’s own actions, rather than external forces, determine outcomes"
+  ],
+  "correct_index": 3,
+  "explanation": "الـinternal locus of control معناه إن الشخص بيعتقد إن أفعاله هي اللي بتحدد النتايج مش القوى الخارجية. الحظ والعشوائية والقوى الخارجية هي الـexternal locus.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 1",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-1/"
+ },
+ {
+  "id": "eng-004",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 2 — Vocabulary",
+  "difficulty": "متوسط",
+  "question": "“Relating to mental processes such as thinking, understanding, and learning” means:",
+  "options": [
+   "authentic",
+   "cognitive",
+   "flexible",
+   "mindful"
+  ],
+  "correct_index": 1,
+  "explanation": "cognitive معناها متعلق بالعمليات الذهنية زي التفكير والفهم والتعلم. authentic وflexible وmindful كلمات تانية من نفس الوحدة بمعاني مختلفة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 2",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-2/"
+ },
+ {
+  "id": "eng-005",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 2 — Grammar",
+  "difficulty": "امتحان",
+  "question": "Which pair correctly shows the difference in meaning?",
+  "options": [
+   "“try doing” is always incorrect",
+   "“try doing” = make an effort · “try to do” = experiment",
+   "“try doing” = experiment to see the result · “try to do” = make an effort",
+   "both mean exactly the same"
+  ],
+  "correct_index": 2,
+  "explanation": "try doing = تجرب حاجة عشان تشوف نتيجتها، وtry to do = تبذل مجهود تعمل حاجة. الاختيارات التانية بتعكس المعنيين أو بتقول إنهم واحد.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 2",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-2/"
+ },
+ {
+  "id": "eng-006",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 2 — Reading & Listening",
+  "difficulty": "صعب",
+  "question": "Why is the claim “passive leisure has no value” NOT supported by the book?",
+  "options": [
+   "because the book never mentions passive leisure",
+   "because the spectrum gives every level a benefit, including Rest & Relaxation for the passive end",
+   "because passive leisure is the most valuable",
+   "because the spectrum only lists active activities"
+  ],
+  "correct_index": 1,
+  "explanation": "الكتاب مابيقولش إن الترفيه السلبي بلا قيمة، لأن الـspectrum بيدي فايدة لكل مستوى، بما فيها الراحة والاسترخاء للطرف السلبي. الاختيارات التانية مالهاش سند من النص.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 2",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-2/"
+ },
+ {
+  "id": "eng-007",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 3 — Vocabulary",
+  "difficulty": "صعب",
+  "question": "“Choosing which details to include or exclude to shape the audience’s understanding” is:",
+  "options": [
+   "real-time documentation",
+   "selective framing",
+   "digital archive",
+   "citizen journalism"
+  ],
+  "correct_index": 1,
+  "explanation": "selective framing هو اختيار تفاصيل تتحط وتفاصيل تتشال عشان تشكّل فهم الجمهور. citizen journalism وdigital archive وreal-time documentation مفاهيم تانية.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-3/"
+ },
+ {
+  "id": "eng-008",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 3 — Grammar",
+  "difficulty": "امتحان",
+  "question": "Correct the error: “Built in more than two thousand years ago…”",
+  "options": [
+   "change to “during more than…”",
+   "keep “in”",
+   "change to “for / over more than two thousand years”",
+   "change to “at more than…”"
+  ],
+  "correct_index": 2,
+  "explanation": "التعبير الصح for / over more than two thousand years لأن الفترة الزمنية بتاخد for أو over. in بتستخدم مع نقطة زمنية أو مدة محددة زي in two hours، مش مع more than.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-3/"
+ },
+ {
+  "id": "eng-009",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 3 — Reading, Listening & Not Given",
+  "difficulty": "صعب",
+  "question": "What is the difference between “False” and “Not Given”?",
+  "options": [
+   "False = the text said the opposite · Not Given = the text never addressed the point",
+   "False is for listening, Not Given for reading",
+   "Not Given means the statement is untrue",
+   "there is no difference"
+  ],
+  "correct_index": 0,
+  "explanation": "False معناها النص قال العكس، وNot Given معناها النص ماجابش سيرة النقطة أصلًا. ده الفرق الجوهري اللي بيتسأل عليه دايمًا في أسئلة True/False/Not Given.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 3",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-3/"
+ },
+ {
+  "id": "eng-010",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 4 — Vocabulary",
+  "difficulty": "صعب",
+  "question": "“Avoiding loss more than gaining” describes:",
+  "options": [
+   "urgency",
+   "loss aversion",
+   "countdown",
+   "preference"
+  ],
+  "correct_index": 1,
+  "explanation": "loss aversion معناه إن الناس بتتجنب الخسارة أكتر ما بتسعى للمكسب. urgency وcountdown متعلقين بالوقت مش بالخسارة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-4/"
+ },
+ {
+  "id": "eng-011",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 4 — Grammar",
+  "difficulty": "امتحان",
+  "question": "Which sentence is correct?",
+  "options": [
+   "Only after comparing options many people realize the difference.",
+   "Only after comparing options do many people realize the difference.",
+   "Only after comparing options many people do realize the difference.",
+   "Only after comparing options realize many people the difference."
+  ],
+  "correct_index": 1,
+  "explanation": "لما الجملة تبدأ بـOnly after لازم يحصل inversion: do many people realize. الاختيارات التانية إما مافيهاش inversion أو الترتيب فيها مقلوب.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-4/"
+ },
+ {
+  "id": "eng-012",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 4 — Reading",
+  "difficulty": "امتحان",
+  "question": "The report gives three causes of food waste in Egypt. Which is NOT one of them?",
+  "options": [
+   "poor storage conditions",
+   "confusion between date labels",
+   "lack of supermarkets in rural areas",
+   "buying more than the household needs"
+  ],
+  "correct_index": 2,
+  "explanation": "التقرير ذكر تخزين سيئ، وخلط بين تواريخ الصلاحية، وشراء أكتر من احتياج البيت. «قلة السوبر ماركت في الريف» مش من الأسباب اللي ذكرها.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 4",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-4/"
+ },
+ {
+  "id": "eng-013",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 5 — Vocabulary & Facts",
+  "difficulty": "متوسط",
+  "question": "The temperature threshold the text identifies as leading to “disastrous and irreversible” consequences is:",
+  "options": [
+   "1.5°C above pre-industrial levels",
+   "2.5°C",
+   "3°C",
+   "1°C"
+  ],
+  "correct_index": 0,
+  "explanation": "النص بيحدد 1.5°C فوق مستوى ما قبل الثورة الصناعية كحد لما بعديه تبقى النتايج كارثية وغير قابلة للرجوع. باقي الأرقام مش من النص.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-5/",
+  "needs_text": true
+ },
+ {
+  "id": "eng-014",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 5 — Grammar",
+  "difficulty": "صعب",
+  "question": "Which connector is followed by a NOUN PHRASE (not a full clause)?",
+  "options": [
+   "because",
+   "since",
+   "as",
+   "due to"
+  ],
+  "correct_index": 3,
+  "explanation": "due to بيتعامل مع noun phrase مش جملة كاملة. because وsince وas كلهم بيتقال بعدهم جملة كاملة بفعل.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-5/"
+ },
+ {
+  "id": "eng-015",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 5 — Reading",
+  "difficulty": "صعب",
+  "question": "Statement: “The poorest communities are the biggest contributors to climate change.” This is:",
+  "options": [
+   "False",
+   "Not Given",
+   "Partly true",
+   "True"
+  ],
+  "correct_index": 0,
+  "explanation": "العبارة False لأن النص بيقول إن أفقر المجتمعات أقل إسهامًا في الانبعاثات وأكتر تأثرًا بيها، يعني العكس. مش Not Given لأن النص تكلّم عن الموضوع.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 5",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-5/",
+  "needs_text": true
+ },
+ {
+  "id": "eng-016",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 6 — Vocabulary",
+  "difficulty": "صعب",
+  "question": "In Review C, the question asks for the OPPOSITE of “intermittency”. The answer is:",
+  "options": [
+   "irregularity",
+   "interruption",
+   "continuity",
+   "variability"
+  ],
+  "correct_index": 2,
+  "explanation": "عكس intermittency (الانقطاع والتقطع) هو continuity (الاستمرارية). irregularity وinterruption وvariability كلهم قريبين من معنى التقطع.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-6/"
+ },
+ {
+  "id": "eng-017",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 6 — Reported Speech",
+  "difficulty": "امتحان",
+  "question": "Which sentence should NOT be backshifted?",
+  "options": [
+   "“We found a turtle yesterday,” Nour said.",
+   "“We will lose our income,” the farmers said.",
+   "“Migratory birds depend on wetlands,” the conservationist said.",
+   "“I need more land,” the farmer said."
+  ],
+  "correct_index": 2,
+  "explanation": "الجملة اللي فيها حقيقة عامة ثابتة (الطيور المهاجرة بتعتمد على الأراضي الرطبة) مابتتحولش للـbackshift. الجمل التانية أحداث ماضية أو وعود، وبتتحول عادي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-6/"
+ },
+ {
+  "id": "eng-018",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 6 — Reading, Media & Writing",
+  "difficulty": "صعب",
+  "question": "Statement: “The article names the countries that signed the agreements.” This is:",
+  "options": [
+   "Partly true",
+   "True",
+   "False",
+   "Not Given"
+  ],
+  "correct_index": 3,
+  "explanation": "العبارة Not Given لأن النص مذكرش أسماء الدول اللي وقّعت. مش False لأن النص ماقالش العكس، ومش True لأن المعلومة مش موجودة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 6",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-6/",
+  "needs_text": true
+ },
+ {
+  "id": "eng-019",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 7 — Vocabulary",
+  "difficulty": "صعب",
+  "question": "The five stages of the passion journey, in order, are:",
+  "options": [
+   "Spark · Opportunity · Practice · Mark · Community",
+   "Community · Spark · Practice · Opportunity · Mark",
+   "Spark · Practice · Opportunity · Community · Mark",
+   "Practice · Spark · Community · Opportunity · Mark"
+  ],
+  "correct_index": 2,
+  "explanation": "ترتيب رحلة الشغف: Spark ثم Practice ثم Opportunity ثم Community ثم Mark. أي ترتيب بيقدّم Community أو Mark على Practice غلط.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 7",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-7/"
+ },
+ {
+  "id": "eng-020",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 7 — Grammar",
+  "difficulty": "امتحان",
+  "question": "“Used to” differs from “would” because “used to” can also express:",
+  "options": [
+   "polite requests",
+   "present habits",
+   "future plans",
+   "past states, not only repeated actions"
+  ],
+  "correct_index": 3,
+  "explanation": "used to بتعبر عن حالات ماضية مستمرة زي «كان عندي» بالإضافة للعادات المتكررة. would بتعبر عن العادات المتكررة بس، ومابتستخدموش مع الحالات.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 7",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-7/"
+ },
+ {
+  "id": "eng-021",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 7 — Reading & Writing",
+  "difficulty": "صعب",
+  "question": "Statement: “Mariam’s parents encouraged her to start the business.” According to the text this is:",
+  "options": [
+   "False",
+   "Not Given",
+   "Partly true",
+   "True"
+  ],
+  "correct_index": 1,
+  "explanation": "العبارة Not Given لأن النص مذكرش إن والدي مريم شجعوها على البيزنس. مش True ومش False لأن المعلومة ببساطة مش موجودة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 7",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-7/",
+  "needs_text": true
+ },
+ {
+  "id": "eng-022",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 8 — Vocabulary",
+  "difficulty": "صعب",
+  "question": "Which pair is verb / noun in that order?",
+  "options": [
+   "collaborate / partnership",
+   "discipline / relatively",
+   "appreciation / equip",
+   "partnership / collaborate"
+  ],
+  "correct_index": 0,
+  "explanation": "collaborate فعل وpartnership اسم، فالترتيب فعل ثم اسم صح. باقي الاختيارات إما اسم ثم حال أو اسم ثم فعل أو العكس.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 8",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-8/"
+ },
+ {
+  "id": "eng-023",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 8 — Grammar",
+  "difficulty": "متوسط",
+  "question": "Which sentence is WRONG?",
+  "options": [
+   "I am knowing the answer.",
+   "She is completing an internship.",
+   "They are developing new links.",
+   "I am preparing for my interview."
+  ],
+  "correct_index": 0,
+  "explanation": "الجملة الغلط هي I am knowing لأن know فعل حالة (stative) مابيتستخدمش في المضارع المستمر. الجمل التانية أفعال حركة أو عمليات وبتيجي في المستمر عادي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 8",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-8/"
+ },
+ {
+  "id": "eng-024",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 8 — Reading & Writing",
+  "difficulty": "امتحان",
+  "question": "Which of these questions in Unit 8 genuinely CANNOT be answered from the printed pages?",
+  "options": [
+   "What is the main goal of Tokkatsu?",
+   "How does vocational education differ from academic education?",
+   "Why did Omar choose vocational education instead of the academic route?",
+   "Do employers value teamwork?"
+  ],
+  "correct_index": 2,
+  "explanation": "السؤال اللي مش ممكن الإجابة عليه من الصفحات المطبوعة هو ليه عمر اختار التعليم المهني، لأن النص ماذكرش أسبابه الشخصية. باقي الأسئلة ليها إجابات في النص.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 8",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-8/",
+  "needs_text": true
+ },
+ {
+  "id": "eng-025",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 9 — Vocabulary",
+  "difficulty": "صعب",
+  "question": "The unit defines “unseen” and “invisible” almost identically. The only difference is that “invisible” adds:",
+  "options": [
+   "“even when physically present”",
+   "“in a crowd”",
+   "“for a long time”",
+   "“by teachers”"
+  ],
+  "correct_index": 0,
+  "explanation": "الفرق الوحيد إن invisible بيضيف «حتى لو كان موجود جسديًا»، أما unseen فمعناها إنه مش ملحوظ بصفة عامة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 9",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-9/"
+ },
+ {
+  "id": "eng-026",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 9 — Grammar",
+  "difficulty": "صعب",
+  "question": "Which sentence means that SOMEONE ELSE checked the CV?",
+  "options": [
+   "I have checking my CV.",
+   "I had check my CV.",
+   "I had checked my CV.",
+   "I had my CV checked."
+  ],
+  "correct_index": 3,
+  "explanation": "الـcausative: I had my CV checked معناها إن حد تاني هو اللي فحص الـCV. I had checked my CV معناها إن أنا اللي فحصته بنفسي.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 9",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-9/"
+ },
+ {
+  "id": "eng-027",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 9 — Reading & Media",
+  "difficulty": "امتحان",
+  "question": "The @KindnessMovesEG post is rated MISLEADING even though it has 1.8 million followers, because:",
+  "options": [
+   "it was posted too late",
+   "popularity is not evidence",
+   "it used no images",
+   "it named a school"
+  ],
+  "correct_index": 1,
+  "explanation": "البوست تقييمه MISLEADING رغم 1.8 مليون متابع لأن الشعبية مش دليل على صحة المحتوى. التوقيت والصور واسم المدرسة مش سبب التقييم.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 9",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-9/"
+ },
+ {
+  "id": "eng-028",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 10 — Vocabulary",
+  "difficulty": "متوسط",
+  "question": "Growing the cotton for a single T-shirt can need more than:",
+  "options": [
+   "2,500 litres of water",
+   "25,000 litres of water",
+   "25 litres of water",
+   "250 litres of water"
+  ],
+  "correct_index": 0,
+  "explanation": "النص بيقول إن قطن تيشيرت واحد ممكن ياخد أكتر من 2500 لتر مياه. باقي الأرقام مش من النص.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 10",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-10/"
+ },
+ {
+  "id": "eng-029",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 10 — Grammar",
+  "difficulty": "صعب",
+  "question": "Which sentence is WRONG?",
+  "options": [
+   "Right now, she is preferring the secondhand option.",
+   "Right now, she is scrolling through her feed.",
+   "Right now, she is buying a new phone.",
+   "Right now, she prefers the secondhand option."
+  ],
+  "correct_index": 0,
+  "explanation": "الجملة الغلط هي is preferring لأن prefer فعل حالة مابيتستخدمش في المستمع، والصح prefers. ظرف Right now ما بيغيّرش إن الفعل ساكن.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 10",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-10/"
+ },
+ {
+  "id": "eng-030",
+  "subject": "اللغة الإنجليزية",
+  "lesson": "Unit 10 — Reading & Media",
+  "difficulty": "امتحان",
+  "question": "In the @TrendVibe post, “100% SUSTAINABLE” next to “new drop every week” is an example of a marker new to Unit 10:",
+  "options": [
+   "missing information",
+   "emotional language",
+   "urgency signals",
+   "contradiction"
+  ],
+  "correct_index": 3,
+  "explanation": "التناقض بين «100% SUSTAINABLE» و«new drop every week» هو علامة contradiction الجديدة في الوحدة العاشرة. urgency وemotional language وmissing information علامات من وحدات سابقة.",
+  "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — English Unit 10",
+  "source_url": "https://elbakalorya.com/asila-ikhtiyar-english-unit-10/"
  }
 ];
-
 function valid(q) {
   return q && typeof q.id !== 'undefined' && q.subject && q.question &&
     Array.isArray(q.options) && q.options.length === 4 &&
