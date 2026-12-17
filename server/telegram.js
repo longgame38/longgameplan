@@ -476,7 +476,19 @@ async function onCallback(cq) {
     await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الملف…' }).catch(() => {});
     try {
       const html = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources });
-      await sendDoc(chatId, 'research-plan.html', html, 'خطة البحث + الأسئلة + المصادر. افتحه في Word أو اطبعه PDF.');
+      const pdfmod = require('./pdf');
+      if (pdfmod.available()) {
+        try {
+          const buf = await pdfmod.htmlToPdf(html);
+          await sendPdf(chatId, 'research.pdf', buf, 'ملف البحث PDF: غلاف + فهرس + أقسام ومصادرها + أسئلة المناقشة.');
+          console.log('[tg] research pdf chat=%s bytes=%d', chatId, buf.length);
+          return;
+        } catch (e2) {
+          console.error('[tg] pdf failed chat=%s %s', chatId, String((e2 && e2.message) || e2).slice(0, 160));
+          await send(chatId, 'الـPDF مطلعش دلوقتي — بعتلك نفس الملف جاهز للطباعة، دوس «اطبع / احفظ PDF».', { reply_markup: MAIN_KB });
+        }
+      }
+      await sendDoc(chatId, 'research-plan.html', html, 'ملف البحث: غلاف + فهرس + أقسام ومصادرها + أسئلة المناقشة. افتحه واطبعه PDF.');
       console.log('[tg] research export chat=%s', chatId);
     } catch (e) {
       console.error('[tg] research export failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 160));
@@ -665,6 +677,17 @@ async function sendDoc(chatId, filename, content, caption) {
   const form = new FormData();
   form.append('chat_id', String(chatId));
   form.append('document', new Blob([content], { type: 'text/html; charset=utf-8' }), filename);
+  if (caption) form.append('caption', caption);
+  const r = await fetch('https://api.telegram.org/bot' + TOKEN + '/sendDocument', { method: 'POST', body: form });
+  const j = await r.json().catch(function () { return {}; });
+  if (!r.ok || j.ok === false) throw new Error('sendDocument ' + r.status + ' ' + JSON.stringify(j.description || '').slice(0, 120));
+  return j;
+}
+
+async function sendPdf(chatId, filename, buf, caption) {
+  const form = new FormData();
+  form.append('chat_id', String(chatId));
+  form.append('document', new Blob([buf], { type: 'application/pdf' }), filename);
   if (caption) form.append('caption', caption);
   const r = await fetch('https://api.telegram.org/bot' + TOKEN + '/sendDocument', { method: 'POST', body: form });
   const j = await r.json().catch(function () { return {}; });
