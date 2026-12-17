@@ -28,6 +28,21 @@ const SUBJECTS = [
   ['اللغة الإنجليزية', SITE + '/english/']
 ];
 
+const WELCOME = [
+  '<b>ذاكر بسهولة</b>',
+  'مساعدك في مذاكرة تانية بكالوريا: بيسألك وبيحل معاك خطوة بخطوة، وبيختبرك في الفصول.',
+  'ابعت سؤالك في أي وقت، أو اختار من الأزرار اللي تحت.',
+  '',
+  'الأزرار شغالة دايماً: <b>اسأل مسألة</b> · <b>امتحنّي</b> · <b>المواد</b>'
+].join('\n');
+
+function menuKb() {
+  return { inline_keyboard: [
+    [{ text: '✍️ اسأل مسألة', callback_data: 'ask' }, { text: '📝 امتحنّي', callback_data: 'exam' }],
+    [{ text: '📚 المواد', callback_data: 'subjects' }]
+  ] };
+}
+
 const HELP = [
   '<b>ذاكر بسهولة</b>',
   'ابعت سؤالك في أي مادة وأنا أجاوبك بالخطوات، أو دوس «امتحنّي» وأسألك أنا.',
@@ -152,6 +167,14 @@ async function onCallback(cq) {
   if (!chatId) return;
 
   if (parts[0] === 'pr') return startPractice(chatId, msgId);
+  if (parts[0] === 'ask') return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
+  if (parts[0] === 'again') return send(chatId, 'ابعت المسألة الجديدة.', { reply_markup: MAIN_KB });
+  if (parts[0] === 'exam') { practice.delete(chatId); return startPractice(chatId, null); }
+  if (parts[0] === 'subjects') {
+    const rows = SUBJECTS.map(([name, url]) => [{ text: name, url: url }]);
+    rows.push([{ text: 'تدريب — تطبيقات الويب', callback_data: 'pr|0' }]);
+    return send(chatId, '<b>المواد</b>\nكل مادة ليها صفحتها وملفاتها الـPDF على الموقع. اختار:', { reply_markup: { inline_keyboard: rows } });
+  }
 
   if (parts[0] === 'ans') {
     const i = Number(parts[1]);
@@ -208,18 +231,35 @@ async function onCallback(cq) {
 async function askAndReply(chatId, text) {
   const history = histories.get(chatId) || [];
   await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
+  let thinkingId = null;
+  const thinkTimer = setTimeout(() => {
+    api('sendMessage', { chat_id: chatId, text: '⏳ بفكر…', parse_mode: 'HTML' })
+      .then((r) => { thinkingId = r && r.result && r.result.message_id; })
+      .catch(() => {});
+  }, 2000);
+  const clearThinking = async () => {
+    clearTimeout(thinkTimer);
+    if (thinkingId) await api('deleteMessage', { chat_id: chatId, message_id: thinkingId }).catch(() => {});
+  };
   let data;
   try {
     data = await solveWithFallback({ image: '', text, history: history.slice(-8) });
   } catch (e) {
+    await clearThinking();
     console.error('[tg] solver failed', String((e && e.message) || e).slice(0, 300));
     return send(chatId, 'السؤال وصل بس الإجابة اتأخرت. ابعت تاني بعد شوية.', { reply_markup: MAIN_KB });
   }
+  await clearThinking();
   const body = shapeAnswer(data);
   if (!body) return send(chatId, 'مقدرتش أطلع إجابة واضحة. جرّب تصيغ السؤال تاني.', { reply_markup: MAIN_KB });
   console.log('[tg] answered chat=%s chars=%d provider=%s', chatId, body.length, data.provider || '?');
   try {
-    await send(chatId, body, { reply_markup: MAIN_KB });
+    await send(chatId, body, {
+      reply_markup: { inline_keyboard: [
+        [{ text: '🔁 مسألة تانية', callback_data: 'again' }, { text: '📝 امتحنّي', callback_data: 'exam' }],
+        [{ text: '📚 المواد', callback_data: 'subjects' }]
+      ] }
+    });
   } catch (e) {
     console.error('[tg] send failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
     throw e;
@@ -237,9 +277,18 @@ async function onMessage(msg) {
   if (!text) {
     return send(chatId, 'ابعت سؤالك مكتوب، أو دوس «امتحنّي» وأنا أسألك.', { reply_markup: MAIN_KB });
   }
-  if (text === '/start' || text === '/help' || text === '/menu') {
+  if (text === '/start') {
     histories.delete(chatId);
+    await send(chatId, WELCOME, { reply_markup: MAIN_KB });
+    return send(chatId, 'تحب تبدأ بإيه؟', { reply_markup: menuKb() });
+  }
+  if (text === '/help' || text === '/menu') {
     return send(chatId, HELP, { reply_markup: MAIN_KB });
+  }
+  if (text === '/reset') {
+    histories.delete(chatId);
+    practice.delete(chatId);
+    return send(chatId, 'مسحت المحادثة والتدريب. ابدأ من جديد.', { reply_markup: MAIN_KB });
   }
   if (text === '/new') {
     histories.delete(chatId);
@@ -289,15 +338,18 @@ function register(app) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.ok === false) throw new Error(JSON.stringify(j).slice(0, 200));
       console.log('[tg] webhook set:', SITE + '/api/bot/tg/…');
-      await fetch('https://api.telegram.org/bot' + TOKEN + '/setMyCommands', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ commands: [
-          { command: 'practice', description: 'امتحنّي في فصل' },
-          { command: 'new', description: 'سؤال جديد' },
-          { command: 'help', description: 'طريقة الاستخدام' }
-        ] })
+      const post = (method, body) => fetch('https://api.telegram.org/bot' + TOKEN + '/' + method, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
       }).catch(() => {});
+      await post('setMyCommands', { commands: [
+        { command: 'start', description: 'ابدأ من الأول' },
+        { command: 'help', description: 'البوت بيعمل إيه' },
+        { command: 'subjects', description: 'المواد والملفات' },
+        { command: 'practice', description: 'امتحنّي في فصل' },
+        { command: 'reset', description: 'امسح المحادثة' }
+      ] });
+      await post('setMyDescription', { description: 'مساعد مذاكرة تانية بكالوريا: بيحل المسائل بالخطوات، وبيختبرك في الفصول، وبيوصلك لملفات كل مادة.' });
+      await post('setMyShortDescription', { short_description: 'حل المسائل بالخطوات + تدريب على الفصول.' });
     } catch (e) {
       console.error('[tg] setWebhook failed', String((e && e.message) || e).slice(0, 200));
       if (attempt < 5) setTimeout(() => setHook(attempt + 1), 4000 * (attempt + 1));
