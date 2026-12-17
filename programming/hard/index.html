@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أسئلة صعبة — Eng.Omar</title>
+<meta name="theme-color" content="#0e4f4a">
+<meta name="description" content="أسئلة صعبة في البرمجة والذكاء الاصطناعي واللغة العربية: اختار المادة والدرس، جاوب سؤال ورا سؤال، وشوف صح ولا غلط وليه، مع مصدر كل سؤال، ونتيجتك في الآخر.">
+<style id="site-v2">
+/* ================= v2 design system ================= */
+:root{--v-em:#0e4f4a;--v-em2:#17635c;--v-gold:#a8843f;--v-gold2:#c9a15c;
+--v-paper:#fffdf8;--v-ink:#221f1b;--v-ink2:#5f574c;--v-ink3:#8b8375;--v-line:#e8e1d4;
+--v-sans:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
+--v-shadow:0 18px 44px rgba(0,0,0,.34);
+--v-radius:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (max-width:640px){.wrap{padding:0 14px}}
+
+
+/* ---------- signature lockup ---------- */
+.sign{display:flex;align-items:center;gap:13px;margin:0 0 18px}
+.sign-mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-family:var(--v-sans);font-size:14px;font-weight:800;letter-spacing:.03em;color:#0e4f4a;
+background:linear-gradient(160deg,#f8e3b4,#c9a15c);box-shadow:0 8px 20px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.30) inset}
+.sign-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sign-name{font-family:var(--v-sans);font-size:20px;font-weight:800;letter-spacing:.07em;color:#f6dfae;line-height:1}
+.sign-rule{display:block;width:52px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))}
+.sign-note{font-family:var(--v-sans);font-size:11px;font-weight:600;letter-spacing:.05em;color:#9fd0c8}
+.sign--light .sign-mark{background:rgba(255,255,255,.18);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+.sign--light .sign-name{color:#fff}
+.sign--light .sign-rule{background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.sign--light .sign-note{color:rgba(255,255,255,.85)}
+@media (max-width:640px){.sign-mark{width:40px;height:40px;font-size:13px}.sign-name{font-size:18px}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+font-family:var(--v-sans);font-size:15px;font-weight:700;line-height:1;text-decoration:none;
+border-radius:12px;padding:14px 22px;border:1.5px solid transparent;transition:transform .12s ease,box-shadow .12s ease}
+.btn-primary{background:linear-gradient(170deg,#14655d,#0e4f4a);color:#fff;border-color:#0b423d;
+box-shadow:0 10px 24px rgba(6,40,37,.45)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(6,40,37,.55)}
+.btn-gold{background:linear-gradient(170deg,#c9a15c,#a8843f);color:#231a09;border-color:#8f6f2e}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf1f7;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-paper{background:#fff;color:#0e4f4a;border-color:var(--v-line);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.btn-sm{padding:10px 16px;font-size:13.5px;border-radius:10px}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:center}
+.hero-copy{position:relative;background:linear-gradient(158deg,#12574f 0%,#0e4f4a 52%,#0a3f3b 100%);
+border-radius:24px;padding:34px 32px 30px;color:#fff;border-bottom:6px solid var(--v-gold);
+box-shadow:0 26px 60px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.10) inset}
+.hero-kicker{margin:0 0 14px;font-family:var(--v-sans);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9fd0c8}
+.hero h1{margin:0 0 14px;font-family:var(--v-sans);font-size:clamp(28px,4.2vw,42px);line-height:1.22;font-weight:800;color:#fff;letter-spacing:-.01em}
+.hero h1 .hl{color:#f4d79a;white-space:nowrap}
+.hero-lede{margin:0 0 22px;font-size:16px;line-height:1.85;color:#d6e7e3;max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 20px}
+.hero-micro{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.hero-micro li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#dcece8;
+background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px}
+.hero-art{position:relative}
+.hero-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:18px}
+  .hero-copy{padding:26px 22px 24px;border-radius:20px}
+  .hero-art{order:2;max-width:340px;margin:-4px auto 0;width:100%}
+}
+
+/* ---------- progress (inside the hero) ---------- */
+.prog{margin:0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.prog-item{margin:0 0 12px}
+.prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+font-family:var(--v-sans);font-size:12.5px;margin:0 0 6px}
+.prog-lab{color:#c9ded9;font-weight:600}
+.prog-val{color:#fff}
+.prog-val b{font-size:15px;color:#f4d79a}
+.sp-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.sp-bar>span{display:block;height:100%;width:0;border-radius:999px;
+background:linear-gradient(90deg,#f4d79a,#c9a15c);transition:width .4s ease}
+.streak{margin:6px 0 0;font-family:var(--v-sans);font-size:12px;color:#bcd6d1}
+
+/* ---------- stats strip ---------- */
+.stats{margin:30px 0 0}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--v-paper);
+border-radius:var(--v-radius);box-shadow:var(--v-shadow);overflow:hidden}
+.stat{padding:22px 16px;text-align:center;border-inline-start:1px solid var(--v-line)}
+.stat:first-child{border-inline-start:0}
+.stat-n{display:block;font-family:var(--v-sans);font-size:34px;font-weight:800;line-height:1;
+color:#0e4f4a;letter-spacing:-.02em}
+.stat-l{display:block;margin:7px 0 0;font-family:var(--v-sans);font-size:12.5px;font-weight:600;color:var(--v-ink3)}
+@media (max-width:640px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--v-line)}
+  .stat-n{font-size:28px}
+}
+
+/* ---------- section headers on the navy ---------- */
+.sec-head{margin:44px 0 16px}
+.sec-k{display:block;font-family:var(--v-sans);font-size:11.5px;font-weight:700;letter-spacing:.08em;
+color:#c9a15c;margin:0 0 8px}
+.sec-h{margin:0;font-family:var(--v-sans);font-size:26px;font-weight:800;color:#eef3f8;line-height:1.3}
+.sec-h::before{content:"";display:inline-block;width:6px;height:20px;border-radius:3px;
+background:linear-gradient(180deg,#f4d79a,#a8843f);margin-inline-end:12px;vertical-align:-2px}
+.sec-sub{margin:10px 0 0;font-size:14.5px;line-height:1.8;color:#a9bccd;max-width:62ch}
+
+/* ---------- today band ---------- */
+.today-band{margin:34px 0 0}
+.today-band .today{background:var(--v-paper);border-radius:var(--v-radius);padding:26px 26px 24px;
+box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+.today-k{margin:0 0 6px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.04em;color:#8b8375}
+.today-big{margin:0 0 14px;font-family:var(--v-sans);font-size:22px;font-weight:800;color:#221f1b;line-height:1.4}
+.today-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.today-list li{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;
+background:#fbf8f1;border:1px solid var(--v-line)}
+.today-dot{flex:0 0 auto;width:10px;height:10px;border-radius:3px;background:var(--c,#0e4f4a);margin-top:7px}
+.today-sub{display:block;font-family:var(--v-sans);font-size:11px;font-weight:700;color:#8b8375;margin:0 0 2px}
+.today-title{display:block;font-size:15px;line-height:1.6;color:#221f1b}
+.today-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+font-family:var(--v-sans);font-size:15.5px;font-weight:700;color:#fff;cursor:pointer;
+background:linear-gradient(170deg,#14655d,#0e4f4a);border:1.5px solid #0b423d;border-radius:12px;padding:15px 20px;
+box-shadow:0 10px 22px rgba(6,40,37,.35)}
+.today-btn.ghost{background:#fff;color:#0e4f4a;border-color:#d8d0c0;box-shadow:none}
+.today-btn:hover{transform:translateY(-1px)}
+
+/* ---------- subject cards ---------- */
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.subj-grid{grid-template-columns:1fr}}
+.subj-card::before{display:none}
+.subj-card{position:relative;display:flex;flex-direction:column;background:var(--v-paper);
+border-radius:var(--v-radius);overflow:hidden;box-shadow:var(--v-shadow);text-decoration:none;color:inherit}
+.subj-band{position:relative;display:flex;align-items:center;gap:14px;padding:20px 22px;
+background:linear-gradient(150deg,color-mix(in srgb,var(--c) 88%,#000) 0%,var(--c) 60%,color-mix(in srgb,var(--c) 80%,#fff) 100%)}
+.subj-glyph{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.16);
+border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff}
+.subj-glyph svg{width:24px;height:24px}
+.subj-name{margin:0;font-family:var(--v-sans);font-size:17.5px;font-weight:800;color:#fff;line-height:1.35}
+.subj-meta{margin:3px 0 0;font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.subj-body{display:flex;flex-direction:column;flex:1;padding:18px 22px 20px}
+.subj-desc{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:var(--v-ink2)}
+.subj-chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px;padding:0}
+.subj-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 10px}
+.subj-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.subj-card.is-empty .subj-band{background:linear-gradient(150deg,#6d6659,#5c564b)}
+.subj-card.is-empty .subj-desc{color:#6b6357}
+.subj-note{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-family:var(--v-sans);
+font-size:11.5px;color:#8b8375}
+
+/* ---------- closing band ---------- */
+.closing{margin:46px 0 0;background:linear-gradient(150deg,#12574f,#0e4f4a 58%,#0a3f3b);
+border-radius:24px;padding:34px 32px;border-bottom:6px solid var(--v-gold);
+box-shadow:0 26px 60px rgba(0,0,0,.42);text-align:center}
+.closing h2{margin:0 0 10px;font-family:var(--v-sans);font-size:25px;font-weight:800;color:#fff;line-height:1.35}
+.closing p{margin:0 auto 20px;font-size:15px;line-height:1.8;color:#d6e7e3;max-width:52ch}
+.closing .btn{margin:0 5px}
+@media (max-width:640px){.closing{padding:26px 20px;border-radius:20px}.closing h2{font-size:21px}}
+
+/* ---------- footer ---------- */
+.site-foot{margin:52px 0 0;background:#08192b;border-top:1px solid rgba(255,255,255,.10);padding:34px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+.foot-logo{display:inline-block;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#fff;
+padding-inline-start:12px;border-inline-start:4px solid #c9a15c}
+.foot-brand p{margin:10px 0 0;font-size:13px;line-height:1.8;color:#93a8bb;max-width:34ch}
+.foot-col h3{margin:0 0 12px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.06em;color:#c9a15c}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-col a{font-family:var(--v-sans);font-size:13.5px;color:#cdd9e4;text-decoration:none}
+.foot-col a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.foot-bottom p{margin:0;font-family:var(--v-sans);font-size:11.5px;color:#7d93a6}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+/* ---------- hub pages ---------- */
+.hub-hero{position:relative;margin:18px 0 0;border-radius:24px;overflow:hidden;
+background:linear-gradient(150deg,color-mix(in srgb,var(--c) 86%,#000) 0%,var(--c) 62%,color-mix(in srgb,var(--c) 82%,#fff) 100%);
+padding:34px 32px 30px;border-bottom:6px solid var(--v-gold);box-shadow:0 26px 60px rgba(0,0,0,.42)}
+.hub-hero .hub-kicker{margin:0 0 10px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(255,255,255,.82)}
+.hub-hero h1{margin:0 0 12px;font-family:var(--v-sans);font-size:clamp(26px,4vw,38px);font-weight:800;color:#fff;line-height:1.25}
+.hub-hero .hub-sub{margin:0 0 18px;font-size:15px;line-height:1.85;color:rgba(255,255,255,.92);max-width:56ch}
+.hub-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.hub-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#fff;
+background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:5px 12px}
+.hub-stats .stats-row{grid-template-columns:repeat(3,1fr)}
+.hub-hero-art{position:absolute;inset-inline-start:26px;top:50%;transform:translateY(-50%);opacity:.20;pointer-events:none}
+.hub-hero-art svg{width:190px;height:190px;color:#fff}
+@media (max-width:820px){.hub-hero-art{display:none}.hub-hero{padding:26px 20px 24px;border-radius:20px}}
+
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0}
+@media (max-width:820px){.doc-grid{grid-template-columns:1fr}}
+.doc-card{position:relative;display:flex;flex-direction:column;background:var(--v-paper);border-radius:var(--v-radius);
+padding:22px 22px 20px;box-shadow:var(--v-shadow);border-top:4px solid var(--c)}
+.doc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.doc-k{font-family:var(--v-sans);font-size:11.5px;font-weight:700;color:var(--c);letter-spacing:.02em}
+.doc-pages{flex:0 0 auto;font-family:var(--v-sans);font-size:11px;font-weight:700;color:#7a6a3f;
+background:#fbf3e3;border:1px solid #ecd9b8;border-radius:999px;padding:3px 10px}
+.doc-t{margin:0 0 8px;font-family:var(--v-sans);font-size:18px;font-weight:800;color:#221f1b;line-height:1.4}
+.doc-s{margin:0 0 16px;font-size:14px;line-height:1.8;color:var(--v-ink2)}
+.doc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.doc-note{margin:16px 0 0;display:flex;align-items:flex-start;gap:9px;font-family:var(--v-sans);font-size:12.5px;
+color:#93a8bb;line-height:1.7}
+.hub-empty{background:var(--v-paper);border-radius:var(--v-radius);padding:30px 26px;box-shadow:var(--v-shadow);text-align:center}
+.hub-empty .ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;
+background:#f4efe4;color:var(--c);margin:0 0 14px}
+.hub-empty p{margin:0 auto;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:48ch}
+.hub-empty p+p{margin-top:9px;font-size:12.5px;color:#8b8375}
+.hub-back{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.doc-actions{align-items:center}
+.doc-dl{font-family:var(--v-sans);font-size:12.5px;font-weight:600;color:var(--v-ink3);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--v-ink3) 35%,transparent);padding:2px 1px}
+.doc-dl:hover{color:var(--v-ink);border-bottom-color:currentColor}
+
+/* portrait plate - matches the home card */
+.hub-hero{box-sizing:border-box;max-width:470px;margin:22px auto 0;padding:42px 30px 34px;border-radius:26px;text-align:center}
+.hub-hero .sign{flex-direction:column;align-items:center;gap:13px;margin:0 0 26px}
+.hub-hero .sign-body{align-items:center;gap:10px}
+.hub-hero .sign-rule{width:76px}
+.hub-hero .sign-name{font-size:22px}
+.hub-hero h1{font-size:clamp(24px,4.4vw,30px);line-height:1.36;margin:0 0 18px}
+.hub-hero .hub-sub{margin:0 auto;max-width:34ch;font-size:15px;line-height:1.95}
+.hub-hero-art{display:none}
+@media (max-width:860px){.hub-hero{padding:36px 24px 30px;border-radius:24px}}
+</style>
+<style id="bg-layer">
+/* ---------- shared background: deep navy, warm glow, paper sheets ---------- */
+@media screen{
+:root{--gutter:10px}
+html{background:linear-gradient(90deg,#0e4f4a 0%,#1c5f5b 42%,#a8843f 100%) top/100% 5px no-repeat,#10203a}
+body{
+  background-color:#16304c;
+  background-image:
+    url("data:image/png;base64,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"),
+    radial-gradient(circle 340px at 88% 34px, rgba(198,160,88,.22), rgba(198,160,88,0) 100%),
+    radial-gradient(circle 300px at 5% 240px, rgba(36,142,130,.24), rgba(36,142,130,0) 100%),
+    radial-gradient(1200px 680px at 90% -12%, rgba(48,116,168,.44), rgba(48,116,168,0) 66%),
+    radial-gradient(1000px 620px at -4% -8%, rgba(24,98,92,.40), rgba(24,98,92,0) 62%),
+    radial-gradient(980px 640px at 50% 112%, rgba(16,46,72,.70), rgba(16,46,72,0) 72%),
+    radial-gradient(130% 110% at 50% 38%, rgba(0,0,0,0) 40%, rgba(0,0,0,.30) 100%),
+    linear-gradient(178deg,#1b3a5c 0%,#152c47 46%,#10203a 100%);
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-size:64px 64px,auto,auto,auto,auto,auto,auto,auto;
+  background-attachment:scroll;
+}
+/* the documents are light paper sheets on the dark desk */
+main{max-width:760px;margin:14px auto 0;background:#fffdf8;border-radius:20px;
+  overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.9) inset}
+body{padding:0 var(--gutter) 40px}
+.crumb{max-width:760px;margin:14px auto 0;padding:0 10px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px}
+.crumb a{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;
+padding:5px 12px;text-decoration:none;font-weight:600;color:#e7eef4}
+@media (min-width:700px){:root{--gutter:22px}body{padding:0 var(--gutter) 46px}main{margin:22px auto 0}}
+@media (min-width:1000px){main{max-width:800px}}
+}
+@media screen{
+/* text that sits straight on the navy (schedule page) */
+body>h2{color:#eef3f8}
+body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
+.motto{color:#f2dcaa}
+.sp-intro-low{color:#bccbd8}
+.sp-caption{color:#a2b3c2}
+.sp-sources li{color:#ccd8e2}
+.sp-closing{color:#a2b3c2;border-top-color:rgba(201,161,92,.55)}
+.sp-legend li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17)}
+.sp-legend-name{color:#eaf0f6}
+.sp-legend-hours{color:#adbfcd}
+.sp-dot{box-shadow:0 0 0 2px rgba(255,255,255,.10)}
+.sp-note-box{border-inline-start-color:rgba(201,161,92,.55)}
+.sp-note-box h3{color:#eef3f8}
+.sp-note-box p{color:#bccbd8}
+/* lift on the dark ground */
+.hero-panel{box-shadow:0 0 0 1px rgba(122,198,188,.18),0 30px 70px rgba(0,0,0,.60),0 2px 0 rgba(255,255,255,.06) inset}
+.rev-card,.subj-card{box-shadow:0 16px 38px rgba(0,0,0,.38)}
+.sp-day{box-shadow:0 14px 32px rgba(0,0,0,.32)}
+.sp-facts{box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.today{box-shadow:0 16px 36px rgba(0,0,0,.40)}
+.empty-card{background:rgba(255,255,255,.97);box-shadow:0 16px 38px rgba(0,0,0,.30)}
+.rev-grid>.rev-card:only-child{grid-column:1/-1}
+/* hub covers: one readable cover treatment for every subject colour */
+.hub-kicker{color:rgba(255,255,255,.95)}
+.hub-sub{color:rgba(255,255,255,.97)}
+.hub-chips li{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.30)}
+}
+</style>
+<style id="sol-nav">
+.sol-band{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:26px 28px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+@media (max-width:700px){.sol-band{grid-template-columns:1fr;gap:18px;padding:22px 20px}}
+.sol-band h3{margin:0 0 8px;font-family:var(--v-sans);font-size:19px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-band p{margin:0;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:62ch}
+.sol-band-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.sol-band-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+  background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 11px}
+.sol-hub{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:24px 26px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c;margin:22px 0 0}
+@media (max-width:700px){.sol-hub{grid-template-columns:1fr;gap:16px;padding:20px 18px}}
+.sol-hub h3{margin:0 0 7px;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-hub p{margin:0;font-size:14px;line-height:1.85;color:var(--v-ink2);max-width:58ch}
+</style>
+<style id="safari-fix">
+.stats-row,.stat,.doc-card,.subj-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{
+  background-color:#fffdf8!important;color:#221f1b!important}
+.stats-row,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{background-image:none!important}
+.stat-n{color:#0e4f4a!important}
+.stat-l{color:#6b6357!important}
+.doc-k,.sol-tag{color:#0e4f4a!important}
+.doc-t,.sol-t,.sol-hub h3,.sol-band h3,.hub-empty h2,.empty-card h2{color:#221f1b!important}
+.doc-s,.subj-desc,.sol-m,.sol-hub p,.sol-band p,.hub-empty p,.empty-card p{color:#5f574c!important}
+.subj-band{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#0e4f4a)!important}
+.subj-card.is-empty .subj-band{background-image:linear-gradient(150deg,#6d6659,#5c564b)!important;background-color:#6d6659!important}
+.hub-hero{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#3b3550)!important}
+.hub-hero h1,.hub-hero .hub-sub,.hub-hero .hub-kicker,.subj-name,.subj-meta{color:#fff!important}
+.hub-chips li,.hero-micro li{color:#fff!important}
+/* the signature stays gold everywhere: hero, subject pages, footer */
+.sign-name,.sign--light .sign-name{color:#f6dfae!important}
+.sign--light .sign-note{color:#9fd0c8!important}
+.sign-rule,.sign--light .sign-rule{background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))!important}
+.sign-mark,.sign--light .sign-mark{color:#0e4f4a!important;background:linear-gradient(160deg,#f8e3b4,#c9a15c)!important}
+.foot-logo{color:#f4d79a!important}
+</style>
+</head>
+<body>
+
+<p class="crumb"><a href="../">→ البرمجة والذكاء الاصطناعي</a></p>
+<div class="wrap">
+<header class="hub-hero" style="--c:#0e4f4a">
+  <div class="hub-hero-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8Z"/><path d="M12 12v9"/><path d="M3 8l9 4 9-4"/></svg></div>
+  <div class="sign sign--light"><span class="sign-mark">EO</span><span class="sign-body"><span class="sign-name">Eng.Omar</span><span class="sign-rule"></span><span class="sign-note">أسئلة صعبة</span></span></div>
+  <h1>أسئلة صعبة</h1>
+  <p class="hub-sub">أسئلة من بنوك أسئلة المدرسين، مش من الوزارة. اختار المادة والدرس، جاوب، وشوف على طول صح ولا غلط وليه — ومصدر كل سؤال مكتوب تحته.</p>
+</header>
+
+<div class="q-shell">
+  <div class="q-bar" id="hq-bar" style="display:none">
+    <div class="q-bar-top"><span id="hq-count">سؤال ١</span><span id="hq-score">٠ صح</span></div>
+    <div class="q-track"><span id="hq-fill" style="width:0%"></span></div>
+  </div>
+  <div id="hq-stage"></div>
+  <p class="q-src">المصادر مكتوبة تحت كل سؤال (بنك أسئلة البكالوريا المصرية، MI Academy وغيرهم). دي أسئلة تدريب مش أسئلة وزارة، والوزارة هي المرجع. الدفعة دي فيها البرمجة والذكاء الاصطناعي واللغة العربية، ولسه النحو مش موجود في العربي.</p>
+</div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="foot-logo">Eng.Omar</span>
+      <p>جدول مذاكرة تانية بكالوريا — الترم الأول، مع مراجعات وملفات PDF لكل مادة.</p>
+    </div>
+    <div class="foot-col"><h3>المواد</h3><ul>
+      <li><a href="../programming/">البرمجة والذكاء الاصطناعي</a></li>
+      <li><a href="../history/">التاريخ</a></li>
+      <li><a href="../arabic/">اللغة العربية</a></li>
+      <li><a href="../english/">اللغة الإنجليزية</a></li>
+    </ul></div>
+    <div class="foot-col"><h3>الملفات</h3><ul>
+      <li><a href="../programming/short/">المراجعة المركزة</a></li>
+      <li><a href="../programming/questions/">بنك الأسئلة</a></li>
+      <li><a href="../programming/review/">المراجعة الكاملة</a></li>
+      <li><a href="../solutions/">الحلول بالخطوات</a></li>
+      <li><a href="../history/sharh/">شرح التاريخ</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap foot-bottom"><p>الترم الأول ٢٠٢٦/٢٠٢٧ · تانية بكالوريا · علاماتك بتتحفظ على جهازك</p></div>
+</footer>
+<style id="practice">
+/* ---------- practice: chapter drill ---------- */
+.q-shell{margin:26px 0 0}
+.q-bar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.q-bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+font-family:var(--v-sans);font-size:12.5px;font-weight:700;color:#cfe4df;letter-spacing:.02em}
+#q-score{color:#f4d79a}
+.q-track{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:10px;overflow:hidden}
+.q-track>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f4d79a,#c9a15c);
+transition:width .45s cubic-bezier(.22,.68,.24,1)}
+
+.q-card{background:var(--v-paper);border-radius:var(--v-radius);padding:24px 22px 22px;
+box-shadow:var(--v-shadow);border-top:4px solid #0e4f4a}
+.q-kind{display:inline-block;font-family:var(--v-sans);font-size:11px;font-weight:800;letter-spacing:.06em;
+color:#0e4f4a;background:rgba(14,79,74,.08);border:1px solid rgba(14,79,74,.18);
+border-radius:99px;padding:4px 11px;margin:0 0 14px}
+.q-text{margin:0 0 6px;font-family:var(--v-sans);font-size:18px;line-height:1.65;font-weight:700;color:#221f1b}
+.q-code{direction:ltr;text-align:left;margin:16px 0 4px;padding:14px 15px;border-radius:12px;
+background:#0d2337;color:#e9f1f7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:12.5px;line-height:1.75;white-space:pre;overflow-x:auto;border:1px solid #0a1b2a}
+.q-opts{display:grid;gap:10px;margin:16px 0 0}
+.q-opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:right;
+font-family:var(--v-sans);font-size:15px;line-height:1.6;font-weight:600;color:#221f1b;
+background:#fff;border:1.5px solid #e0d9cb;border-radius:13px;padding:14px 15px;min-height:54px;
+cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .1s ease}
+.q-opt:hover:not(:disabled){border-color:#c9a15c;background:#fffaf0}
+.q-opt:active:not(:disabled){transform:translateY(1px)}
+.q-opt:disabled{cursor:default}
+.q-opt .k{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:12px;font-weight:800;color:#0e4f4a;background:#f0e9da;border:1px solid #e0d9cb}
+.q-opt.right{border-color:#1c7a52;background:#f1f8f3}
+.q-opt.right .k{background:#1c7a52;color:#fff;border-color:#1c7a52}
+.q-opt.wrong{border-color:#a83a35;background:#fdf2f1}
+.q-opt.wrong .k{background:#a83a35;color:#fff;border-color:#a83a35}
+.q-opt.dim{opacity:.55}
+
+.q-write{width:100%;box-sizing:border-box;margin:16px 0 0;min-height:104px;resize:vertical;
+font-family:var(--v-sans);font-size:15px;line-height:1.8;color:#221f1b;
+background:#fff;border:1.5px solid #e0d9cb;border-radius:13px;padding:13px 15px}
+.q-write:focus{outline:none;border-color:#c9a15c}
+
+.q-verdict{margin:16px 0 0;border-radius:13px;padding:14px 16px;font-family:var(--v-sans);font-size:14px;line-height:1.8}
+.q-verdict b{display:block;font-size:14.5px;margin:0 0 5px;font-weight:800}
+.q-verdict.ok{background:#f1f8f3;border:1px solid #bfe0cc;color:#185c3f}
+.q-verdict.no{background:#fdf2f1;border:1px solid #ecc8c5;color:#8c2f2a}
+.q-verdict p{margin:0}
+.q-model{margin:12px 0 0;border-radius:13px;padding:14px 16px;background:#fbf7ee;border:1px solid #e8dfcc;
+font-family:var(--v-sans);font-size:14px;line-height:1.85;color:#3f3a31}
+.q-model b{display:block;margin:0 0 5px;color:#0e4f4a;font-size:13px}
+
+.q-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.q-actions .btn{font-size:14.5px;padding:13px 20px}
+.q-self{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+
+.q-end{background:var(--v-paper);border-radius:var(--v-radius);padding:26px 22px;box-shadow:var(--v-shadow);
+border-top:4px solid #c9a15c;text-align:center}
+.q-end .big{font-family:var(--v-sans);font-size:44px;font-weight:800;color:#0e4f4a;line-height:1;margin:6px 0 4px}
+.q-end .of{font-family:var(--v-sans);font-size:13px;font-weight:700;color:#8b8375;letter-spacing:.04em}
+.q-end h2{margin:14px 0 6px;font-family:var(--v-sans);font-size:20px;color:#221f1b}
+.q-end p{margin:0;font-family:var(--v-sans);font-size:14px;line-height:1.8;color:#5f574c}
+.q-rev{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;text-align:right}
+.q-rev li{display:flex;align-items:center;justify-content:space-between;gap:12px;
+background:#fbf7ee;border:1px solid #e8dfcc;border-radius:12px;padding:12px 14px}
+.q-rev span{font-family:var(--v-sans);font-size:14px;font-weight:700;color:#221f1b}
+.q-rev a{font-family:var(--v-sans);font-size:12.5px;font-weight:700;color:#0e4f4a;text-decoration:none;
+border-bottom:1px solid rgba(14,79,74,.35);white-space:nowrap}
+.q-lnk{font-family:var(--v-sans);font-size:13px;font-weight:700;color:#0e4f4a;text-decoration:none;
+border-bottom:1px solid rgba(14,79,74,.35);padding:6px 2px;align-self:center}
+.q-src{margin:16px 2px 0;font-family:var(--v-sans);font-size:11.5px;line-height:1.8;color:#9fb4c4}
+@media (max-width:640px){
+  .q-card{padding:20px 16px 18px}
+  .q-text{font-size:16.5px}
+  .q-opt{font-size:14.5px;padding:13px 13px}
+  .q-end .big{font-size:38px}
+}
+</style>
+
+<style id="motion">
+@media (prefers-reduced-motion: no-preference){
+  html.js-motion .rv{opacity:0;transform:translateY(16px);
+    transition:opacity .55s cubic-bezier(.22,.68,.24,1),transform .55s cubic-bezier(.22,.68,.24,1);
+    transition-delay:var(--rv-d,0ms)}
+  html.js-motion .rv.in{opacity:1;transform:none}
+  .btn,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.rev-card,.solver-panel{
+    transition:transform .22s cubic-bezier(.22,.68,.24,1),box-shadow .22s ease,background .18s ease,color .18s ease}
+  .subj-card:hover,.doc-card:hover,.sol-card:hover,.sol-how-card:hover{transform:translateY(-3px);
+    box-shadow:0 22px 48px rgba(0,0,0,.42)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .sp-bar>span{transition:width .7s cubic-bezier(.22,.68,.24,1)}
+  .stat-n.is-counting{opacity:.6}
+  .sv-msg{transition:opacity .3s ease,transform .3s cubic-bezier(.22,.68,.24,1)}
+}
+@media (prefers-reduced-motion: reduce){
+  html.js-motion .rv{opacity:1!important;transform:none!important}
+}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  d.classList.add('js-motion');
+
+  var sel=[
+    '.hero-copy','.hero-art','.stats-row','.sec-head','.today-band .today',
+    '.sp-day','.sp-session','.sp-note-box','.subj-grid','.subj-card',
+    '.doc-grid','.doc-card','.rev-card','.sol-card','.sol-how-card','.sol-empty',
+    '.sol-band','.sol-hub','.closing','.motto','.solver-panel',
+    '.solver-thread .sv-msg','footer .wrap'
+  ].join(',');
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -4% 0px',threshold:0.01});
+
+  function register(root){
+    var els=[].slice.call((root||document).querySelectorAll(sel));
+    els.forEach(function(el){
+      if(el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      var p=el.parentElement;
+      var sibs=p?[].slice.call(p.children).filter(function(c){return c.classList&&c.classList.contains('rv');}):[];
+      var i=sibs.indexOf(el); if(i<0) i=0;
+      el.style.setProperty('--rv-d', Math.min(i,4)*60+'ms');
+      io.observe(el);
+    });
+  }
+  register(document);
+
+  // the today card and the solution lists are built after load; catch them too
+  if('MutationObserver' in window){
+    var queued=false;
+    var mo=new MutationObserver(function(muts){
+      var added=false;
+      for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes && muts[i].addedNodes.length){ added=true; break; } }
+      if(!added || queued) return;
+      queued=true;
+      requestAnimationFrame(function(){ queued=false; register(document); });
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
+  }
+  setTimeout(function(){ register(document); },1200);
+
+  var stats=[].slice.call(document.querySelectorAll('.stats-row .stat-n'));
+  if(stats.length && !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var run=function(){
+      stats.forEach(function(el){
+        var m=/(\d+)/.exec(el.textContent); if(!m) return;
+        var to=parseInt(m[1],10), t0=null, dur=650;
+        el.classList.add('is-counting');
+        var step=function(ts){
+          if(!t0) t0=ts;
+          var p=Math.min(1,(ts-t0)/dur), v=Math.round(to*(1-Math.pow(1-p,3)));
+          el.textContent=String(v);
+          if(p<1){ requestAnimationFrame(step); } else { el.textContent=String(to); el.classList.remove('is-counting'); }
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(); sio.disconnect(); } }); },{threshold:0.2});
+    sio.observe(document.querySelector('.stats-row'));
+  }
+})();
+</script>
+<script>
+(function(){
+  var HQ = [{"id": "prog-001", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي", "difficulty": "صعب", "question": "قانون مور هو:", "options": ["قانون فيزيائي مُثبَت", "ملاحظة تجريبية", "قاعدة رياضية", "معيار صناعي"], "correct_index": 1, "explanation": "قانون مور ملاحظة تجريبية من رصد السوق، مش قانون فيزيائي مُثبت زي قوانين نيوتن. الباقي كله بيوصفه كقانون علمي دقيق أو قاعدة رياضية أو معيار صناعي، وكلها أوصاف مالهاش سند.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-002", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي", "difficulty": "متوسط", "question": "قانون مور ينصّ على أنّ عدد الترانزستورات على الشريحة يتضاعف كل:", "options": ["خمسين سنة", "ستة أشهر", "سنتين تقريبًا", "عشر سنوات"], "correct_index": 2, "explanation": "الكتاب بيقول إن عدد الترانزستورات بيتضاعف كل سنتين تقريبًا. ستة أشهر وخمسين سنة وعشر سنوات أرقام غلط، والفكرة إن المعدل بطّأ في السنين الأخيرة لأنه قرب من حدوده الفيزيائية.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-003", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي", "difficulty": "متوسط", "question": "الفرق بين الواقع المعزّز والواقع الافتراضي أنّ المعزّز:", "options": ["يحتاج نظارة فقط", "يعمل بلا إنترنت", "يستبدل العالم الحقيقي", "يضيف فوق العالم الحقيقي"], "correct_index": 3, "explanation": "الواقع المعزّز بيضيف طبقات رقمية فوق العالم الحقيقي، والافتراضي بيستبدله بالكامل. الاختيارات التانية بتتكلم عن النظارة والإنترنت والاستبدال، وده كله يخص الافتراضي مش المعزّز.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-004", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي", "difficulty": "صعب", "question": "الحوسبة الطرفية (Edge computing) تعني معالجة البيانات:", "options": ["قريبًا من مصدرها", "في المتصفح", "بعد التخزين", "في السحابة كلها"], "correct_index": 0, "explanation": "الحوسبة الطرفية معناها معالجة البيانات قريب من مصدرها لتقليل زمن الاستجابة. هي مش بديل للسحابة ولا حاجة بتحصل في المتصفح أو بعد التخزين، ده توزيع للشغل مش إلغاء له.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-005", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي", "difficulty": "امتحان", "question": "الترتيب الزمني الصحيح هو:", "options": ["الهواتف الذكية ← ميلاد الحاسوب ← السحابة", "ميلاد الحاسوب ← الإنترنت التجاري ← الهواتف الذكية ← السحابة", "السحابة ← الإنترنت التجاري ← الحاسوب", "الإنترنت التجاري ← ميلاد الحاسوب ← السحابة"], "correct_index": 1, "explanation": "الترتيب المنطقي: ميلاد الحاسوب، ثم الإنترنت التجاري، ثم الهواتف الذكية، ثم الحوسبة السحابية. كل الاختيارات التانية بتقدّم السحابة أو الإنترنت على ميلاد الحاسوب نفسه.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-006", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-2: كيف يعمل الذكاء الاصطناعي", "difficulty": "صعب", "question": "العلاقة بين التعلّم الآلي والتعلّم العميق هي:", "options": ["العميق جوّه الآلي", "الاثنان منفصلان", "الاثنان اسمان لشيء واحد", "الآلي جوّه العميق"], "correct_index": 0, "explanation": "التعلم العميق فرع جوّه التعلم الآلي، والتعلم الآلي جوّه الذكاء الاصطناعي. الاختيارات التانية بتفصلهم أو تعكس الترتيب، والغلط الأشهر هو اعتبار الآلي جوّه العميق.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-007", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-2: كيف يعمل الذكاء الاصطناعي", "difficulty": "متوسط", "question": "الذكاء الاصطناعي التوليدي مبني على:", "options": ["الحوسبة الكمّية", "قواعد يدوية", "التعلّم العميق", "قواعد بيانات"], "correct_index": 2, "explanation": "الذكاء الاصطناعي التوليدي مبني على التعلم العميق، لأن معظم النماذج التوليدية شبكات عصبية متعددة الطبقات. الحوسبة الكمية والقواعد اليدوية وقواعد البيانات مش الأساس اللي اتبنت عليه.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-008", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-2: كيف يعمل الذكاء الاصطناعي", "difficulty": "متوسط", "question": "الهلوسة (Hallucination) في أنظمة الذكاء الاصطناعي تعني:", "options": ["بطء الاستجابة", "رفض الإجابة", "توقف النظام", "مخرجات مقنعة الشكل لكنها غلط"], "correct_index": 3, "explanation": "الهلوسة مخرجات شكلها مقنع لكنها غير صحيحة، وده خطرها. البطء والرفض والتوقف مشاكل تشغيل مختلفة تمامًا، وملهاش علاقة بتوليد معلومة غلط بثقة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-009", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-3: الذكاء الاصطناعي في الحياة اليومية والصناعة", "difficulty": "صعب", "question": "مشكلة الصندوق الأسود تعني أنّ:", "options": ["النظام مغلق المصدر", "النظام بطيء", "طريقة وصوله للحكم غير واضحة", "البيانات ناقصة"], "correct_index": 2, "explanation": "الصندوق الأسود معناه إن طريقة وصول النموذج لحكمه غير مفهومة، بسبب الأوزان مش القواعد. مغلق المصدر حاجة تانية: الكود ممكن يكون منشور والحكم لسه غير قابل للتفسير.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-010", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-4: القضايا الأخلاقية للذكاء الاصطناعي", "difficulty": "صعب", "question": "التحيّز الخوارزمي ينشأ أساسًا من:", "options": ["تحيّز في بيانات التدريب", "كثرة المستخدمين", "ضعف الإنترنت", "بطء النظام"], "correct_index": 0, "explanation": "التحيز الخوارزمي بينشأ أساسًا من تحيز في بيانات التدريب، وكمان من اختيار المتغيرات وتصميم النموذج. كثرة المستخدمين وضعف الإنترنت وبطء النظام ملهاش علاقة بالتحيز.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-011", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-4: القضايا الأخلاقية للذكاء الاصطناعي", "difficulty": "امتحان", "question": "عندما يخطئ نظام الذكاء الاصطناعي، تحديد المسؤولية:", "options": ["محسوم على المشغّل", "محسوم على المطوّر", "لم يُحسم بشكل قاطع", "محسوم على المستخدم"], "correct_index": 2, "explanation": "تحديد المسؤولية عند خطأ نظام الذكاء الاصطناعي لسه مش محسوم، والآراء بتختلف بين المطوّر والمشغّل والمستخدم. أي اختيار بيحسمها على طرف واحد غلط.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الأول", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-1/"}, {"id": "prog-012", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "صعب", "question": "التشفير غير المتماثل يُستخدم أساسًا لكي:", "options": ["تتبادل بيانات كثيرة بسرعة", "تتشارك المفتاح بأمان", "تضغط البيانات", "تتحقق من الشبكة"], "correct_index": 1, "explanation": "التشفير غير المتماثل بطيء، فبيستخدم أساسًا لتشارك المفتاح بأمان، بعدها البيانات بتتبادل بتشفير متماثل. سرعة تبادل البيانات الكبيرة وظيفة التشفير المتماثل مش غير المتماثل.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-013", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "امتحان", "question": "في المرحلة الثالثة من مصافحة TLS يكون التشفير:", "options": ["مختلطًا", "غير موجود", "غير متماثل", "متماثل"], "correct_index": 3, "explanation": "مصافحة TLS: مرحلة الاتصال ومرحلة تبادل المفتاح غير متماثلتين، وبعدها تبادل البيانات متماثل. اختيار غير متماثل أو مختلط بيوصف مرحلة تانية، واختيار غير موجود غلط أصلًا.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-014", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "صعب", "question": "في التوقيع الرقمي، الذي يوقّع هو:", "options": ["المفتاح الخاص", "الشهادة", "سلطة إصدار الشهادات", "المفتاح العام"], "correct_index": 0, "explanation": "في التوقيع الرقمي المفتاح الخاص هو اللي بيوقّع، والعام بيتحقق. الشهادة وسلطة إصدار الشهادات بتثبت هوية الموقع، والمفتاح العام بيتحقق من التوقيع مش بيوقّع.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-015", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "امتحان", "question": "كلمة سر طويلة جدًّا تُعدّ:", "options": ["عاملين", "عامل حيازة", "مصادقة متعددة العوامل", "عامل معرفة واحد"], "correct_index": 3, "explanation": "كلمة السر مهما طالت تفضل عامل معرفة واحد، مش عوامل متعددة. عوامل الحيازة والبيومترية أنواع تانية مختلفة، والمصادقة المتعددة تحتاج أكتر من نوع.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-016", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "صعب", "question": "HTTPS يحمي من ثلاثة تهديدات هي:", "options": ["البطء والعطل والفيروس", "التنصّت والتلاعب وانتحال الشخصية", "السرقة والحريق والانقطاع", "التحيّز والهلوسة والخصوصية"], "correct_index": 1, "explanation": "HTTPS بيحمي من التنصت والتلاعب وانتحال الشخصية. البطء والفيروس والحريق والتحيز والهلوسة حاجات ملهاش علاقة بوظيفة البروتوكول المؤمّن.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-017", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-2: تصميم أمن الشبكات", "difficulty": "متوسط", "question": "المنطقة منزوعة السلاح (DMZ) وظيفتها:", "options": ["تشفير الاتصال", "منع الاختراق نهائيًّا", "كشف السيرفرات للخارج", "عزل السيرفرات العامة عن الشبكة الداخلية"], "correct_index": 3, "explanation": "الـDMZ بتعزل السيرفرات العامة عن الشبكة الداخلية، فلو سيرفر اتهاجم الضرر ميوصلش للداخل. هي مش بتشفّر ومش بتمنع الاختراق نهائيًا ومش بتكشف السيرفرات.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-018", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-2: تصميم أمن الشبكات", "difficulty": "صعب", "question": "الشبكة الخاصة الافتراضية (VPN) تحمي:", "options": ["مسار الاتصال بالتشفير فقط", "نقاط النهاية", "قاعدة البيانات", "من كل التهديدات"], "correct_index": 0, "explanation": "الـVPN بيشفّر مسار الاتصال بس. هو مش بيحمي نقاط النهاية ولا قاعدة البيانات ولا بيمنع كل التهديدات، والاعتقاد إنه بيحمي من كل حاجة غلطة شائعة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-019", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-2: تصميم أمن الشبكات", "difficulty": "امتحان", "question": "الفرق بين الدفاع في العمق وانعدام الثقة أنّ الأول عن:", "options": ["التشفير", "التحقق من كل وصول", "عدد الطبقات", "السحابة"], "correct_index": 2, "explanation": "الدفاع في العمق بيتكلم عن عدد طبقات الحماية، وانعدام الثقة عن التحقق من كل وصول. التحقق من كل وصول هو تعريف انعدام الثقة نفسه، والاتنين بيتطبقوا مع بعض مش بدل بعض.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-020", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر", "difficulty": "صعب", "question": "الترتيب الصحيح لمراحل الاستجابة للحوادث هو:", "options": ["استعداد ← احتواء ← اكتشاف ← تعافي ← استئصال ← منع تكرار", "اكتشاف ← احتواء ← تعافي ← استئصال ← استعداد ← منع تكرار", "اكتشاف ← استعداد ← احتواء ← استئصال ← تعافي ← منع تكرار", "استعداد ← اكتشاف ← احتواء ← استئصال ← تعافي ← منع تكرار"], "correct_index": 3, "explanation": "الترتيب: استعداد، اكتشاف، احتواء، استئصال، تعافي، منع تكرار. أي اختيار بيبدأ بالاكتشاف بيحط الخطة بعد الحادث، وأي اختيار بيقدّم التعافي على الاستئصال بيرجّع المشكلة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-021", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر", "difficulty": "امتحان", "question": "الاحتواء يسبق الاستئصال لأنّ:", "options": ["الاستئصال يحتاج وقتًا والإصابة تنتشر أثناءه", "الاستئصال اختياري", "الاحتواء أرخص", "الاحتواء أسهل"], "correct_index": 0, "explanation": "الاستئصال بياخد وقت تحليل، والإصابة بتنتشر أثناءه، فبنحتوي الأول ونوقف النزيف. الاختيارات التانية بتقول إن الاستئصال اختياري أو أرخص أو أسهل، وكلها أسباب مش صحيحة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثاني", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-2/"}, {"id": "prog-022", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب", "difficulty": "متوسط", "question": "الطبقة التي تعالج البيانات وتأخذ القرارات هي:", "options": ["المتصفح", "الواجهة الأمامية", "الواجهة الخلفية", "قاعدة البيانات"], "correct_index": 2, "explanation": "الواجهة الخلفية هي اللي بتعالج البيانات وتاخد القرارات على السيرفر. الأمامية بتعرض وتجمع، وقاعدة البيانات بتخزّن، والمتصفح مكان تشغيل الأمامية مش معالج القرارات.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-023", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-1: البنية العامة لتطبيقات الويب", "difficulty": "صعب", "question": "قاعدة البيانات تتواصل مباشرةً مع:", "options": ["المتصفح", "المستخدم", "الواجهة الأمامية", "الواجهة الخلفية فقط"], "correct_index": 3, "explanation": "قاعدة البيانات بتتواصل مع الواجهة الخلفية بس، والأمامية بتوصل للبيانات عن طريقها. أي اختيار بيخلي المتصفح أو المستخدم أو الأمامية يكلموا قاعدة البيانات مباشرة بيقفز طبقة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-024", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب", "difficulty": "متوسط", "question": "طريقة GET تُستخدم لـ:", "options": ["تشفير البيانات", "إرسال بيانات للخادم", "استرجاع بيانات من الخادم", "حذف بيانات"], "correct_index": 2, "explanation": "GET معناه هات، فبيستخدم لاسترجاع بيانات من الخادم. إرسال البيانات وظيفة POST، والتشفير والحذف عمليات تانية خالص.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-025", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب", "difficulty": "متوسط", "question": "رمز الحالة 404 يعني:", "options": ["خطأ خادم", "الصفحة غير موجودة", "نجاحًا", "رفض الوصول"], "correct_index": 1, "explanation": "404 معناه المورد أو الصفحة غير موجودة، وهو من عائلة 4xx أي غلطة من ناحية العميل. 500 غلطة الخادم، و200 نجاح، ورفض الوصول 403.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-026", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب", "difficulty": "صعب", "question": "الفرق بين HTTP و API أنّ HTTP هو:", "options": ["لغة برمجة", "شكل البيانات", "البروتوكول الذي ينقل", "قاعدة البيانات"], "correct_index": 2, "explanation": "HTTP هو البروتوكول اللي بينقل الطلب والرد، والـAPI هي الاتفاق على شكل البيانات وطريقة الوصول. اللغة وشكل البيانات وقاعدة البيانات أوصاف غلط للـHTTP.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-027", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-2: طرق الاتصال في تطبيقات الويب", "difficulty": "متوسط", "question": "الصيغة التي تُرجَع بها بيانات الـAPI غالبًا هي:", "options": ["CSS", "PDF", "HTML", "JSON"], "correct_index": 3, "explanation": "بيانات الـAPI بترجع غالبًا JSON لأن البرامج بتقراها بسهولة. HTML للصفحات المصممة للبشر، وCSS للتنسيق، وPDF للعرض مش للتبادل بين البرامج.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-028", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية", "difficulty": "صعب", "question": "HTML الدلالي يعني استخدام وسوم:", "options": ["تدلّ على معنى الجزء", "أسرع", "مشفّرة", "أقصر"], "correct_index": 0, "explanation": "HTML الدلالي يعني استخدام وسوم بتدل على معنى الجزء زي header وnav وmain. السرعة والتشفير والقِصر مش صفات الوسوم الدلالية، وفايدتها إمكانية الوصول وتحسين الفهرسة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-029", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية", "difficulty": "متوسط", "question": "التصميم المتجاوب (Responsive design) يعني أنّ الصفحة:", "options": ["تُترجَم تلقائيًّا", "تحمّل أسرع", "تتكيّف مع حجم الشاشة", "تعمل بلا إنترنت"], "correct_index": 2, "explanation": "التصميم المتجاوب معناه إن الصفحة بتتكيف مع حجم الشاشة. الترجمة التلقائية وسرعة التحميل والعمل بلا إنترنت حاجات ملهاش علاقة بتجاوب التصميم.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الثالث", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-3/"}, {"id": "prog-030", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-1: أنواع الوسائط وخصائصها", "difficulty": "صعب", "question": "القيد الأهمّ على المواقع الإلكترونية هو أنّ:", "options": ["محتواها قليل", "تحميلها بطيء", "المعلومة لا تصل إلا لو دخل المستخدم ودوّر", "تكلفتها عالية"], "correct_index": 2, "explanation": "أهم قيد على الموقع إن المعلومة مابتوصلش للمستخدم غير لما يدخل الموقع ويدوّر بنفسه. الوسائط التانية زي التلفزيون والسوشيال ميديا بتروح للمستخدم، وده الفرق الجوهري.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الرابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"}, {"id": "prog-031", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع", "difficulty": "صعب", "question": "الإطار السلكي (Wireframe) لا يحتوي على ألوان لأنّ:", "options": ["الطباعة أوضح", "الألوان مكلفة", "النقاش يميل لأذواق الشكل بدل مكان المعلومة", "الرسم أسرع"], "correct_index": 2, "explanation": "الـWireframe من غير ألوان عشان النقاش يفضل على مكان المعلومة وأولويتها، مش على أذواق الشكل. الطباعة والألوان والتكلفة والسرعة أسباب مش السبب الحقيقي وراء القرار.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الرابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"}, {"id": "prog-032", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع", "difficulty": "متوسط", "question": "المبدأ الذي يجمع العناصر المترابطة قريبًا من بعضها هو:", "options": ["التكرار", "المحاذاة", "التقارب", "التباين"], "correct_index": 2, "explanation": "التقارب معناه إن العناصر المترابطة تتجمع قريب من بعضها، فالمسافة نفسها بتقول إنهم مجموعة. التكرار والمحاذاة والتباين مبادئ تانية من CRAP وكل واحد ليه وظيفة مختلفة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الرابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"}, {"id": "prog-033", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية", "difficulty": "صعب", "question": "لمعرفة «ليه المستخدم اتلخبط» نستخدم تقييمًا:", "options": ["كيفيًّا", "إحصائيًّا", "آليًّا", "كمّيًّا"], "correct_index": 0, "explanation": "لمعرفة ليه المستخدم اتلخبط محتاج تقييم كيفي يسمع منه ويشوفه وهو بيستخدم. التقييم الكمي والإحصائي والآلي بيقولوا قد إيه المشكلة كبيرة، مش سببها.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الرابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"}, {"id": "prog-034", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية", "difficulty": "صعب", "question": "معدل الارتداد (Bounce rate) يقيس نسبة الزيارات التي:", "options": ["وصلت للهدف", "انتهت بعد صفحة واحدة", "تكرّرت", "جاءت من البحث"], "correct_index": 1, "explanation": "معدل الارتداد بيقيس الزيارات اللي انتهت بعد صفحة واحدة. الوصول للهدف هو معدل التحويل، والتكرار مصدر الزيارة حاجة تانية، وكلهم مؤشرات مختلفة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الرابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"}, {"id": "prog-035", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-4: عملية التحسين التكراري للمواقع", "difficulty": "متوسط", "question": "مرحلة «افحص» في PDCA تعني:", "options": ["تنفيذ التغيير", "قياس النتائج وتقييم تحقّق الهدف", "وضع الخطة", "اختيار التصميم"], "correct_index": 1, "explanation": "مرحلة افحص في PDCA هي قياس النتائج ومقارنتها بالهدف. تنفيذ التغيير هو نفّذ، ووضع الخطة هو خطّط، واختيار التصميم جزء من التنفيذ مش مرحلة قياس.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الرابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"}, {"id": "prog-036", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 7-1: أساسيات التعلم الآلي", "difficulty": "صعب", "question": "الفرق بين التصنيف والتجميع في كلمة واحدة هو:", "options": ["السرعة", "الدقّة", "الحجم", "هل الإجابات أُعطيت أم لا"], "correct_index": 3, "explanation": "الفرق الحاسم بين التصنيف والتجميع هو هل الإجابات معروفة مقدمًا. التصنيف خاضع للإشراف لأن التسميات بتتدي، والتجميع غير خاضع لأن النموذج بيلاقي التشابه بنفسه. السرعة والدقة والحجم مش الفرق.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل السابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-7/"}, {"id": "prog-037", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 7-3: نماذج اللغة الكبيرة والذكاء الاصطناعي التوليدي", "difficulty": "صعب", "question": "سبب الهلوسة في نماذج اللغة أنّ النموذج يختار الكلمة:", "options": ["الأكثر تكرارًا", "الأحدث", "الأقصر", "المعقولة إحصائيًّا لا الصحيحة يقينًا"], "correct_index": 3, "explanation": "نموذج اللغة بيختار الكلمة المعقولة إحصائيًا مش الصحيحة يقينًا، وعشان كده الهلوسة جزء من آلية عمله مش عطل خارجي. التكرار والحداثة والقِصر مش معيار الاختيار في النموذج.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل السابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-7/"}, {"id": "prog-038", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي", "difficulty": "متوسط", "question": "في أي فترة انتشر تسويق الإنترنت تجاريًا وظهر الويب، مما أدى إلى عولمة المعلومات وانتشار البريد الإلكتروني؟", "options": ["الأربعينيات – الستينيات", "السبعينيات والثمانينيات", "الألفينات", "التسعينيات"], "correct_index": 3, "explanation": "التسعينيات هي الفترة اللي اتسوّق فيها الإنترنت تجاريًا وظهر الويب وانتشر البريد الإلكتروني. الأربعينيات والستينيات فترة الحاسوب الكبير، والسبعينيات والثمانينيات الحاسب الشخصي، والألفينات الهواتف الذكية.", "source_name": "MI Academy — امتحان تجريبي على كتاب الوزارة (نموذج 1)", "source_url": "https://mi-academy.vercel.app/learn/free-exam-bac2-book-1.html"}, {"id": "prog-039", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "صعب", "question": "في المرحلة الأولى من اتصال HTTPS (الاتصال)، ماذا يرسل سيرفر الويب إلى المتصفح؟", "options": ["المفتاح المشترك مشفرًا", "المفتاح الخاص للسيرفر", "كلمة مرور المستخدم", "شهادة رقمية ومفتاحًا عامًا"], "correct_index": 3, "explanation": "في مرحلة الاتصال السيرفر بيبعت شهادة رقمية ومفتاح عام، والمتصفح بيتحقق من الشهادة عن طريق جهة إصدار موثوقة. المفتاح المشترك بيتولد بعدين، والمفتاح الخاص مابيسيبش السيرفر، وكلمة المرور مش من السيرفر.", "source_name": "MI Academy — امتحان تجريبي على كتاب الوزارة (نموذج 1)", "source_url": "https://mi-academy.vercel.app/learn/free-exam-bac2-book-1.html"}, {"id": "prog-040", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-1: أنواع الوسائط وخصائصها", "difficulty": "متوسط", "question": "أي وسيلة من الوسائط التالية تُعد ثنائية الاتجاه ويستطيع المستخدمون فيها النشر والمشاركة؟", "options": ["الراديو", "وسائل التواصل الاجتماعي (SNS)", "الجريدة", "التلفزيون"], "correct_index": 1, "explanation": "وسائل التواصل الاجتماعي ثنائية الاتجاه لأن المستخدمين بينشروا ويشاركوا فيها. الراديو والجريدة والتلفزيون وسائط أحادية الاتجاه، والمستقبل فيها مابيبعتش حاجة.", "source_name": "MI Academy — امتحان تجريبي على كتاب الوزارة (نموذج 1)", "source_url": "https://mi-academy.vercel.app/learn/free-exam-bac2-book-1.html"}, {"id": "prog-041", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 7-1: أساسيات التعلم الآلي", "difficulty": "متوسط", "question": "ما المصطلح الذي يدل على \"معلومة في بيانات التدريب تُعد مفتاحًا مفيدًا للتنبؤ\" في التصنيف؟", "options": ["الخاصية (Feature)", "التسمية (Label)", "المكافأة (Reward)", "المعامل (Parameter)"], "correct_index": 0, "explanation": "الخاصية هي المعلومة المفيدة للتنبؤ، زي كلمات البريد في تصنيف الرسائل المزعجة. التسمية هي الإجابة الصحيحة المعروفة، والمكافأة في التعلم المعزز، والمعاملات أوزان الشبكة.", "source_name": "MI Academy — امتحان تجريبي على كتاب الوزارة (نموذج 1)", "source_url": "https://mi-academy.vercel.app/learn/free-exam-bac2-book-1.html"}, {"id": "prog-042", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "امتحان", "question": "تسجيل الدخول إلى حساب بنكي بكلمة مرور + كلمة مرور لمرة واحدة (OTP). ما تركيبة العوامل؟", "options": ["بيومترية + حيازة", "معرفة + بيومترية", "معرفة + معرفة", "معرفة + حيازة"], "correct_index": 3, "explanation": "كلمة المرور عامل معرفة، والـOTP عامل حيازة لأنه بيوصل على جهاز بتملكه، فالتركيبة معرفة زائد حيازة. الاختيارات التانية بتضيف بيومترية مش موجودة أو بتعتبر الـOTP معرفة.", "source_name": "MI Academy — امتحان تجريبي على كتاب الوزارة (نموذج 1)", "source_url": "https://mi-academy.vercel.app/learn/free-exam-bac2-book-1.html"}, {"id": "prog-043", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 5-2: تنقية البيانات وتحويلها", "difficulty": "صعب", "question": "أي مما يلي يمثل تحويل نوع البيانات (Data Type Conversion)؟", "options": ["محاذاة الطول والوزن إلى مدى بين 0 و1", "توحيد \"2026/4/1\" و\"01 Apr 2026\" إلى \"2026-04-01\"", "ملء القيم المفقودة بالمتوسط", "تجميع المبيعات اليومية في إجماليات شهرية"], "correct_index": 1, "explanation": "توحيد صيغ التاريخ زي 2026/4/1 و01 Apr 2026 في صيغة واحدة هو تحويل نوع بيانات. التطبيع للمدى من صفر لواحد، والتعويض لملء المفقود، والتجميع لتلخيص البيانات.", "source_name": "MI Academy — امتحان تجريبي على كتاب الوزارة (نموذج 1)", "source_url": "https://mi-academy.vercel.app/learn/free-exam-bac2-book-1.html"}, {"id": "prog-044", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 7-2: الشبكات العصبية والتعلم العميق", "difficulty": "صعب", "question": "لماذا أحدث التعلم العميق قفزة في الذكاء الاصطناعي؟", "options": ["لأن الكمبيوتر صار يعطي أحكامًا دقيقة تمامًا في أي مشكلة", "لأن الخصائص أصبحت تُتعلم تلقائيًا من البيانات دون أن يصممها البشر واحدة واحدة", "لأن الكمبيوتر صار يفهم معنى الكلمات فهمًا كاملًا", "لأن الكمبيوتر صار يفكر بنفس آلية المخ تمامًا"], "correct_index": 1, "explanation": "قفزة التعلم العميق سببها إن الخصائص بقت بتتعلم تلقائيًا من البيانات بدل ما البشر يصمموها واحدة واحدة. الاختيارات التانية بتوعد بأحكام دقيقة تمامًا أو فهم كامل للكلام أو محاكاة المخ، وكلها مبالغات مش صحيحة.", "source_name": "MI Academy — امتحان تجريبي على كتاب الوزارة (نموذج 1)", "source_url": "https://mi-academy.vercel.app/learn/free-exam-bac2-book-1.html"}, {"id": "prog-045", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع", "difficulty": "متوسط", "question": "التصميم المتمركز حول المستخدم يبدأ من:", "options": ["المصمّم", "المنافسين", "صاحب الموقع", "المستخدم"], "correct_index": 3, "explanation": "التصميم المتمركز حول المستخدم بيبدأ من المستخدم نفسه وفهم احتياجه قبل أي قرار تصميم. المصمم والمنافسين وصاحب الموقع اعتبارات بتدخل في التصميم، لكن مش نقطة البداية.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — الفصل الرابع", "source_url": "https://elbakalorya.com/asila-ikhtiyar-bermaga-fasl-4/"}, {"id": "prog-046", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 1-4: القضايا الأخلاقية للذكاء الاصطناعي", "difficulty": "متوسط", "question": "تحديد الجهات المسؤولة عن النظام وإمكان محاسبتها هو تعريف:", "options": ["الشفافية", "العدالة", "المساءلة", "XAI"], "correct_index": 2, "explanation": "تحديد الجهات المسؤولة وإمكان محاسبتها هو تعريف المساءلة. الشفافية عن وضوح العملية، والعدالة عن عدم التمييز، وXAI عن تفسير القرار، وكلهم مفاهيم مختلفة.", "source_name": "المهندس أيمن أبو العلا — نماذج أسئلة البرمجة والذكاء الاصطناعي بكالوريا", "source_url": "https://aymanaboelela.com/news/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D8%A7%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA"}, {"id": "prog-047", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 2-1: تقنيات التشفير والمصادقة", "difficulty": "صعب", "question": "المصادقة الثنائية 2FA:", "options": ["تمنع الدخول غير المصرح منعًا مطلقًا", "تقلل احتمال الدخول غير المصرح به", "تُغني عن كلمة المرور", "للتطبيقات المصرفية فقط"], "correct_index": 1, "explanation": "المصادقة الثنائية بتقلل احتمال الدخول غير المصرح به لكن مابتمنعهوش منعًا مطلقًا. هي مش بتغني عن كلمة المرور، ومش مخصصة للتطبيقات المصرفية بس.", "source_name": "المهندس أيمن أبو العلا — نماذج أسئلة البرمجة والذكاء الاصطناعي بكالوريا", "source_url": "https://aymanaboelela.com/news/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D8%A7%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA"}, {"id": "prog-048", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 3-3: أساسيات تكنولوجيا الواجهة الأمامية", "difficulty": "امتحان", "question": "أي مما يلي غير صحيح؟", "options": ["يمكن أن تستخدم صفحة HTML وحده", "يجب استخدام HTML و CSS و JavaScript معًا في كل صفحة", "CSS يحدد المظهر", "JavaScript يضيف التفاعلية"], "correct_index": 1, "explanation": "العبارة الغلط هي إن HTML وCSS وJavaScript لازم يتستخدموا مع بعض في كل صفحة، لأن صفحة HTML بسيطة ممكن تشتغل لوحدها. باقي العبارات صح: HTML لوحده ممكن، CSS للمظهر، JavaScript للتفاعلية.", "source_name": "المهندس أيمن أبو العلا — نماذج أسئلة البرمجة والذكاء الاصطناعي بكالوريا", "source_url": "https://aymanaboelela.com/news/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D8%A7%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA"}, {"id": "prog-049", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-3: أساليب تقييم المواقع الإلكترونية", "difficulty": "امتحان", "question": "المصطلح الذي يختلف تعريفه بين أدوات التحليلات:", "options": ["PV", "معدل الارتداد", "شخصية المستخدم", "المخطط الهيكلي"], "correct_index": 1, "explanation": "معدل الارتداد هو المصطلح اللي تعريفه بيختلف بين أدوات التحليلات. PV ومعدل التحويل والبيرسونا والـWireframe تعريفهم ثابت ومتفق عليه.", "source_name": "المهندس أيمن أبو العلا — نماذج أسئلة البرمجة والذكاء الاصطناعي بكالوريا", "source_url": "https://aymanaboelela.com/news/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D8%A7%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA"}, {"id": "prog-050", "subject": "البرمجة والذكاء الاصطناعي", "lesson": "الدرس 4-4: عملية التحسين التكراري للمواقع", "difficulty": "صعب", "question": "خطوات التفكير التصميمي الخمس:", "options": ["مسار خطي صارم", "يمكن الرجوع بين خطواتها حسب نتائج الاختبار", "لتصميم الشعارات فقط", "بديل كامل عن PDCA"], "correct_index": 1, "explanation": "خطوات التفكير التصميمي الخمس مش مسار خطي صارم، ممكن ترجع بينها حسب نتائج الاختبار. هي مش لتصميم الشعارات بس ومش بديل كامل عن PDCA.", "source_name": "المهندس أيمن أبو العلا — نماذج أسئلة البرمجة والذكاء الاصطناعي بكالوريا", "source_url": "https://aymanaboelela.com/news/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D8%A7%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA"}, {"id": "ar-001", "subject": "اللغة العربية", "lesson": "الوحدة الأولى — الدرس الأول: العلم بين القانون والضمير", "difficulty": "صعب", "question": "الفكرة الرئيسة لنص «العلم بين القانون والضمير» هي أن:", "options": ["العلم خطر بطبيعته", "قيمة العلم تتحدد بمدى خضوعه لميزان الضمير والمسئولية", "القانون وحده يكفي لتنظيم التقدم العلمي", "التكنولوجيا أخطر من العلم القديم"], "correct_index": 1, "explanation": "الفكرة الرئيسة إن قيمة العلم بتتحدد بخضوعه لميزان الضمير والمسئولية، مش إن العلم خطر بطبيعته. القانون لوحده مش كفاية، والتكنولوجيا مش موضوع النص.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الأولى", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-1/"}, {"id": "ar-002", "subject": "اللغة العربية", "lesson": "الوحدة الأولى — الدرس الأول: العلم بين القانون والضمير", "difficulty": "صعب", "question": "يرى كاتب النص أن العلاقة بين القانون والضمير علاقة:", "options": ["تطابق تام", "انفصال لا صلة بينهما", "تعارض وتنافُس", "تكامُل — القانون الحد الأدنى والضمير ما هو أسمى"], "correct_index": 3, "explanation": "العلاقة تكامل: القانون هو الحد الأدنى اللي بيمنع الأذى، والضمير أسمى منه لأنه بيحكم قبل ما يوصل الأمر للقانون. مش تطابق ولا تعارض ولا انفصال.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الأولى", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-1/"}, {"id": "ar-003", "subject": "اللغة العربية", "lesson": "الوحدة الأولى — الدرس الثاني: الخلق جوهر الفضيلة — المنفلوطي", "difficulty": "متوسط", "question": "الفكرة الرئيسة لنص «الخلق جوهر الفضيلة»:", "options": ["الأخلاق التزام بالقانون فقط", "الخُلق أداء الواجب لذاته بدافع داخلي صادق", "الأخلاق خوف من العقاب", "الخُلق سلوكيات اجتماعية مقبولة"], "correct_index": 1, "explanation": "الخُلق عند المنفلوطي أداء الواجب لذاته بدافع داخلي صادق، مش خوف من عقاب ولا التزام قانوني ولا مجرد سلوك اجتماعي مقبول.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الأولى", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-1/"}, {"id": "ar-004", "subject": "اللغة العربية", "lesson": "الوحدة الأولى — الدرس الثاني: الخلق جوهر الفضيلة — المنفلوطي", "difficulty": "صعب", "question": "الصور الحية الثلاث التي ساقها الكاتب للخُلق هي:", "options": ["النور والظل والنار", "الزهرة والشوكة والثمرة", "السيف والقلم والكتاب", "الدمعة والعَرَق والصرخة"], "correct_index": 3, "explanation": "الكاتب ساق ثلاث صور حية للخُلق: الدمعة والعَرَق والصرخة. باقي الاختيارات صور من نصوص تانية مش من نص المنفلوطي.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الأولى", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-1/"}, {"id": "ar-005", "subject": "اللغة العربية", "lesson": "الوحدة الأولى — الدرس الثالث: قصيدة «العلم نور» — الرصافي", "difficulty": "صعب", "question": "في قوله «فَإِنَّ عِمادَ بَيْتِ المَجْدِ خُلْقٌ» صوَّر الشاعر:", "options": ["الخُلق عطرًا", "النفس أرضًا", "المجد بيتٍ والخُلق عمودَه", "العلم نورًا"], "correct_index": 2, "explanation": "الشاعر صوّر المجد بيتًا والخُلق عموده، فالعلم من غير خُلق بيت من غير عمود. العطر والأرض والنور صور تانية مش موجودة في البيت.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الأولى", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-1/"}, {"id": "ar-006", "subject": "اللغة العربية", "lesson": "الوحدة الثانية — الدرس الأول: التقنية وصناعة الرأي العام", "difficulty": "صعب", "question": "«المَيل النفسي إلى تصديق ما يوافق أفكارنا المسبقة ورفض ما يخالفها» — المقصود به:", "options": ["الانتقاء", "الوعي المعلوماتي", "فُقَّاعة التصفية", "التحيُّز التأكيدي"], "correct_index": 3, "explanation": "التعريف ده للتحيز التأكيدي: بنصدّق اللي يوافق أفكارنا ونرفض اللي يخالفها. الانتقاء حاجة تانية، والوعي المعلوماتي قدرة على التمييز، وفقاعة التصفية عن العزل مش عن التصديق.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثانية", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-2/"}, {"id": "ar-007", "subject": "اللغة العربية", "lesson": "الوحدة الثانية — الدرس الأول: التقنية وصناعة الرأي العام", "difficulty": "صعب", "question": "«بيئة رقمية تحيط المستخدم بآراء مشابهة لرأيه فتعزله عن الرأي الآخر» — المقصود به:", "options": ["فُقَّاعة التصفية", "الوعي الجمعي", "المصداقية", "التحيُّز التأكيدي"], "correct_index": 0, "explanation": "التعريف ده لفقاعة التصفية: بيئة رقمية بتحيط المستخدم بآراء شبه رأيه فتعزله عن الرأي الآخر. التحيّز التأكيدي ميل نفسي، مش بيئة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثانية", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-2/"}, {"id": "ar-008", "subject": "اللغة العربية", "lesson": "الوحدة الثانية — الدرس الأول: التقنية وصناعة الرأي العام", "difficulty": "صعب", "question": "موقف الكاتب من المتلقي في الفضاء الرقمي أنه:", "options": ["مسئول وحده عن كل ما يحدث", "ضحية لا حيلة له", "شريك لا ضحية", "غافل عن كل شيء"], "correct_index": 2, "explanation": "الكاتب شايف المتلقي شريك مش ضحية، لأنه بيسأله يتحقق ويراجع. مش مسئول لوحده عن كل حاجة، ومش ضحية بلا حيلة، ومش غافل عن كل شيء.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثانية", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-2/"}, {"id": "ar-009", "subject": "اللغة العربية", "lesson": "الوحدة الثانية — الدرس الثاني: بين الذوق والعقل — أحمد أمين", "difficulty": "صعب", "question": "مراحل ارتقاء الذوق في النص هي:", "options": ["الجمال الحسّي ← الإصلاح ← جمال المعاني", "الإصلاح ← الجمال الحسّي ← جمال المعاني", "الجمال الحسّي ← جمال المعاني ← الإصلاح", "جمال المعاني ← الإصلاح ← الجمال الحسّي"], "correct_index": 2, "explanation": "مراحل ارتقاء الذوق: الجمال الحسي أولًا، بعدها جمال المعاني، بعدها الإصلاح. أي ترتيب بيقدّم الإصلاح أو جمال المعاني على الحسي غلط.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثانية", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-2/"}, {"id": "ar-010", "subject": "اللغة العربية", "lesson": "الوحدة الثانية — الدرس الثالث: أثر الكلمة وحفظ اللسان — صالح بن عبد القدُّوس", "difficulty": "صعب", "question": "في قوله «إنَّ الزُّجاجةَ كَسْرُها لا يُشْعَبُ» شبَّه الشاعر:", "options": ["الكذوب بالزجاج", "الدهر بالزجاج", "اللسان بالسيف", "السِّرَّ المُفشَى بالزجاجة المكسورة التي لا تُصلَح"], "correct_index": 3, "explanation": "الشاعر شبّه السر المفشى بالزجاجة المكسورة اللي ما بتتصلحش، فالكلمة اللي خرجت ما بترجعش. الكذب والدهر واللسان مش المشبه به هنا.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثانية", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-2/"}, {"id": "ar-011", "subject": "اللغة العربية", "lesson": "الوحدة الثالثة — الدرس الأول: حقوق الإنسان بين العالمية والخصوصية", "difficulty": "متوسط", "question": "صدر «الإعلان العالمي لحقوق الإنسان» سنة:", "options": ["1979م", "1945م", "1948م", "1952م"], "correct_index": 2, "explanation": "الإعلان العالمي لحقوق الإنسان صدر سنة 1948م. باقي السنوات أرقام مش صحيحة، و1945 نهاية الحرب العالمية التانية مش تاريخ الإعلان.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثالثة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-3/"}, {"id": "ar-012", "subject": "اللغة العربية", "lesson": "الوحدة الثالثة — الدرس الأول: حقوق الإنسان بين العالمية والخصوصية", "difficulty": "صعب", "question": "الفكرة الرئيسة للنص أن تطبيق حقوق الإنسان يقوم على:", "options": ["تكامل بين العالمية والخصوصية داخل إطار من الضمانات", "انتصار الخصوصية على العالمية", "إلغاء المعايير الدولية", "انتصار العالمية على الخصوصية"], "correct_index": 0, "explanation": "الفكرة الرئيسة إن التطبيق بيقوم على تكامل العالمية والخصوصية جوّه إطار من الضمانات. مش انتصار واحدة على التانية ولا إلغاء المعايير الدولية.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثالثة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-3/"}, {"id": "ar-013", "subject": "اللغة العربية", "lesson": "الوحدة الثالثة — الدرس الثاني: الحرية الفكرية — العقاد", "difficulty": "صعب", "question": "السلسلة التي بنى بها العقاد حُجّته أن:", "options": ["العمل أصل الإرادة والإرادة أصل الفكر", "الفِكر أصل الإرادة، والإرادة أصل العمل", "الإرادة أصل الفكر والعمل معًا", "الفكر والعمل لا علاقة بينهما"], "correct_index": 1, "explanation": "العقاد بنى حجته على إن الفكر أصل الإرادة والإرادة أصل العمل، فلو قيّدت الفكر قيّدت العمل. عكس السلسلة أو دمجها غلط.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثالثة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-3/"}, {"id": "ar-014", "subject": "اللغة العربية", "lesson": "الوحدة الثالثة — الدرس الثاني: الحرية الفكرية — العقاد", "difficulty": "صعب", "question": "يميِّز العقاد حرية التفكير من الفوضى الفكرية بأن الأولى تقوم على:", "options": ["رفض كل قديم", "الهوى والتقليد", "النظر والتمحيص، والدليل هو الحاكم والحُجّة هي الفيصل", "كثرة الآراء"], "correct_index": 2, "explanation": "حرية التفكير عند العقاد قائمة على النظر والتمحيص، والدليل هو الحاكم. الفوضى هي الهوى والتقليد وكثرة الآراء بلا دليل.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثالثة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-3/"}, {"id": "ar-015", "subject": "اللغة العربية", "lesson": "الوحدة الثالثة — الدرس الثالث: قصيدة «يا أخي الإنسان» — إيليا أبو ماضي", "difficulty": "صعب", "question": "في قوله «ما أنا فَحْمةٌ ولا أنتَ فَرْقَدْ» استخدم الشاعر:", "options": ["المقابلة بين رمز الازدراء ورمز العُلوّ", "الاستعارة المكنية فقط", "الكناية عن الكرم", "التشبيه المؤكَّد"], "correct_index": 0, "explanation": "الشاعر قابل بين رمز الازدراء «الفحمة» ورمز العلو «الفرقد»، فالمقابلة هي الأداة. الاستعارة والكناية والتشبيه مش الأداة الأساسية في البيت.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الثالثة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-3/"}, {"id": "ar-016", "subject": "اللغة العربية", "lesson": "الوحدة الرابعة — الدرس الأول: المرأة وبناء الدولة الحديثة", "difficulty": "صعب", "question": "مفهوم «الدولة الحديثة» في النص لا يقتصر على البنية التحتية، بل يشمل:", "options": ["زيادة الصادرات", "زيادة عدد السكان", "بناء الإنسان وتنمية وَعْيه", "توسيع المساحة"], "correct_index": 2, "explanation": "الدولة الحديثة في النص مش بنية تحتية بس، لكن بناء الإنسان وتنمية وعيه. الصادرات وعدد السكان والمساحة أرقام مش جوهر المفهوم.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الرابعة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-4/"}, {"id": "ar-017", "subject": "اللغة العربية", "lesson": "الوحدة الرابعة — الدرس الأول: المرأة وبناء الدولة الحديثة", "difficulty": "متوسط", "question": "«تهيئة الظروف التي تجعل الفرد قادرًا على المشاركة والتأثير» — المقصود به:", "options": ["التمكين", "العَولَمة", "الأمن الفكري", "تكافؤ الفرص"], "correct_index": 0, "explanation": "التعريف ده للتمكين: تهيئة الظروف اللي تخلي الفرد قادر على المشاركة والتأثير. العولمة والأمن الفكري وتكافؤ الفرص مفاهيم تانية.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الرابعة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-4/"}, {"id": "ar-018", "subject": "اللغة العربية", "lesson": "الوحدة الرابعة — الدرس الثاني: مصر الحقيقة والمرأة المصرية — مي زيادة", "difficulty": "متوسط", "question": "طريق التقدُّم عند مي زيادة هو:", "options": ["الانتظار", "الهجرة", "التخريب والتشويش", "الهدوء والعمل والتفكير"], "correct_index": 3, "explanation": "طريق التقدم عند مي زيادة الهدوء والعمل والتفكير. الانتظار والهجرة والتخريب كلها عكس رؤيتها.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الرابعة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-4/"}, {"id": "ar-019", "subject": "اللغة العربية", "lesson": "الوحدة الرابعة — الدرس الثالث: قصيدة «أهواك يا وطني» — محمود حسن إسماعيل", "difficulty": "متوسط", "question": "يرمز «الهلال والصليب» في القصيدة إلى:", "options": ["الليل والنهار", "الوَحدة الوطنية وقَبول الآخر", "الماضي والحاضر", "الريف والمدينة"], "correct_index": 1, "explanation": "الهلال والصليب في القصيدة رمز الوحدة الوطنية وقبول الآخر. مش رموز ليل ونهار ولا ماضي وحاضر ولا ريف ومدينة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الرابعة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-4/"}, {"id": "ar-020", "subject": "اللغة العربية", "lesson": "الوحدة الرابعة — الدرس الثالث: قصيدة «أهواك يا وطني» — محمود حسن إسماعيل", "difficulty": "صعب", "question": "يرمز «الصَّخْرة» في القصيدة إلى:", "options": ["العمل والبناء", "الوَحدة الوطنية", "المِحنة والظلم", "صمود الوطن أمام الدهر"], "correct_index": 3, "explanation": "الصخرة رمز صمود الوطن أمام الدهر. العمل والبناء والوحدة والمحنة مفاهيم تانية، والرمز هنا للثبات مش للظلم.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الرابعة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-4/"}, {"id": "ar-021", "subject": "اللغة العربية", "lesson": "الوحدة الخامسة — الدرس الأول: التفاوض إستراتيجية القيادة الواعية", "difficulty": "صعب", "question": "التمييز بين «الموقف» و«المصلحة» في النص أن:", "options": ["الموقف قد يبدو متشدِّدًا والمصلحة قابلة للتقارب", "المصلحة أشدّ من الموقف", "لا علاقة بينهما", "الموقف والمصلحة شيء واحد"], "correct_index": 0, "explanation": "الموقف ممكن يبان متشدد، لكن المصلحة الحقيقية وراه قابلة للتقارب، وده اللي بيفتح التفاوض. المصلحة مش أشد من الموقف، والاتنين مش شيء واحد.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الخامسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-5/"}, {"id": "ar-022", "subject": "اللغة العربية", "lesson": "الوحدة الخامسة — الدرس الأول: التفاوض إستراتيجية القيادة الواعية", "difficulty": "صعب", "question": "عناصر تشريح الحُجّة التي يعلّمها الدرس هي:", "options": ["سؤال وجواب", "مقدمة وعرض وخاتمة", "دعوى ودليل واستنتاج", "تشبيه واستعارة وكناية"], "correct_index": 2, "explanation": "تشريح الحجة قائم على دعوى ودليل واستنتاج. السؤال والجواب أو المقدمة والعرض أو الصور البلاغية مش عناصر الحجة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الخامسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-5/"}, {"id": "ar-023", "subject": "اللغة العربية", "lesson": "الوحدة الخامسة — الدرس الثاني: القيادة أمانة وعدل", "difficulty": "صعب", "question": "صورة «يَنظِم عِقْد رعيَّته» نوعها:", "options": ["كناية", "تشبيه تمثيلي", "تشبيه بليغ", "استعارة مكنية"], "correct_index": 3, "explanation": "«ينظم عقد رعيته» استعارة مكنية: شبّه الرعية بالعقد وحذف المشبه به. مش كناية ولا تشبيه تمثيلي ولا تشبيه بليغ.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الخامسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-5/"}, {"id": "ar-024", "subject": "اللغة العربية", "lesson": "الوحدة الخامسة — الدرس الثالث: «دعوة إلى السلام» — زهير بن أبي سلمى", "difficulty": "صعب", "question": "صاغ زهير هذه الأبيات في سياق إطفاء حرب:", "options": ["ذي قار", "البسوس", "داحس والغبراء", "الفِجار"], "correct_index": 2, "explanation": "زهير قال الأبيات في سياق إطفاء حرب داحس والغبراء. ذي قار والبسوس والفجار حروب تانية مختلفة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الخامسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-5/"}, {"id": "ar-025", "subject": "اللغة العربية", "lesson": "الوحدة الخامسة — الدرس الثالث: «دعوة إلى السلام» — زهير بن أبي سلمى", "difficulty": "صعب", "question": "رسالة القصيدة أن السلام العادل يتطلَّب:", "options": ["الغَلَبة العسكرية", "التضحية بالمال والموقف لحقن الدماء", "الانتظار حتى تنتهي الحرب", "تدخُّل طرف أجنبي"], "correct_index": 1, "explanation": "رسالة القصيدة إن السلام العادل بيتطلب تضحية بالمال والموقف لحقن الدماء. الغلبة العسكرية والانتظار والتدخل الأجنبي كلها عكس الرسالة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة الخامسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-5/"}, {"id": "ar-026", "subject": "اللغة العربية", "lesson": "الوحدة السادسة — الدرس الأول: المثقف في العصر الرقمي", "difficulty": "امتحان", "question": "عبارة «القيمة الحقيقية تُقاس بمدى الالتزام بالنزاهة» تُصنَّف بأنها:", "options": ["استنتاج منطقي", "دعوى مدعومة بدليل", "دعوى بلا دليل مستقلّ — حُكم قيمي لا يُبرهَن بالقياس", "دليل تجريبي"], "correct_index": 2, "explanation": "العبارة دعوى قيمية بلا دليل مستقل، فمينفعش تتقاس بالقياس ولا تتقدم كدليل تجريبي. هي حكم على قيمة مش استنتاج من مقدمة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة السادسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-6/"}, {"id": "ar-027", "subject": "اللغة العربية", "lesson": "الوحدة السادسة — الدرس الأول: المثقف في العصر الرقمي", "difficulty": "امتحان", "question": "يسأل الكتاب عن عبارة «تشير دراسات» في نصِّه هو، والإجابة الأمينة أنها:", "options": ["ليست كافية — ينقصها اسم الباحث أو الجهة أو التاريخ", "خطأ لغوي", "لا علاقة لها بالأدلة", "كافية ودقيقة"], "correct_index": 0, "explanation": "«تشير دراسات» من غير اسم الباحث أو الجهة أو التاريخ مش دليل كافٍ. هي مش خطأ لغوي، ومش كافية، وليها علاقة مباشرة بضعف الاستدلال.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة السادسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-6/"}, {"id": "ar-028", "subject": "اللغة العربية", "lesson": "الوحدة السادسة — الدرس الثاني: الثقافة أداة لا حِلْية — زكي نجيب محمود", "difficulty": "صعب", "question": "صورة «روشتَّة الطبيب» في النص تُبرِز أن الفكرة:", "options": ["تخصّ الأطباء وحدهم", "تُحفَظ للزينة", "تُؤخَذ لتُصرَف دواءً لا لتُحفَظ", "تُكتَب ولا تُقرأ"], "correct_index": 2, "explanation": "صورة روشتة الطبيب معناها إن الفكرة تؤخذ لتُصرف دواءً في السلوك، مش تُحفظ للزينة. مش خاصة بالأطباء ولا مكتوبة بلا قراءة.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة السادسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-6/"}, {"id": "ar-029", "subject": "اللغة العربية", "lesson": "الوحدة السادسة — الدرس الثالث: «غربة وحنين» — أحمد شوقي", "difficulty": "صعب", "question": "الفارق الجوهري بين سينية البُحتري وسينية شوقي أن:", "options": ["كليهما يتأمَّل", "كليهما يحتجّ", "البُحتري يتأمَّل وشوقي يحتجّ", "البُحتري يحتجّ وشوقي يتأمَّل"], "correct_index": 2, "explanation": "سينية البحتري تأملية وسينية شوقي احتجاجية، وده الفارق الجوهري. أي اختيار بيسوّي بينهما أو يعكس الأدوار غلط.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة السادسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-6/"}, {"id": "ar-030", "subject": "اللغة العربية", "lesson": "الوحدة السادسة — الدرس الثالث: «غربة وحنين» — أحمد شوقي", "difficulty": "صعب", "question": "في مطلع القصيدة «اخْتِلافُ النَّهارِ واللَّيْلِ يُنْسِي / اذْكُرا لِيَ الصِّبا وأَيّامَ أُنْسِي» يقابل الشاعر بين:", "options": ["الليل والنهار فقط", "النسيان الذي يصنعه الزمن والذاكرة التي يستدعيها", "الصِّبا والشيخوخة", "الوطن والمنفى"], "correct_index": 1, "explanation": "المطلع بيقابل بين النسيان اللي بيصنعه تعاقب الليل والنهار، والذاكرة اللي بيستدعيها الشاعر. مش مقابلة ليل ونهار بس ولا صبا وشيخوخة ولا وطن ومنفى.", "source_name": "بنك أسئلة البكالوريا المصرية (elbakalorya.com) — عربي الوحدة السادسة", "source_url": "https://elbakalorya.com/asila-ikhtiyar-arabi-wehda-6/"}];
+  var KEY = 'lg.hard.v1';
+  var stage = document.getElementById('hq-stage');
+  var bar = document.getElementById('hq-bar');
+  var countEl = document.getElementById('hq-count');
+  var scoreEl = document.getElementById('hq-score');
+  var fillEl = document.getElementById('hq-fill');
+
+  var st = { subject: '', lesson: '', i: 0, ans: {}, list: [] };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && p.list && p.list.length) st = p; } } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function letter(i){ return ['أ','ب','ج','د'][i]; }
+  function subjects(){ var out=[]; HQ.forEach(function(q){ if(out.indexOf(q.subject)<0) out.push(q.subject); }); return out; }
+  function lessonsOf(s){ var out=[]; HQ.forEach(function(q){ if(q.subject===s && out.indexOf(q.lesson)<0) out.push(q.lesson); }); return out; }
+  function countOf(s,l){ return HQ.filter(function(q){ return q.subject===s && q.lesson===l; }).length; }
+
+  function chrome(){
+    if (!st.list.length) { bar.style.display='none'; return; }
+    bar.style.display='';
+    var done = Object.keys(st.ans).length;
+    countEl.textContent = 'سؤال ' + ar(Math.min(st.i+1, st.list.length)) + ' من ' + ar(st.list.length);
+    var right = 0; for (var k in st.ans) if (st.ans[k]) right++;
+    scoreEl.textContent = ar(right) + ' صح';
+    fillEl.style.width = Math.round((done/st.list.length)*100) + '%';
+  }
+
+  function renderSubjects(){
+    bar.style.display='none';
+    var subs = subjects();
+    if (subs.length === 1) { renderLessons(subs[0]); return; }
+    var h = '<div class="q-card"><span class="q-kind">أسئلة صعبة</span><p class="q-text">اختار المادة</p><div class="q-opts">';
+    subs.forEach(function(s,i){ h += '<button class="q-opt" type="button" data-s="'+esc(s)+'"><span class="k">'+letter(i%4)+'</span><span>'+esc(s)+'</span></button>'; });
+    h += '</div></div>';
+    stage.innerHTML = h;
+    [].forEach.call(stage.querySelectorAll('[data-s]'), function(b){ b.addEventListener('click', function(){ renderLessons(b.getAttribute('data-s')); }); });
+  }
+
+  function renderLessons(subject){
+    bar.style.display='none';
+    var ls = lessonsOf(subject);
+    var h = '<div class="q-card"><span class="q-kind">'+esc(subject)+'</span><p class="q-text">اختار الدرس</p><div class="q-opts">';
+    ls.forEach(function(l){ h += '<button class="q-opt" type="button" data-l="'+esc(l)+'"><span class="k">'+ar(countOf(subject,l))+'</span><span>'+esc(l)+'</span></button>'; });
+    h += '</div><div class="q-actions"><button class="btn btn-ghost btn-sm" id="hq-back">رجوع</button></div></div>';
+    stage.innerHTML = h;
+    [].forEach.call(stage.querySelectorAll('[data-l]'), function(b){ b.addEventListener('click', function(){ startLesson(subject, b.getAttribute('data-l')); }); });
+    document.getElementById('hq-back').addEventListener('click', renderSubjects);
+  }
+
+  function startLesson(subject, lesson){
+    st.subject = subject; st.lesson = lesson;
+    st.list = HQ.filter(function(q){ return q.subject===subject && q.lesson===lesson; });
+    st.i = 0; st.ans = {}; save(); renderQ(0);
+  }
+
+  function verdict(ok, q, picked){
+    var h = '<div class="q-verdict '+(ok?'ok':'no')+'"><b>'+(ok?'صح':'غلط')+'</b>';
+    if (!ok) h += '<p>الإجابة الصح: ('+letter(q.correct_index)+') '+esc(q.options[q.correct_index])+'</p>';
+    if (q.explanation) h += '<p>'+esc(q.explanation)+'</p>';
+    h += '</div>';
+    if (q.source_name) {
+      var src = esc(q.source_name);
+      h += '<p class="q-src">المصدر: ' + (q.source_url ? '<a href="'+esc(q.source_url)+'" rel="noopener" target="_blank">'+src+'</a>' : src) + '</p>';
+    }
+    return h;
+  }
+
+  function renderQ(i){
+    if (i >= st.list.length) { renderEnd(); return; }
+    st.i = i; save(); chrome();
+    var q = st.list[i];
+    var prev = st.ans[i];
+    var h = '<div class="q-card"><span class="q-kind">'+esc(q.difficulty||'')+' · '+esc(q.lesson)+'</span>'
+      + '<p class="q-text">'+esc(q.question)+'</p><div id="hq-body"><div class="q-opts">';
+    q.options.forEach(function(o,idx){
+      h += '<button class="q-opt" type="button" data-o="'+idx+'"><span class="k">'+letter(idx)+'</span><span>'+esc(o)+'</span></button>';
+    });
+    h += '</div></div><div id="hq-verdict"></div><div class="q-actions" id="hq-actions"></div></div>';
+    stage.innerHTML = h;
+    var opts = stage.querySelectorAll('[data-o]');
+    var vEl = document.getElementById('hq-verdict');
+    var aEl = document.getElementById('hq-actions');
+
+    function paint(){
+      var a = st.ans[i]; if (!a) return;
+      [].forEach.call(opts, function(b, idx){
+        b.disabled = true;
+        if (idx === q.correct_index) b.classList.add('right');
+        else if (idx === a.picked) b.classList.add('wrong');
+        else b.classList.add('dim');
+      });
+    }
+    function nextBtn(){
+      aEl.innerHTML = '';
+      var b = document.createElement('button');
+      b.className = 'btn btn-gold';
+      b.textContent = (i+1 < st.list.length) ? 'السؤال اللي بعده' : 'شوف النتيجة';
+      b.addEventListener('click', function(){ renderQ(i+1); });
+      aEl.appendChild(b);
+      var back = document.createElement('button');
+      back.className = 'btn btn-ghost btn-sm';
+      back.textContent = 'الدرس كله';
+      back.addEventListener('click', function(){ renderLessons(st.subject); });
+      aEl.appendChild(back);
+    }
+
+    [].forEach.call(opts, function(b){
+      b.addEventListener('click', function(){
+        if (st.ans[i]) return;
+        var idx = Number(b.getAttribute('data-o'));
+        var ok = idx === q.correct_index;
+        st.ans[i] = { picked: idx, right: ok }; save(); chrome();
+        paint();
+        vEl.innerHTML = verdict(ok, q, idx);
+        nextBtn();
+      });
+    });
+
+    if (prev) { paint(); vEl.innerHTML = verdict(prev.right, q, prev.picked); nextBtn(); }
+  }
+
+  function renderEnd(){
+    var total = st.list.length;
+    var right = 0, wrongLessons = {};
+    for (var k in st.ans) { if (st.ans[k]) right++; else { var q = st.list[+k]; if (q) wrongLessons[q.lesson] = (wrongLessons[q.lesson]||0)+1; } }
+    var pct = Math.round((right/total)*100);
+    var tops = Object.keys(wrongLessons).sort(function(a,b){ return wrongLessons[b]-wrongLessons[a]; }).slice(0,3);
+    var h = '<div class="q-end"><div class="of">النتيجة</div><div class="big">'+ar(right)+'</div>'
+      + '<div class="of">من '+ar(total)+' سؤال · '+ar(pct)+'٪</div>'
+      + '<h2>'+(pct>=80?'تمام':pct>=50?'نص الطريق':'محتاج تراجع')+'</h2>';
+    if (tops.length) {
+      h += '<p style="margin-top:14px;font-weight:700;color:#0e4f4a">راجع الدروس دي</p><ul class="q-rev">'
+        + tops.map(function(l){ return '<li><span>'+esc(l)+'</span><a href="../../programming/review/">المراجعة</a></li>'; }).join('')
+        + '</ul>';
+    } else {
+      h += '<p>مفيش ولا غلطة. جرّب درس تاني.</p>';
+    }
+    h += '<div class="q-actions" style="justify-content:center"><button class="btn btn-primary" id="hq-again">درس تاني</button>'
+      + '<a class="q-lnk" href="../../programming/practice/">تدريب الوحدة ٣</a></div></div>';
+    stage.innerHTML = h;
+    bar.style.display='';
+    countEl.textContent = 'خلصت ' + ar(total) + ' سؤال';
+    scoreEl.textContent = ar(right) + ' صح';
+    fillEl.style.width = '100%';
+    document.getElementById('hq-again').addEventListener('click', function(){ st.list = []; st.ans = {}; save(); renderSubjects(); });
+  }
+
+  if (st.list && st.list.length) { renderQ(Math.min(st.i, st.list.length-1)); } else { renderSubjects(); }
+})();
+
+</script>
+</body>
+</html>
