@@ -175,10 +175,11 @@ async function onCallback(cq) {
     if (!s || !s.planText) return send(chatId, 'ابدأ بحث جديد الأول.');
     try {
       const html = research.exportDoc({ subject: s.subject, title: s.title || s.question, question: s.question, planText: s.planText, sources: s.sources });
+      const htmlPrint = research.exportDoc({ subject: s.subject, title: s.title || s.question, question: s.question, planText: s.planText, sources: s.sources , shortSources: true });
       const pdfmod = require('./pdf');
       if (pdfmod.available()) {
         try {
-          const buf = await pdfmod.htmlToPdf(html);
+          const buf = await pdfmod.htmlToPdf(htmlPrint);
           await sendPdf(chatId, 'research.pdf', buf, 'ملف البحث PDF: غلاف + فهرس + أقسام ومصادرها + أسئلة المناقشة.');
           console.log('[tg2] pdf chat=%s bytes=%d', chatId, buf.length);
           return;
