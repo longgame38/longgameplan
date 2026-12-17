@@ -502,6 +502,7 @@ async function onCallback(cq) {
 
 /* ------------------------------ messages ------------------------------ */
 async function askAndReply(chatId, text) {
+  const t0 = Date.now();
   const history = histories.get(chatId) || [];
   const now = Date.now();
   const prev = lastAsk.get(chatId) || 0;
@@ -512,50 +513,61 @@ async function askAndReply(chatId, text) {
   }
   lastAsk.set(chatId, now);
 
+  const followKb = { inline_keyboard: [
+    [{ text: '🔁 مسألة تانية', callback_data: 'again' }, { text: '📝 امتحنّي', callback_data: 'exam' }],
+    [{ text: '📚 المواد', callback_data: 'subjects' }]
+  ] };
+
   const key = normKey(text);
   const fresh = !history.length && key.length >= 8;
   if (fresh) {
     const hit = cacheGet(key);
     if (hit) {
-      console.log('[tg] cache hit chat=%s', chatId);
-      return send(chatId, hit, { reply_markup: { inline_keyboard: [
-        [{ text: '🔁 مسألة تانية', callback_data: 'again' }, { text: '📝 امتحنّي', callback_data: 'exam' }],
-        [{ text: '📚 المواد', callback_data: 'subjects' }]
-      ] } });
+      console.log('[tg] cache hit chat=%s ms=%d', chatId, Date.now() - t0);
+      return send(chatId, hit, { reply_markup: followKb });
     }
   }
 
-  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
-  let thinkingId = null;
-  const thinkTimer = setTimeout(() => {
-    api('sendMessage', { chat_id: chatId, text: '⏳ بفكر…', parse_mode: 'HTML' })
-      .then((r) => { thinkingId = r && r.result && r.result.message_id; })
-      .catch(() => {});
-  }, 2000);
-  const clearThinking = async () => {
-    clearTimeout(thinkTimer);
-    if (thinkingId) await api('deleteMessage', { chat_id: chatId, message_id: thinkingId }).catch(() => {});
+  api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
+  // say it right away, then turn the same message into the answer: one
+  // fewer round trip, and the student sees life immediately
+  let thinkId = null;
+  try {
+    const r = await api('sendMessage', { chat_id: chatId, text: '⏳ بفكر…', parse_mode: 'HTML' });
+    thinkId = r && r.result && r.result.message_id;
+  } catch (e) {}
+
+  const replaceThinking = async (body, kb) => {
+    const bits = chunks(body);
+    let edited = false;
+    if (thinkId && bits.length) {
+      try {
+        await api('editMessageText', {
+          chat_id: chatId, message_id: thinkId, text: bits[0], parse_mode: 'HTML',
+          disable_web_page_preview: true, reply_markup: kb
+        });
+        edited = true;
+      } catch (e) {}
+      for (let i = 1; i < bits.length; i++) {
+        await api('sendMessage', { chat_id: chatId, text: bits[i], parse_mode: 'HTML', disable_web_page_preview: true });
+      }
+    }
+    if (!edited) await send(chatId, body, { reply_markup: kb });
   };
+
   let data;
   try {
     data = await queued(() => solveWithFallback({ image: '', text, history: history.slice(-8) }));
   } catch (e) {
-    await clearThinking();
-    console.error('[tg] solver failed chat=%s inflight=%d waiting=%d %s', chatId, inflight, waiters.length, String((e && e.message) || e).slice(0, 300));
-    return send(chatId, errorText(e), { reply_markup: MAIN_KB });
+    console.error('[tg] solver failed chat=%s ms=%d inflight=%d waiting=%d %s', chatId, Date.now() - t0, inflight, waiters.length, String((e && e.message) || e).slice(0, 300));
+    return replaceThinking(errorText(e), MAIN_KB);
   }
-  await clearThinking();
   const body = shapeAnswer(data);
-  if (!body) return send(chatId, 'مقدرتش أطلع إجابة واضحة. جرّب تصيغ السؤال تاني.', { reply_markup: MAIN_KB });
-  console.log('[tg] answered chat=%s chars=%d provider=%s inflight=%d waiting=%d', chatId, body.length, data.provider || '?', inflight, waiters.length);
+  if (!body) return replaceThinking('مقدرتش أطلع إجابة واضحة. جرّب تصيغ السؤال تاني.', MAIN_KB);
+  console.log('[tg] answered chat=%s ms=%d chars=%d provider=%s model=%s inflight=%d waiting=%d', chatId, Date.now() - t0, body.length, data.provider || '?', data.model || '?', inflight, waiters.length);
   if (fresh) cacheSet(key, body);
   try {
-    await send(chatId, body, {
-      reply_markup: { inline_keyboard: [
-        [{ text: '🔁 مسألة تانية', callback_data: 'again' }, { text: '📝 امتحنّي', callback_data: 'exam' }],
-        [{ text: '📚 المواد', callback_data: 'subjects' }]
-      ] }
-    });
+    await replaceThinking(body, followKb);
   } catch (e) {
     console.error('[tg] send failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
     throw e;
