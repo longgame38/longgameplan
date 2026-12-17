@@ -859,6 +859,27 @@ function register(app) {
     if (!BOT_SECRET || got !== BOT_SECRET) return res.status(401).json({ error: 'unauthorised' });
     const chat = String((req.query && req.query.chat) || '');
     if (!CHANNEL_ID) return res.json({ gate: false, channel: null, chat: chat });
+    if (chat === 'diag') {
+      const out = { channel: CHANNEL_ID };
+      try {
+        const me = await api('getMe', {});
+        out.botId = me.result && me.result.id;
+        out.botUsername = me.result && me.result.username;
+        try {
+          const m = await api('getChatMember', { chat_id: CHANNEL_ID, user_id: out.botId });
+          out.botStatus = (m.result && m.result.status) || '?';
+        } catch (e) { out.botStatus = 'error: ' + String((e && e.message) || '').slice(0, 90); }
+      } catch (e) { out.botError = String((e && e.message) || '').slice(0, 90); }
+      try {
+        const c = await api('getChat', { chat_id: CHANNEL_ID });
+        out.chatType = c.result && c.result.type;
+        out.title = c.result && c.result.title;
+        out.username = c.result && c.result.username;
+        out.members = c.result && c.result.member_count;
+      } catch (e) { out.chatError = String((e && e.message) || '').slice(0, 90); }
+      console.log('[tg] gate diag %s', JSON.stringify(out));
+      return res.json(out);
+    }
     try {
       const r = await api('getChatMember', { chat_id: CHANNEL_ID, user_id: chat });
       const st = (r && r.result && r.result.status) || '?';
