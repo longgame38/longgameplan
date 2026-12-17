@@ -14,6 +14,40 @@ const SITE = (process.env.PUBLIC_URL || 'https://longgameplan-solver.onrender.co
 const HOOK_SECRET = crypto.createHash('sha256').update('tg:' + BOT_SECRET).digest('hex').slice(0, 32);
 const HOOK_PATH = '/api/bot/tg/' + HOOK_SECRET;
 
+// Subscription gate: off until CHANNEL_ID is set in the env.
+const CHANNEL_ID = (process.env.CHANNEL_ID || '').trim();
+const CHANNEL_URL = (process.env.CHANNEL_URL || '').trim() ||
+  (CHANNEL_ID.startsWith('@') ? 'https://t.me/' + CHANNEL_ID.slice(1) : '');
+const GATE_TTL = 3 * 60 * 1000;          // cache the membership answer per chat
+const gateCache = new Map();             // chatId -> {ok, t}
+
+async function isSubscriber(chatId) {
+  if (!CHANNEL_ID) return true;
+  const now = Date.now();
+  const c = gateCache.get(chatId);
+  if (c && now - c.t < GATE_TTL) return c.ok;
+  let ok = false;
+  try {
+    const r = await api('getChatMember', { chat_id: CHANNEL_ID, user_id: chatId });
+    const st = r && r.result && r.result.status;
+    ok = st === 'member' || st === 'administrator' || st === 'creator';
+  } catch (e) {
+    console.error('[tg] getChatMember failed', String((e && e.message) || e).slice(0, 160));
+    ok = false;
+  }
+  gateCache.set(chatId, { ok, t: now });
+  return ok;
+}
+
+function gateKb() {
+  const rows = [];
+  if (CHANNEL_URL) rows.push([{ text: '📣 اشترك في القناة', url: CHANNEL_URL }]);
+  rows.push([{ text: '✅ اشتركت، جرّب تاني', callback_data: 'regate' }]);
+  return { inline_keyboard: rows };
+}
+
+const GATE_TEXT = '<b>اشترك الأول</b>\nالبوت ده لطلبة القناة. اشترك في القناة وبعدها ارجع كمل معايا.';
+
 const BTN_ASK = 'اسأل مسألة';
 const BTN_EXAM = 'امتحنّي';
 const BTN_SUBJECTS = 'المواد';
@@ -255,6 +289,12 @@ async function onCallback(cq) {
   if (!chatId) return;
 
   if (parts[0] === 'pr') return startPractice(chatId, msgId);
+  if (parts[0] === 'regate') {
+    gateCache.delete(chatId);
+    const ok = await isSubscriber(chatId);
+    if (!ok) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'لسه مش شايفك في القناة', show_alert: true }).catch(() => {});
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, text: 'تمام ✅\nاختار:', parse_mode: 'HTML', reply_markup: menuKb() });
+  }
   if (parts[0] === 'menu') {
     return api('editMessageText', { chat_id: chatId, message_id: msgId, text: 'اختار:', parse_mode: 'HTML', reply_markup: menuKb() });
   }
@@ -487,11 +527,26 @@ function register(app) {
     if (got !== HOOK_SECRET) return res.status(401).end();
     res.status(200).json({ ok: true });               // ack fast; Telegram retries on anything else
     const upd = req.body || {};
-    setImmediate(() => {
-      const job = upd.callback_query ? onCallback(upd.callback_query)
-        : upd.message ? onMessage(upd.message)
-        : Promise.resolve();
-      job.catch((e) => console.error('[tg] handler', String((e && e.message) || e).slice(0, 300)));
+    setImmediate(async () => {
+      try {
+        const from = (upd.message && upd.message.chat && upd.message.chat.id) ||
+                     (upd.callback_query && upd.callback_query.from && upd.callback_query.from.id);
+        if (from && !(await isSubscriber(from))) {
+          if (upd.callback_query) {
+            await api('answerCallbackQuery', { callback_query_id: upd.callback_query.id }).catch(() => {});
+            const mid = upd.callback_query.message && upd.callback_query.message.message_id;
+            if (mid) await api('editMessageText', { chat_id: from, message_id: mid, text: GATE_TEXT, parse_mode: 'HTML', reply_markup: gateKb() }).catch(() => {});
+          } else {
+            await send(from, GATE_TEXT, { reply_markup: gateKb() });
+          }
+          console.log('[tg] gate blocked chat=%s', from);
+          return;
+        }
+        if (upd.callback_query) return await onCallback(upd.callback_query);
+        if (upd.message) return await onMessage(upd.message);
+      } catch (e) {
+        console.error('[tg] handler', String((e && e.message) || e).slice(0, 300));
+      }
     });
   });
 
@@ -531,6 +586,7 @@ function register(app) {
   }
   setTimeout(() => setHook(1), 1500);
   console.log('[tg] bot channel registered at /api/bot/tg/<secret>');
+  console.log('[tg] subscription gate: %s', CHANNEL_ID ? ('on for ' + CHANNEL_ID) : 'off (CHANNEL_ID not set)');
 }
 
 module.exports = { register, HOOK_PATH };
