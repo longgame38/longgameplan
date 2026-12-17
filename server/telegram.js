@@ -111,12 +111,16 @@ const practice = new Map();    // chatId -> {i, ans:{}}
    One student can't flood the provider, and a crowd can't take the
    service down: per-user gap, a small queue, a cache, and clear words
    instead of silence when a provider answers 429. */
-const ASK_GAP = 45 * 1000;      // one AI question per chat per 45s
+const ASK_GAP = 10 * 1000;      // a short breath between questions, feels natural
+const ASK_PER_MIN = 12;         // per student: a real cap, not a nudge
+const GLOBAL_PER_MIN = 60;      // the whole service: beyond this we say "busy"
 const MAX_INFLIGHT = 3;         // solver calls running at the same time
 const MAX_QUEUE = 25;           // waiting students before we say "busy"
 const CACHE_TTL = 6 * 3600e3;   // same question answered within 6h: reuse
 const CACHE_MAX = 600;
 const lastAsk = new Map();      // chatId -> ts of last AI question
+const minuteHits = new Map();   // chatId -> {t, n} questions in the current minute
+const globalHits = { t: 0, n: 0 };
 const askCache = new Map();     // normalised question -> {body, t}
 const waiters = [];
 let inflight = 0;
@@ -508,9 +512,23 @@ async function askAndReply(chatId, text) {
   const prev = lastAsk.get(chatId) || 0;
   if (now - prev < ASK_GAP) {
     const wait = Math.ceil((ASK_GAP - (now - prev)) / 1000);
-    console.log('[tg] rate limited chat=%s wait=%ds', chatId, wait);
-    return send(chatId, '⏳ استنى شوية — سؤال كل ' + plan.AR(45) + ' ثانية. جرّب تاني بعد ' + plan.AR(wait) + ' ثانية.', { reply_markup: MAIN_KB });
+    console.log('[tg] rate limited chat=%s gap wait=%ds', chatId, wait);
+    return send(chatId, '⏳ لحظة واحدة… جرّب تاني بعد ' + plan.AR(wait) + ' ثانية.', { reply_markup: MAIN_KB });
   }
+  const mh = minuteHits.get(chatId);
+  const m = (!mh || now - mh.t > 60e3) ? { t: now, n: 0 } : mh;
+  if (m.n >= ASK_PER_MIN) {
+    const wait = Math.max(1, Math.ceil((60e3 - (now - m.t)) / 1000));
+    console.log('[tg] rate limited chat=%s perMinute=%d', chatId, m.n);
+    return send(chatId, '⏳ أسئلة كتير في دقيقة واحدة. استنى ' + plan.AR(wait) + ' ثانية وأنا معاك.', { reply_markup: MAIN_KB });
+  }
+  if (now - globalHits.t > 60e3) { globalHits.t = now; globalHits.n = 0; }
+  if (globalHits.n >= GLOBAL_PER_MIN) {
+    console.log('[tg] busy global n=%d', globalHits.n);
+    return send(chatId, 'الخدمة مزحومة دلوقتي 🙏 جرّب بعد دقيقة.', { reply_markup: MAIN_KB });
+  }
+  m.n++; minuteHits.set(chatId, m);
+  globalHits.n++;
   lastAsk.set(chatId, now);
 
   const followKb = { inline_keyboard: [
@@ -761,7 +779,7 @@ function register(app) {
   setTimeout(() => setHook(1), 1500);
   console.log('[tg] bot channel registered at /api/bot/tg/<secret>');
   console.log('[tg] subscription gate: %s', CHANNEL_ID ? ('on for ' + CHANNEL_ID) : 'off (CHANNEL_ID not set)');
-  console.log('[tg] load guard: gap=%ds inflight=%d queue=%d cache=%d', Math.round(ASK_GAP / 1000), MAX_INFLIGHT, MAX_QUEUE, CACHE_MAX);
+  console.log('[tg] load guard: gap=%ds perMinute=%d globalPerMinute=%d inflight=%d queue=%d cache=%d', Math.round(ASK_GAP / 1000), ASK_PER_MIN, GLOBAL_PER_MIN, MAX_INFLIGHT, MAX_QUEUE, CACHE_MAX);
 }
 
 module.exports = { register, HOOK_PATH };
