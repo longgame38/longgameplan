@@ -327,7 +327,8 @@ app.use(function (req, res, next) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
   let rel = req.path;
   try { rel = decodeURIComponent(rel); } catch (e) { return next(); }
-  if (rel === '/') rel = '/index.html';
+  if (rel.endsWith('/')) rel += 'index.html';          // /programming/ -> /programming/index.html
+  if (!/\.[a-z0-9]+$/i.test(rel)) rel += '.html';       // /welcome -> /welcome.html
   if (!/\.html$/.test(rel)) return next();
   if (rel === '/admin.html') return next();          // the admin screen stays as it is
   const file = path.join(ROOT, rel);
