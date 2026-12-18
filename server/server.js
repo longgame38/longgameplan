@@ -87,6 +87,7 @@ app.use(async (req, res, next) => {
   if (req.path === '/welcome' || req.path === '/api/login' || req.path === '/api/logout') return next();
   if (req.path === '/favicon.ico') return next();
   if (req.path === '/api/uv') return next();   // unique-visitor ping, no data inside
+  if (req.path === '/api/plan' || req.path === '/api/plan/done') return next();   // the plan needs no account
 
   const s = A.sessionOf(req);
   if (s) {
@@ -520,6 +521,54 @@ async function pvFlush() {
 }
 setInterval(pvFlush, 15e3).unref();
 
+/* ---------------- the plan: one source, two screens ----------------
+   The bot and the site read and write the same rows, so a session ticked on
+   either side shows up on the other. The browser is tied to a chat by the short
+   code the bot hands out. */
+app.get('/api/plan', async function (req, res) {
+  try {
+    const plan = require('./schedule');
+    const k = String((req.query && req.query.k) || '').slice(0, 24);
+    if (!k) return res.json({ ok: false, need: 'code' });
+    const chatId = await plan.chatForToken(k);
+    if (!chatId) return res.json({ ok: false, need: 'code' });
+    const done = await plan.doneSet(chatId);
+    const mask = await plan.getMask('sch:tg:' + chatId);
+    res.json({ ok: true, days: plan.dayJson(), done: Array.from(done), dayMask: mask });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: 'plan', message: String((e && e.message) || e).slice(0, 120) });
+  }
+});
+
+/* mint a plan link for a chat, so the site side can be checked without the bot */
+app.get('/api/bot/planlink', async function (req, res) {
+  if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
+  try {
+    const plan = require('./schedule');
+    const chat = String((req.query && req.query.chat) || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
+    if (!chat) return res.status(400).json({ error: 'chat' });
+    const token = await plan.saveLink(chat);
+    const base = (process.env.PUBLIC_URL || 'https://longgameplan-solver.onrender.com').replace(/\/$/, '');
+    res.json({ ok: true, chat: chat, token: token, url: base + '/?k=' + token });
+  } catch (e) {
+    res.status(500).json({ ok: false, message: String((e && e.message) || e).slice(0, 120) });
+  }
+});
+
+app.post('/api/plan/done', async function (req, res) {
+  try {
+    const plan = require('./schedule');
+    const b = req.body || {};
+    const k = String(b.k || '').slice(0, 24);
+    const chatId = await plan.chatForToken(k);
+    if (!chatId) return res.status(401).json({ ok: false, need: 'code' });
+    const ok = await plan.setSession(chatId, b.id, !!b.done);
+    res.json({ ok: ok, id: String(b.id || ''), done: !!b.done });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: 'plan', message: String((e && e.message) || e).slice(0, 120) });
+  }
+});
+
 /* ---------------- unique visitors ----------------
    The browser keeps one random id in localStorage and pings us once per page.
    We store one row per id per page per Cairo day (identity='uv:<page>:<id>'),
@@ -561,6 +610,7 @@ async function uvFlush() {
 }
 setInterval(uvFlush, 20e3).unref();
 
+const PLAN_SCRIPT = '<script src="/plan-sync.js" defer></script>';
 const UV_SCRIPT = '<script>(function(){try{var k="lg_vid",id=localStorage.getItem(k);'
   + 'if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10));'
   + 'localStorage.setItem(k,id);}'
@@ -641,7 +691,7 @@ app.use(function (req, res, next) {
     if (err) return next();
     let hit = htmlCache.get(file);
     if (!hit || hit.src !== html) {
-      hit = { src: html, body: html.replace(/<\/body>/i, WA_LINE + UV_SCRIPT + '</body>') };
+      hit = { src: html, body: html.replace(/<\/body>/i, WA_LINE + UV_SCRIPT + PLAN_SCRIPT + '</body>') };
       htmlCache.set(file, hit);
     }
     res.set('content-type', 'text/html; charset=utf-8');
