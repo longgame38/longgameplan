@@ -123,5 +123,17 @@
       if (c && c.getAttribute('aria-checked') !== 'true') c.click();
     });
     local.forEach(function (id) { if (done.indexOf(id) < 0) post(id, true); });
+    // a day the bot marked done means all of its sessions are done here too
+    var mask = Number(j.dayMask) || 0;
+    if (mask) {
+      var days = j.days || [];
+      days.forEach(function (d, i) {
+        if (!(mask & (1 << i))) return;
+        d.sessions.forEach(function (ss) {
+          var c = byId[ss.id];
+          if (c && c.getAttribute('aria-checked') !== 'true') c.click();
+        });
+      });
+    }
   }).catch(function () {});
 })();
