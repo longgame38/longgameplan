@@ -567,6 +567,49 @@ const UV_SCRIPT = '<script>(function(){try{var k="lg_vid",id=localStorage.getIte
   + 'var u="/api/uv?p="+encodeURIComponent(location.pathname)+"&v="+encodeURIComponent(id);'
   + 'if(navigator.sendBeacon){navigator.sendBeacon(u);}else{fetch(u,{method:"POST",keepalive:true});}}catch(e){}})();</script>';
 
+/* the same numbers the admin panel shows, behind the bot secret, so the
+   counter can be checked without opening the admin link */
+async function uvSnapshot() {
+  const today = cairoDay(0);
+  const rows = [];
+  try {
+    const r = await fetch(PV_URL + '/rest/v1/' + PV_TABLE + '?identity=like.' + encodeURIComponent('uv:*') + '&select=identity,day&limit=50000', { headers: pvH() });
+    if (r.ok) { const got = await r.json(); if (Array.isArray(got)) rows.push.apply(rows, got); }
+  } catch (e) {}
+  const all = new Set();
+  const byDay = {};
+  const byPage = {};
+  const take = function (identity, day) {
+    const rest = String(identity || '').slice(3);
+    const cut = rest.lastIndexOf(':');
+    if (cut < 0) return;
+    const page = rest.slice(0, cut), id = rest.slice(cut + 1);
+    all.add(id);
+    if (!byDay[day]) byDay[day] = new Set();
+    byDay[day].add(id);
+    if (day === today) {
+      if (!byPage[page]) byPage[page] = new Set();
+      byPage[page].add(id);
+    }
+  };
+  rows.forEach(function (r) { take(r.identity, r.day); });
+  uvBuf.forEach(function (n, k) { const a = k.split('|'); take('uv:' + a[1] + ':' + a[2], a[0]); });
+  const last7 = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = cairoDay(-i);
+    last7.push({ day: d, uniques: byDay[d] ? byDay[d].size : 0 });
+  }
+  const perPageToday = Object.keys(byPage).map(function (pg) { return { page: pg, uniques: byPage[pg].size }; })
+    .sort(function (a, b) { return b.uniques - a.uniques; });
+  return { ok: true, todayDate: today, uniquesToday: byDay[today] ? byDay[today].size : 0, last7: last7, perPageToday: perPageToday, totalUnique: all.size, storedRows: rows.length, pending: uvBuf.size };
+}
+
+app.get('/api/bot/uv', async function (req, res) {
+  if (!botOK(req)) return res.status(401).json({ error: 'unauthorised' });
+  try { res.json(await uvSnapshot()); }
+  catch (e) { res.status(500).json({ error: 'store', message: String((e && e.message) || e).slice(0, 120) }); }
+});
+
 app.all('/api/uv', function (req, res) {
   try {
     const q = req.query || {};
