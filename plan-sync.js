@@ -25,8 +25,22 @@
   var todayCard = document.querySelector('.sp-day.is-today') || cs[0];
   var current = todayCard ? todayCard.getAttribute('data-day') : 'all';
 
+  function normalise(num) {
+    var v = String(num == null ? '' : num);
+    if (!v || v === 'undefined' || v === 'null' || v === 'NaN') return 'all';
+    return v;
+  }
+
+  function dayOfChip(b) {
+    var attr = b.getAttribute('data-day');
+    if (attr && attr !== 'undefined' && attr !== 'null') return attr;
+    var n = (b.querySelector('.sp-daybtn-n') || {}).textContent || '';
+    var digits = n.replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }).trim();
+    return /^\d+$/.test(digits) ? digits : 'all';
+  }
+
   function show(num) {
-    current = String(num);
+    current = normalise(num);
     cs.forEach(function (c) {
       c.style.display = (current === 'all' || c.getAttribute('data-day') === current) ? '' : 'none';
     });
@@ -66,11 +80,13 @@
     nav.addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.sp-daybtn') : null;
       if (!b) return;
-      var num = b.getAttribute('data-day');
-      if (num) setTimeout(function () { show(num); }, 0);
+      var num = dayOfChip(b);
+      setTimeout(function () { show(num); }, 0);
     }, true);
   }
   show(current);
+  // the page repaints its own picker after load; keep our view in step
+  setTimeout(function () { show(current); }, 900);
 
   /* the floating prayer bar sits over the last lines; give the page room */
   var style = document.createElement('style');
