@@ -142,4 +142,86 @@ async function markDay(identity, index) {
   return next;
 }
 
-module.exports = { load, days, todayIndex, dayText, weekText, getMask, markDay, AR };
+
+/* --------------------------- link a browser to a chat ---------------------------
+   The bot shows a link with a short code. The code is derived from the chat id and
+   the bot secret, so the same student always gets the same link, and one row in the
+   usage table maps the code back to the chat. */
+const crypto = require('crypto');
+const LINK_DAY = '2000-01-01';
+
+function tokenFor(chatId) {
+  const secret = process.env.BOT_SECRET || 'plan';
+  return crypto.createHash('sha256').update('plan:' + chatId + ':' + secret).digest('hex').slice(0, 12);
+}
+
+async function saveLink(chatId) {
+  if (!has()) return tokenFor(chatId);
+  const token = tokenFor(chatId);
+  try {
+    await fetch(URLB + '/rest/v1/' + TABLE, {
+      method: 'POST',
+      headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=minimal' }, H()),
+      body: JSON.stringify({ identity: 'link:' + token + ':' + chatId, day: LINK_DAY, n: 1 })
+    });
+  } catch (e) {}
+  return token;
+}
+
+async function chatForToken(token) {
+  const t = String(token || '').replace(/[^a-f0-9]/gi, '').slice(0, 24);
+  if (!has() || !t) return null;
+  try {
+    const r = await fetch(URLB + '/rest/v1/' + TABLE + '?identity=like.' + encodeURIComponent('link:' + t + ':%') + '&select=identity&limit=1', { headers: H() });
+    if (!r.ok) return null;
+    const rows = await r.json();
+    if (!rows.length) return null;
+    const id = String(rows[0].identity || '');
+    return id.slice(('link:' + t + ':').length) || null;
+  } catch (e) { return null; }
+}
+
+/* one row per finished session: 'schs:tg:<chat>:<sessionId>' */
+async function doneSet(chatId) {
+  if (!has()) return new Set();
+  try {
+    const r = await fetch(URLB + '/rest/v1/' + TABLE + '?identity=like.' + encodeURIComponent('schs:tg:' + chatId + ':%') + '&select=identity&limit=2000', { headers: H() });
+    if (!r.ok) return new Set();
+    const rows = await r.json();
+    const prefix = 'schs:tg:' + chatId + ':';
+    return new Set(rows.map(function (x) { return String(x.identity || '').slice(prefix.length); }));
+  } catch (e) { return new Set(); }
+}
+
+async function setSession(chatId, sessionId, done) {
+  if (!has()) return false;
+  const id = String(sessionId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20);
+  if (!id) return false;
+  const identity = 'schs:tg:' + chatId + ':' + id;
+  try {
+    if (done) {
+      const r = await fetch(URLB + '/rest/v1/' + TABLE, {
+        method: 'POST',
+        headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=minimal' }, H()),
+        body: JSON.stringify({ identity: identity, day: LINK_DAY, n: 1 })
+      });
+      return r.ok;
+    }
+    const r = await fetch(URLB + '/rest/v1/' + TABLE + '?identity=eq.' + encodeURIComponent(identity) + '&day=eq.' + LINK_DAY, {
+      method: 'DELETE', headers: H()
+    });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+/* the plan as plain data for the page */
+function dayJson() {
+  return days().map(function (d) {
+    return {
+      day: d.day, name: d.name, date: d.date,
+      sessions: d.sessions.map(function (s) { return { id: s.id, subject: s.subject, title: s.title, min: s.min }; })
+    };
+  });
+}
+
+module.exports = { load, days, todayIndex, dayText, weekText, getMask, markDay, AR, tokenFor, saveLink, chatForToken, doneSet, setSession, dayJson };
