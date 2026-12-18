@@ -86,6 +86,7 @@ app.use(async (req, res, next) => {
   if (req.path.startsWith('/api/bot/')) return next();   // bot channel: shared secret, checked in its own handler
   if (req.path === '/welcome' || req.path === '/api/login' || req.path === '/api/logout') return next();
   if (req.path === '/favicon.ico') return next();
+  if (req.path === '/api/uv') return next();   // unique-visitor ping, no data inside
 
   const s = A.sessionOf(req);
   if (s) {
@@ -140,7 +141,42 @@ app.get('/api/admin/views', async (req, res) => {
       const ur = await fetch(PV_URL + '/rest/v1/' + PV_TABLE + '?identity=like.' + encodeURIComponent('bot:tg:*') + '&select=identity', { headers: pvH() });
       if (ur.ok) { const urows = await ur.json(); users = Array.isArray(urows) ? urows.length : -1; }
     } catch (e) {}
-    res.json({ ok: true, today: todayTotal, todayDate: today, last7: last7, top: top, botUsers: users });
+    // unique visitors: one row per person per page per day
+    const uvRows = [];
+    const uvR = await fetch(PV_URL + '/rest/v1/' + PV_TABLE + '?identity=like.' + encodeURIComponent('uv:*') + '&select=identity,day&limit=50000', { headers: pvH() });
+    if (uvR.ok) { const got = await uvR.json(); if (Array.isArray(got)) uvRows.push.apply(uvRows, got); }
+    const seenAll = new Set();
+    const byDayU = {};
+    const byPageU = {};
+    const take = function (identity, day) {
+      const rest = String(identity || '').slice(3);
+      const cut = rest.lastIndexOf(':');
+      if (cut < 0) return;
+      const page = rest.slice(0, cut), id = rest.slice(cut + 1);
+      seenAll.add(id);
+      if (!byDayU[day]) byDayU[day] = new Set();
+      byDayU[day].add(id);
+      if (day === today) {
+        if (!byPageU[page]) byPageU[page] = new Set();
+        byPageU[page].add(id);
+      }
+    };
+    uvRows.forEach(function (row) { take(row.identity, row.day); });
+    uvBuf.forEach(function (n, k) {
+      const a = k.split('|');
+      take('uv:' + a[1] + ':' + a[2], a[0]);
+    });
+    const uniqToday = byDayU[today] ? byDayU[today].size : 0;
+    const uniqLast7 = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = cairoDay(-i);
+      uniqLast7.push({ day: d, uniques: byDayU[d] ? byDayU[d].size : 0 });
+    }
+    const uniqTop = Object.keys(byPageU).map(function (pg) { return { page: pg, uniques: byPageU[pg].size }; })
+      .sort(function (a, b) { return b.uniques - a.uniques; }).slice(0, 8);
+    const uniqTotal = seenAll.size;
+    res.json({ ok: true, today: todayTotal, todayDate: today, last7: last7, top: top, botUsers: users,
+      uniqToday: uniqToday, uniqLast7: uniqLast7, uniqTop: uniqTop, uniqTotal: uniqTotal, uniqRows: uvRows.length });
   } catch (e) {
     res.status(500).json({ ok: false, message: String((e && e.message) || e).slice(0, 120) });
   }
@@ -484,6 +520,62 @@ async function pvFlush() {
 }
 setInterval(pvFlush, 15e3).unref();
 
+/* ---------------- unique visitors ----------------
+   The browser keeps one random id in localStorage and pings us once per page.
+   We store one row per id per page per Cairo day (identity='uv:<page>:<id>'),
+   so counting distinct rows is counting people. No IP, no personal data. */
+const uvSeen = new Set();          // 'day|page|id' already counted
+const uvBuf = new Map();           // 'day|page|id' -> 1, waiting to be written
+function uvCount(page, id) {
+  if (!pvReady()) return;
+  const vid = String(id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  if (!vid) return;
+  const k = cairoDay(0) + '|' + pvPage(page) + '|' + vid;
+  if (uvSeen.has(k)) return;
+  if (uvSeen.size > 60000) uvSeen.clear();
+  uvSeen.add(k);
+  uvBuf.set(k, 1);
+}
+async function uvFlush() {
+  if (!pvReady() || !uvBuf.size) return;
+  const keys = Array.from(uvBuf.keys()).slice(0, 200);
+  const rows = keys.map(function (k) {
+    const a = k.split('|');
+    return { identity: 'uv:' + a[1] + ':' + a[2], day: a[0], n: 1 };
+  });
+  try {
+    const w = await fetch(PV_URL + '/rest/v1/' + PV_TABLE, {
+      method: 'POST',
+      headers: Object.assign({ prefer: 'resolution=merge-duplicates,return=minimal' }, pvH()),
+      body: JSON.stringify(rows)
+    });
+    if (w.ok) {
+      keys.forEach(function (k) { uvBuf.delete(k); });
+      console.log('[uv] flushed %d new visitors', rows.length);
+    } else {
+      console.log('[uv] flush status %s', w.status);
+    }
+  } catch (e) {
+    console.log('[uv] flush failed %s', String((e && e.message) || e).slice(0, 120));
+  }
+}
+setInterval(uvFlush, 20e3).unref();
+
+const UV_SCRIPT = '<script>(function(){try{var k="lg_vid",id=localStorage.getItem(k);'
+  + 'if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10));'
+  + 'localStorage.setItem(k,id);}'
+  + 'var u="/api/uv?p="+encodeURIComponent(location.pathname)+"&v="+encodeURIComponent(id);'
+  + 'if(navigator.sendBeacon){navigator.sendBeacon(u);}else{fetch(u,{method:"POST",keepalive:true});}}catch(e){}})();</script>';
+
+app.all('/api/uv', function (req, res) {
+  try {
+    const q = req.query || {};
+    const b = req.body || {};
+    uvCount(String(q.p || b.p || '/'), String(q.v || b.v || ''));
+  } catch (e) {}
+  res.status(204).end();
+});
+
 /* one WhatsApp line in the footer of every page, injected in one place so no
    page can miss it and no page has to be edited by hand */
 const WA_LINE = '<p class="wa-line" style="margin:22px auto 0;text-align:center;font-size:13.5px;line-height:1.9;'
@@ -506,7 +598,7 @@ app.use(function (req, res, next) {
     if (err) return next();
     let hit = htmlCache.get(file);
     if (!hit || hit.src !== html) {
-      hit = { src: html, body: html.replace(/<\/body>/i, WA_LINE + '</body>') };
+      hit = { src: html, body: html.replace(/<\/body>/i, WA_LINE + UV_SCRIPT + '</body>') };
       htmlCache.set(file, hit);
     }
     res.set('content-type', 'text/html; charset=utf-8');
