@@ -142,11 +142,15 @@
       if (c && c.getAttribute('aria-checked') !== 'true') c.click();
     });
     local.forEach(function (id) { if (done.indexOf(id) < 0) post(id, true); });
-    // a day the bot marked done means all of its sessions are done here too
+    // a day the bot marked done carries over to its sessions, but only while that
+    // day has no session marks of its own: once the student ticks sessions here,
+    // their own choice wins
     var mask = Number(j.dayMask) || 0;
     if (mask) {
       (j.days || []).forEach(function (d, i) {
         if (!(mask & (1 << i))) return;
+        var hasOwn = d.sessions.some(function (ss) { return done.indexOf(ss.id) >= 0; });
+        if (hasOwn) return;
         d.sessions.forEach(function (ss) {
           var c = byId[ss.id];
           if (c && c.getAttribute('aria-checked') !== 'true') c.click();
