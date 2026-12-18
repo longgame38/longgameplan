@@ -232,7 +232,7 @@ function splitSections(planText) {
       if (/^خطة الأقسام/.test(name)) { inPlan = true; cur = null; return; }
       if (lvl <= 2) { inPlan = false; cur = null; return; }
       if (inPlan && lvl >= 3) {
-        cur = { title: name.replace(/[:：]\s*$/, ''), need: '', questions: [], refs: [] };
+        cur = { title: name.replace(/[:：]\s*$/, ''), need: '', questions: [], refs: [], inQ: false };
         out.push(cur);
       }
       return;
@@ -240,16 +240,23 @@ function splitSections(planText) {
     if (!inPlan || !cur) return;
     const t = line.replace(/^[-•*]\s*/, '').trim();
     if (!t) return;
-    if (/^(المحتوى المطلوب|المطلوب)\s*[:：]/.test(t)) { cur.need = t.replace(/^[^:：]*[:：]\s*/, ''); return; }
-    if (/^الأسئلة|^أسئلة/.test(t)) return;
+    if (/^(المحتوى المطلوب|المطلوب)\s*[:：]/.test(t)) {
+      cur.inQ = false;
+      cur.need = t.replace(/^[^:：]*[:：]\s*/, '');
+      return;
+    }
+    if (/^(الأسئلة|أسئلة)/.test(t)) { cur.inQ = true; return; }
     if (/^(مصادره|المصادر)\s*[:：]?/.test(t)) {
+      cur.inQ = false;
       cur.refs = (t.match(/\[(\d+)\]/g) || []).map(function (x) { return Number(x.replace(/\D/g, '')); });
       return;
     }
     const q = t.match(/^(\d+)\s*[.)\-]\s*(.+)$/);
     if (q) { cur.questions.push(q[2].trim()); return; }
+    // a question can also arrive as a plain bullet under «الأسئلة»
+    if (cur.inQ && cur.questions.length < 8) { cur.questions.push(t); return; }
     if (!cur.need) cur.need = t;
-    else if (!cur.questions.length && !cur.refs.length) cur.need = (cur.need + ' ' + t).slice(0, 400);
+    else if (cur.need.length < 260 && !cur.inQ) cur.need = (cur.need + ' ' + t).slice(0, 400);
   });
   return out;
 }
