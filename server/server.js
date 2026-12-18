@@ -611,6 +611,19 @@ async function uvFlush() {
 setInterval(uvFlush, 20e3).unref();
 
 const PLAN_SCRIPT = '<script src="/plan-sync.js" defer></script>';
+/* the floating prayer bar steps out of the way while the page scrolls down and
+   comes back when the page stops (or the reader scrolls up) */
+const TSB_SCRIPT = '<style>.tsb.tsb-away{transform:translate(-50%,170%) !important;opacity:0;'
+  + 'pointer-events:none;transition:transform .28s ease,opacity .28s ease}</style>'
+  + '<script>(function(){var el=document.getElementById("tsb");if(!el)return;var last=window.scrollY||0,'
+  + 'idle=null,away=false;function show(){if(!away)return;away=false;el.classList.remove("tsb-away");}'
+  + 'function hide(){if(away)return;away=true;el.classList.add("tsb-away");}'
+  + 'function bump(){if(idle)clearTimeout(idle);idle=setTimeout(show,220);}'
+  + 'window.addEventListener("scroll",function(){var y=window.scrollY||0;var dy=y-last;last=y;'
+  + 'if(y+window.innerHeight>=document.documentElement.scrollHeight-24){show();bump();return;}'
+  + 'if(dy>6){hide();bump();}else if(dy<-6){show();bump();}else{bump();}},{passive:true});'
+  + 'el.addEventListener("focusin",show);el.addEventListener("pointerdown",show);'
+  + 'window.addEventListener("resize",show);})();</script>';
 const UV_SCRIPT = '<script>(function(){try{var k="lg_vid",id=localStorage.getItem(k);'
   + 'if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10));'
   + 'localStorage.setItem(k,id);}'
@@ -691,7 +704,7 @@ app.use(function (req, res, next) {
     if (err) return next();
     let hit = htmlCache.get(file);
     if (!hit || hit.src !== html) {
-      hit = { src: html, body: html.replace(/<\/body>/i, WA_LINE + UV_SCRIPT + PLAN_SCRIPT + '</body>') };
+      hit = { src: html, body: html.replace(/<\/body>/i, WA_LINE + UV_SCRIPT + PLAN_SCRIPT + TSB_SCRIPT + '</body>') };
       htmlCache.set(file, hit);
     }
     res.set('content-type', 'text/html; charset=utf-8');
