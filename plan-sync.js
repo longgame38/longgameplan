@@ -1,6 +1,9 @@
 /* The plan on the site: one day at a time, and every tick saved to the same place
    the bot uses. The bot hands out a link with a short code (?k=...); the code ties
-   this browser to that chat, so a session ticked here shows up in the bot and back. */
+   this browser to that chat, so a session ticked here shows up in the bot and back.
+
+   It drives the page's own day picker (nav.sp-daypick) instead of adding a second
+   strip, and keeps the floating prayer bar from covering the last line. */
 (function () {
   'use strict';
   var KEY = 'lg_plan_k';
@@ -16,59 +19,58 @@
   function checks() { return [].slice.call(document.querySelectorAll('.sp-check')); }
   if (!cards().length) return;   // only the page that has the plan
 
-  /* ---------- day by day ---------- */
-  var bar = document.createElement('div');
-  bar.className = 'plan-bar';
-  bar.innerHTML = '<div class="plan-bar-t"><b>الجدول يوم بيوم</b><span class="plan-bar-n"></span></div>'
-    + '<div class="plan-bar-b"></div>';
-  var strip = bar.querySelector('.plan-bar-b');
+  /* ---------- one day at a time, driven by the page's own picker ---------- */
   var cs = cards();
+  var nav = document.querySelector('.sp-daypick');
   var todayCard = document.querySelector('.sp-day.is-today') || cs[0];
+  var current = todayCard ? todayCard.getAttribute('data-day') : 'all';
 
   function show(num) {
-    cs.forEach(function (c) { c.style.display = (num === 'all' || c.getAttribute('data-day') === String(num)) ? '' : 'none'; });
-    [].slice.call(strip.children).forEach(function (b) {
-      b.classList.toggle('is-on', b.getAttribute('data-day') === String(num));
+    current = String(num);
+    cs.forEach(function (c) {
+      c.style.display = (current === 'all' || c.getAttribute('data-day') === current) ? '' : 'none';
     });
-    bar.querySelector('.plan-bar-n').textContent = num === 'all' ? 'كل الأيام' : 'يوم ' + num;
+    if (nav) {
+      [].slice.call(nav.children).forEach(function (b) {
+        var isOn = b.getAttribute('data-day') === current;
+        b.classList.toggle('is-on', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
+    }
   }
 
-  var allBtn = document.createElement('button');
-  allBtn.type = 'button';
-  allBtn.className = 'plan-day-btn';
-  allBtn.textContent = 'كل الأيام';
-  allBtn.setAttribute('data-day', 'all');
-  allBtn.addEventListener('click', function () { show('all'); });
-  strip.appendChild(allBtn);
+  if (nav) {
+    // an "all days" chip in front of the page's own chips
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'sp-daybtn';
+    allBtn.setAttribute('data-day', 'all');
+    allBtn.innerHTML = '<span class="sp-daybtn-n">الكل</span><span class="sp-daybtn-d">الأيام</span>';
+    nav.insertBefore(allBtn, nav.firstChild);
 
-  cs.forEach(function (c) {
-    var num = c.getAttribute('data-day');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'plan-day-btn';
-    b.textContent = num;
-    b.setAttribute('data-day', num);
-    b.addEventListener('click', function () { show(num); });
-    strip.appendChild(b);
-  });
+    [].slice.call(nav.children).forEach(function (b, i) {
+      if (!b.getAttribute('data-day')) b.setAttribute('data-day', b === allBtn ? 'all' : String(i));
+    });
 
-  var host = document.querySelector('.sp-days');
-  if (host && host.parentNode) host.parentNode.insertBefore(bar, host);
-  show(todayCard ? todayCard.getAttribute('data-day') : 'all');
+    nav.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.sp-daybtn') : null;
+      if (!b) return;
+      var num = b.getAttribute('data-day');
+      if (num) setTimeout(function () { show(num); }, 0);
+    }, true);
+  }
+  show(current);
 
+  /* the floating prayer bar sits over the last lines; give the page room */
   var style = document.createElement('style');
-  style.textContent = '.plan-bar{margin:0 0 14px}'
-    + '.plan-bar-t{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#5f574c;margin-bottom:8px}'
-    + '.plan-bar-n{font-size:12px;color:#8b8375}'
-    + '.plan-bar-b{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}'
-    + '.plan-day-btn{flex:0 0 auto;min-width:34px;height:32px;padding:0 9px;border-radius:10px;border:1px solid #e8e1d4;'
-    + 'background:#fffdf8;color:#221f1b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}'
-    + '.plan-day-btn.is-on{background:#0e4f4a;border-color:#0e4f4a;color:#fff}'
+  style.textContent = 'body{padding-bottom:150px !important}'
+    + '.sp-daypick{scroll-behavior:smooth}'
     + '.plan-link{margin:0 0 12px;padding:10px 12px;border:1px dashed #c9a15c;border-radius:12px;background:#fffdf8;font-size:12.5px;color:#5f574c}'
     + '.plan-link input{width:120px;padding:6px 8px;border:1px solid #e8e1d4;border-radius:8px;font:inherit;direction:ltr;text-align:center}'
-    + '.plan-link button{margin-inline-start:8px;padding:6px 10px;border-radius:8px;border:0;background:#0e4f4a;color:#fff;font:inherit;font-size:12px;cursor:pointer}'
-    + '.plan-link .ok{color:#0e4f4a;font-weight:700}';
+    + '.plan-link button{margin-inline-start:8px;padding:6px 10px;border-radius:8px;border:0;background:#0e4f4a;color:#fff;font:inherit;font-size:12px;cursor:pointer}';
   document.head.appendChild(style);
+
+  var host = document.querySelector('.sp-days');
 
   /* ---------- the link code ---------- */
   if (!token) {
@@ -86,7 +88,7 @@
       try { localStorage.setItem(KEY, v); } catch (e) {}
       location.reload();
     });
-    host.parentNode.insertBefore(box, host);
+    if (host && host.parentNode) host.parentNode.insertBefore(box, host);
     return;
   }
 
@@ -126,8 +128,7 @@
     // a day the bot marked done means all of its sessions are done here too
     var mask = Number(j.dayMask) || 0;
     if (mask) {
-      var days = j.days || [];
-      days.forEach(function (d, i) {
+      (j.days || []).forEach(function (d, i) {
         if (!(mask & (1 << i))) return;
         d.sessions.forEach(function (ss) {
           var c = byId[ss.id];
