@@ -89,6 +89,12 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
     <div id="v7" style="margin-top:10px;font-size:13px;line-height:2;color:var(--ink2)"></div>
     <div id="vTop" style="margin-top:10px;font-size:13px;line-height:2;color:var(--ink2)"></div>
     <div id="vUsers" style="margin-top:10px;font-size:13px;color:var(--ink2)"></div>
+    <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
+      <div id="uToday" style="font-size:15px;font-weight:800;color:var(--em)">…</div>
+      <div id="u7" style="margin-top:10px;font-size:13px;line-height:2;color:var(--ink2)"></div>
+      <div id="uTop" style="margin-top:10px;font-size:13px;line-height:2;color:var(--ink2)"></div>
+      <div id="uTotal" style="margin-top:10px;font-size:12.5px;color:var(--ink2)"></div>
+    </div>
   </div>
 
   <h1>الأكواد</h1>
@@ -248,6 +254,19 @@ border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10
         return t.page + ' — ' + ar(t.views);
       }).join('<br>') : 'مفيش زيارات لسه');
       document.getElementById('vUsers').textContent = 'مستخدمين البوت (من الجدول): ' + (j.botUsers < 0 ? '—' : ar(j.botUsers));
+      var uT = document.getElementById('uToday');
+      if (typeof j.uniqToday === 'number') {
+        uT.textContent = 'زوار فريدين النهاردة: ' + ar(j.uniqToday);
+        document.getElementById('u7').innerHTML = '<b>زوار فريدين — آخر ٧ أيام</b><br>' + (j.uniqLast7 || []).map(function(d){
+          return d.day + ' — ' + ar(d.uniques);
+        }).join('<br>');
+        document.getElementById('uTop').innerHTML = '<b>لكل صفحة النهاردة</b><br>' + ((j.uniqTop || []).length ? j.uniqTop.map(function(t){
+          return t.page + ' — ' + ar(t.uniques);
+        }).join('<br>') : 'مفيش زوار مسجلين لسه');
+        document.getElementById('uTotal').textContent = 'إجمالي الزوار الفريدين من أول ما ركّبنا العدّاد: ' + ar(j.uniqTotal || 0);
+      } else {
+        uT.textContent = 'زوار فريدين: مش متاح دلوقتي';
+      }
     }).catch(function(){ document.getElementById('vToday').textContent='الزيارات: مش قادر أجيبها'; });
   })();
 })();
