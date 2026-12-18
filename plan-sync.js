@@ -37,6 +37,17 @@
         b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       });
     }
+    // a week with no visible day keeps its heading out of the way too
+    [].slice.call(document.querySelectorAll('.sp-days')).forEach(function (g) {
+      var any = [].slice.call(g.children).some(function (c) { return c.style.display !== 'none'; });
+      g.style.display = any ? '' : 'none';
+      var prev = g.previousElementSibling;
+      while (prev && prev.tagName !== 'H2' && prev.tagName !== 'H3' && prev.className.indexOf('sp-days') < 0) {
+        if (prev.classList.contains('sp-week') || prev.tagName === 'P') break;
+        prev = prev.previousElementSibling;
+      }
+      if (prev && (prev.tagName === 'H2' || prev.tagName === 'H3')) prev.style.display = any ? '' : 'none';
+    });
   }
 
   if (nav) {
