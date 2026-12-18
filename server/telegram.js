@@ -450,7 +450,7 @@ async function onCallback(cq) {
     const st = { subject: sub, step: 'plan', code: t.code, title: t.title, question: t.title + ' — ' + t.q };
     rs.set(chatId, st);
     console.log('[tg] research topic chat=%s code=%s', chatId, t.code);
-    return researchPlan(chatId, st);
+    return askTeam(chatId, st);
   }
   if (parts[0] === 'rg') {
     const st = rs.get(chatId);
@@ -477,8 +477,8 @@ async function onCallback(cq) {
     if (!st || !st.planText) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ بحث جديد الأول', show_alert: false }).catch(() => {});
     await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'بجهّز الملف…' }).catch(() => {});
     try {
-      const html = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources });
-      const htmlPrint = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources , shortSources: true });
+      const html = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources, team: st.team });
+      const htmlPrint = research.exportDoc({ subject: st.subject, title: st.title || st.question, question: st.question, planText: st.planText, sources: st.sources, team: st.team, shortSources: true });
       const pdfmod = require('./pdf');
       if (pdfmod.available()) {
         try {
@@ -518,6 +518,13 @@ async function onCallback(cq) {
   if (parts[0] === 'snew') {
     ss.set(chatId, { step: 'q' });
     return send(chatId, solverUi.INTRO, { reply_markup: MAIN_KB });
+  }
+  if (parts[0] === 'rteamskip') {
+    const st2 = rs.get(chatId);
+    if (!st2 || !st2.question) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(() => {});
+    st2.team = { names: [] };
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'تمام' }).catch(() => {});
+    return researchPlan(chatId, st2);
   }
   if (parts[0] === 'rr') {
     const st = rs.get(chatId) || { subject: research.SUBJECTS[0] };
@@ -717,6 +724,13 @@ async function sendPdf(chatId, filename, buf, caption) {
   const j = await r.json().catch(function () { return {}; });
   if (!r.ok || j.ok === false) throw new Error('sendDocument ' + r.status + ' ' + JSON.stringify(j.description || '').slice(0, 120));
   return j;
+}
+
+const TEAM_PROMPT = '<b>بيانات الفريق</b>\nابعتلي في رسالة واحدة:\n'    + '• أسماء الطلاب (كل اسم في سطر أو بينهم فاصلة — لحد ٥)\n'    + '• المدرسة: ...\n• المعلم: ...\n• التاريخ: ...\n\n'    + '<i>مثال:\nأحمد علي، سارة محمد\nالمدرسة: مدرسة النور\nالمعلم: أ. حسن\nالتاريخ: ٢٩ مارس ٢٠٢٧</i>';
+function askTeam(chatId, st) {
+  st.step = 'team';
+  rs.set(chatId, st);
+  return send(chatId, TEAM_PROMPT, { reply_markup: { inline_keyboard: [[{ text: '⏭️ تخطّى (تتكتب بالقلم)', callback_data: 'rteamskip' }]] } });
 }
 
 async function researchPlan(chatId, state) {
@@ -935,6 +949,11 @@ async function onMessage(msg) {
   const rstate = rs.get(chatId);
   if (rstate && rstate.step === 'question') {
     rstate.question = text;
+    return askTeam(chatId, rstate);
+  }
+  if (rstate && rstate.step === 'team') {
+    rstate.team = research.parseTeam(text);
+    console.log('[tg] team chat=%s names=%d school=%d', chatId, rstate.team.names.length, rstate.team.school ? 1 : 0);
     return researchPlan(chatId, rstate);
   }
   if (rstate && rstate.step === 'draft') {
