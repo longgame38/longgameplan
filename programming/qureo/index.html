@@ -1,0 +1,2539 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كيرو — بايثون | Eng.Omar</title>
+<meta name="theme-color" content="#122a41">
+<meta name="description" content="باك أسئلة كيرو في بايثون: 25 فصل و153 سؤال، اقرأ السؤال، اكتب إجابتك، وشوف الإجابة الصح وليه.">
+<style id="site-v2">
+/* ================= v2 design system ================= */
+:root{--v-em:#0e4f4a;--v-em2:#17635c;--v-gold:#a8843f;--v-gold2:#c9a15c;
+--v-paper:#fffdf8;--v-ink:#221f1b;--v-ink2:#5f574c;--v-ink3:#8b8375;--v-line:#e8e1d4;
+--v-sans:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
+--v-shadow:0 18px 44px rgba(0,0,0,.34);
+--v-radius:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (max-width:640px){.wrap{padding:0 14px}}
+
+
+/* ---------- signature lockup ---------- */
+.sign{display:flex;align-items:center;gap:13px;margin:0 0 18px}
+.sign-mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-family:var(--v-sans);font-size:14px;font-weight:800;letter-spacing:.03em;color:#0e4f4a;
+background:linear-gradient(160deg,#f8e3b4,#c9a15c);box-shadow:0 8px 20px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.30) inset}
+.sign-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sign-name{font-family:var(--v-sans);font-size:20px;font-weight:800;letter-spacing:.07em;color:#f6dfae;line-height:1}
+.sign-rule{display:block;width:52px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))}
+.sign-note{font-family:var(--v-sans);font-size:11px;font-weight:600;letter-spacing:.05em;color:#9fd0c8}
+.sign--light .sign-mark{background:rgba(255,255,255,.18);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+.sign--light .sign-name{color:#fff}
+.sign--light .sign-rule{background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.sign--light .sign-note{color:rgba(255,255,255,.85)}
+@media (max-width:640px){.sign-mark{width:40px;height:40px;font-size:13px}.sign-name{font-size:18px}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+font-family:var(--v-sans);font-size:15px;font-weight:700;line-height:1;text-decoration:none;
+border-radius:12px;padding:14px 22px;border:1.5px solid transparent;transition:transform .12s ease,box-shadow .12s ease}
+.btn-primary{background:linear-gradient(170deg,#14655d,#0e4f4a);color:#fff;border-color:#0b423d;
+box-shadow:0 10px 24px rgba(6,40,37,.45)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(6,40,37,.55)}
+.btn-gold{background:linear-gradient(170deg,#c9a15c,#a8843f);color:#231a09;border-color:#8f6f2e}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf1f7;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-paper{background:#fff;color:#0e4f4a;border-color:var(--v-line);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.btn-sm{padding:10px 16px;font-size:13.5px;border-radius:10px}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:center}
+.hero-copy{position:relative;background:linear-gradient(158deg,#12574f 0%,#0e4f4a 52%,#0a3f3b 100%);
+border-radius:24px;padding:34px 32px 30px;color:#fff;border-bottom:6px solid var(--v-gold);
+box-shadow:0 26px 60px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.10) inset}
+.hero-kicker{margin:0 0 14px;font-family:var(--v-sans);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9fd0c8}
+.hero h1{margin:0 0 14px;font-family:var(--v-sans);font-size:clamp(28px,4.2vw,42px);line-height:1.22;font-weight:800;color:#fff;letter-spacing:-.01em}
+.hero h1 .hl{color:#f4d79a;white-space:nowrap}
+.hero-lede{margin:0 0 22px;font-size:16px;line-height:1.85;color:#d6e7e3;max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 20px}
+.hero-micro{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.hero-micro li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#dcece8;
+background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px}
+.hero-art{position:relative}
+.hero-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:18px}
+  .hero-copy{padding:26px 22px 24px;border-radius:20px}
+  .hero-art{order:2;max-width:340px;margin:-4px auto 0;width:100%}
+}
+
+/* ---------- progress (inside the hero) ---------- */
+.prog{margin:0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.prog-item{margin:0 0 12px}
+.prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+font-family:var(--v-sans);font-size:12.5px;margin:0 0 6px}
+.prog-lab{color:#c9ded9;font-weight:600}
+.prog-val{color:#fff}
+.prog-val b{font-size:15px;color:#f4d79a}
+.sp-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.sp-bar>span{display:block;height:100%;width:0;border-radius:999px;
+background:linear-gradient(90deg,#f4d79a,#c9a15c);transition:width .4s ease}
+.streak{margin:6px 0 0;font-family:var(--v-sans);font-size:12px;color:#bcd6d1}
+
+/* ---------- stats strip ---------- */
+.stats{margin:30px 0 0}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--v-paper);
+border-radius:var(--v-radius);box-shadow:var(--v-shadow);overflow:hidden}
+.stat{padding:22px 16px;text-align:center;border-inline-start:1px solid var(--v-line)}
+.stat:first-child{border-inline-start:0}
+.stat-n{display:block;font-family:var(--v-sans);font-size:34px;font-weight:800;line-height:1;
+color:#0e4f4a;letter-spacing:-.02em}
+.stat-l{display:block;margin:7px 0 0;font-family:var(--v-sans);font-size:12.5px;font-weight:600;color:var(--v-ink3)}
+@media (max-width:640px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--v-line)}
+  .stat-n{font-size:28px}
+}
+
+/* ---------- section headers on the navy ---------- */
+.sec-head{margin:44px 0 16px}
+.sec-k{display:block;font-family:var(--v-sans);font-size:11.5px;font-weight:700;letter-spacing:.08em;
+color:#c9a15c;margin:0 0 8px}
+.sec-h{margin:0;font-family:var(--v-sans);font-size:26px;font-weight:800;color:#eef3f8;line-height:1.3}
+.sec-h::before{content:"";display:inline-block;width:6px;height:20px;border-radius:3px;
+background:linear-gradient(180deg,#f4d79a,#a8843f);margin-inline-end:12px;vertical-align:-2px}
+.sec-sub{margin:10px 0 0;font-size:14.5px;line-height:1.8;color:#a9bccd;max-width:62ch}
+
+/* ---------- today band ---------- */
+.today-band{margin:34px 0 0}
+.today-band .today{background:var(--v-paper);border-radius:var(--v-radius);padding:26px 26px 24px;
+box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+.today-k{margin:0 0 6px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.04em;color:#8b8375}
+.today-big{margin:0 0 14px;font-family:var(--v-sans);font-size:22px;font-weight:800;color:#221f1b;line-height:1.4}
+.today-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.today-list li{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;
+background:#fbf8f1;border:1px solid var(--v-line)}
+.today-dot{flex:0 0 auto;width:10px;height:10px;border-radius:3px;background:var(--c,#0e4f4a);margin-top:7px}
+.today-sub{display:block;font-family:var(--v-sans);font-size:11px;font-weight:700;color:#8b8375;margin:0 0 2px}
+.today-title{display:block;font-size:15px;line-height:1.6;color:#221f1b}
+.today-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+font-family:var(--v-sans);font-size:15.5px;font-weight:700;color:#fff;cursor:pointer;
+background:linear-gradient(170deg,#14655d,#0e4f4a);border:1.5px solid #0b423d;border-radius:12px;padding:15px 20px;
+box-shadow:0 10px 22px rgba(6,40,37,.35)}
+.today-btn.ghost{background:#fff;color:#0e4f4a;border-color:#d8d0c0;box-shadow:none}
+.today-btn:hover{transform:translateY(-1px)}
+
+/* ---------- subject cards ---------- */
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.subj-grid{grid-template-columns:1fr}}
+.subj-card::before{display:none}
+.subj-card{position:relative;display:flex;flex-direction:column;background:var(--v-paper);
+border-radius:var(--v-radius);overflow:hidden;box-shadow:var(--v-shadow);text-decoration:none;color:inherit}
+.subj-band{position:relative;display:flex;align-items:center;gap:14px;padding:20px 22px;
+background:linear-gradient(150deg,color-mix(in srgb,var(--c) 88%,#000) 0%,var(--c) 60%,color-mix(in srgb,var(--c) 80%,#fff) 100%)}
+.subj-glyph{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.16);
+border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff}
+.subj-glyph svg{width:24px;height:24px}
+.subj-name{margin:0;font-family:var(--v-sans);font-size:17.5px;font-weight:800;color:#fff;line-height:1.35}
+.subj-meta{margin:3px 0 0;font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.subj-body{display:flex;flex-direction:column;flex:1;padding:18px 22px 20px}
+.subj-desc{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:var(--v-ink2)}
+.subj-chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px;padding:0}
+.subj-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 10px}
+.subj-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.subj-card.is-empty .subj-band{background:linear-gradient(150deg,#6d6659,#5c564b)}
+.subj-card.is-empty .subj-desc{color:#6b6357}
+.subj-note{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-family:var(--v-sans);
+font-size:11.5px;color:#8b8375}
+
+/* ---------- closing band ---------- */
+.closing{margin:46px 0 0;background:linear-gradient(150deg,#12574f,#0e4f4a 58%,#0a3f3b);
+border-radius:24px;padding:34px 32px;border-bottom:6px solid var(--v-gold);
+box-shadow:0 26px 60px rgba(0,0,0,.42);text-align:center}
+.closing h2{margin:0 0 10px;font-family:var(--v-sans);font-size:25px;font-weight:800;color:#fff;line-height:1.35}
+.closing p{margin:0 auto 20px;font-size:15px;line-height:1.8;color:#d6e7e3;max-width:52ch}
+.closing .btn{margin:0 5px}
+@media (max-width:640px){.closing{padding:26px 20px;border-radius:20px}.closing h2{font-size:21px}}
+
+/* ---------- footer ---------- */
+.site-foot{margin:52px 0 0;background:#08192b;border-top:1px solid rgba(255,255,255,.10);padding:34px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+.foot-logo{display:inline-block;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#fff;
+padding-inline-start:12px;border-inline-start:4px solid #c9a15c}
+.foot-brand p{margin:10px 0 0;font-size:13px;line-height:1.8;color:#93a8bb;max-width:34ch}
+.foot-col h3{margin:0 0 12px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.06em;color:#c9a15c}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-col a{font-family:var(--v-sans);font-size:13.5px;color:#cdd9e4;text-decoration:none}
+.foot-col a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.foot-bottom p{margin:0;font-family:var(--v-sans);font-size:11.5px;color:#7d93a6}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+/* ---------- hub pages ---------- */
+.hub-hero{position:relative;margin:18px 0 0;border-radius:24px;overflow:hidden;
+background:linear-gradient(150deg,color-mix(in srgb,var(--c) 86%,#000) 0%,var(--c) 62%,color-mix(in srgb,var(--c) 82%,#fff) 100%);
+padding:34px 32px 30px;border-bottom:6px solid var(--v-gold);box-shadow:0 26px 60px rgba(0,0,0,.42)}
+.hub-hero .hub-kicker{margin:0 0 10px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(255,255,255,.82)}
+.hub-hero h1{margin:0 0 12px;font-family:var(--v-sans);font-size:clamp(26px,4vw,38px);font-weight:800;color:#fff;line-height:1.25}
+.hub-hero .hub-sub{margin:0 0 18px;font-size:15px;line-height:1.85;color:rgba(255,255,255,.92);max-width:56ch}
+.hub-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.hub-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#fff;
+background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:5px 12px}
+.hub-stats .stats-row{grid-template-columns:repeat(3,1fr)}
+.hub-hero-art{position:absolute;inset-inline-start:26px;top:50%;transform:translateY(-50%);opacity:.20;pointer-events:none}
+.hub-hero-art svg{width:190px;height:190px;color:#fff}
+@media (max-width:820px){.hub-hero-art{display:none}.hub-hero{padding:26px 20px 24px;border-radius:20px}}
+
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0}
+@media (max-width:820px){.doc-grid{grid-template-columns:1fr}}
+.doc-card{position:relative;display:flex;flex-direction:column;background:var(--v-paper);border-radius:var(--v-radius);
+padding:22px 22px 20px;box-shadow:var(--v-shadow);border-top:4px solid var(--c)}
+.doc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.doc-k{font-family:var(--v-sans);font-size:11.5px;font-weight:700;color:var(--c);letter-spacing:.02em}
+.doc-pages{flex:0 0 auto;font-family:var(--v-sans);font-size:11px;font-weight:700;color:#7a6a3f;
+background:#fbf3e3;border:1px solid #ecd9b8;border-radius:999px;padding:3px 10px}
+.doc-t{margin:0 0 8px;font-family:var(--v-sans);font-size:18px;font-weight:800;color:#221f1b;line-height:1.4}
+.doc-s{margin:0 0 16px;font-size:14px;line-height:1.8;color:var(--v-ink2)}
+.doc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.doc-note{margin:16px 0 0;display:flex;align-items:flex-start;gap:9px;font-family:var(--v-sans);font-size:12.5px;
+color:#93a8bb;line-height:1.7}
+.hub-empty{background:var(--v-paper);border-radius:var(--v-radius);padding:30px 26px;box-shadow:var(--v-shadow);text-align:center}
+.hub-empty .ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;
+background:#f4efe4;color:var(--c);margin:0 0 14px}
+.hub-empty p{margin:0 auto;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:48ch}
+.hub-empty p+p{margin-top:9px;font-size:12.5px;color:#8b8375}
+.hub-back{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.doc-actions{align-items:center}
+.doc-dl{font-family:var(--v-sans);font-size:12.5px;font-weight:600;color:var(--v-ink3);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--v-ink3) 35%,transparent);padding:2px 1px}
+.doc-dl:hover{color:var(--v-ink);border-bottom-color:currentColor}
+
+/* portrait plate - matches the home card */
+.hub-hero{box-sizing:border-box;max-width:470px;margin:22px auto 0;padding:42px 30px 34px;border-radius:26px;text-align:center}
+.hub-hero .sign{flex-direction:column;align-items:center;gap:13px;margin:0 0 26px}
+.hub-hero .sign-body{align-items:center;gap:10px}
+.hub-hero .sign-rule{width:76px}
+.hub-hero .sign-name{font-size:22px}
+.hub-hero h1{font-size:clamp(24px,4.4vw,30px);line-height:1.36;margin:0 0 18px}
+.hub-hero .hub-sub{margin:0 auto;max-width:34ch;font-size:15px;line-height:1.95}
+.hub-hero-art{display:none}
+@media (max-width:860px){.hub-hero{padding:36px 24px 30px;border-radius:24px}}
+</style><style id="bg-layer">
+/* ---------- shared background: deep navy, warm glow, paper sheets ---------- */
+@media screen{
+:root{--gutter:10px}
+html{background:linear-gradient(90deg,#0e4f4a 0%,#1c5f5b 42%,#a8843f 100%) top/100% 5px no-repeat,#10203a}
+body{
+  background-color:#16304c;
+  background-image:
+    url("data:image/png;base64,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"),
+    radial-gradient(circle 340px at 88% 34px, rgba(198,160,88,.22), rgba(198,160,88,0) 100%),
+    radial-gradient(circle 300px at 5% 240px, rgba(36,142,130,.24), rgba(36,142,130,0) 100%),
+    radial-gradient(1200px 680px at 90% -12%, rgba(48,116,168,.44), rgba(48,116,168,0) 66%),
+    radial-gradient(1000px 620px at -4% -8%, rgba(24,98,92,.40), rgba(24,98,92,0) 62%),
+    radial-gradient(980px 640px at 50% 112%, rgba(16,46,72,.70), rgba(16,46,72,0) 72%),
+    radial-gradient(130% 110% at 50% 38%, rgba(0,0,0,0) 40%, rgba(0,0,0,.30) 100%),
+    linear-gradient(178deg,#1b3a5c 0%,#152c47 46%,#10203a 100%);
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-size:64px 64px,auto,auto,auto,auto,auto,auto,auto;
+  background-attachment:scroll;
+}
+/* the documents are light paper sheets on the dark desk */
+main{max-width:760px;margin:14px auto 0;background:#fffdf8;border-radius:20px;
+  overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.9) inset}
+body{padding:0 var(--gutter) 40px}
+.crumb{max-width:760px;margin:14px auto 0;padding:0 10px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px}
+.crumb a{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;
+padding:5px 12px;text-decoration:none;font-weight:600;color:#e7eef4}
+@media (min-width:700px){:root{--gutter:22px}body{padding:0 var(--gutter) 46px}main{margin:22px auto 0}}
+@media (min-width:1000px){main{max-width:800px}}
+}
+@media screen{
+/* text that sits straight on the navy (schedule page) */
+body>h2{color:#eef3f8}
+body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
+.motto{color:#f2dcaa}
+.sp-intro-low{color:#bccbd8}
+.sp-caption{color:#a2b3c2}
+.sp-sources li{color:#ccd8e2}
+.sp-closing{color:#a2b3c2;border-top-color:rgba(201,161,92,.55)}
+.sp-legend li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17)}
+.sp-legend-name{color:#eaf0f6}
+.sp-legend-hours{color:#adbfcd}
+.sp-dot{box-shadow:0 0 0 2px rgba(255,255,255,.10)}
+.sp-note-box{border-inline-start-color:rgba(201,161,92,.55)}
+.sp-note-box h3{color:#eef3f8}
+.sp-note-box p{color:#bccbd8}
+/* lift on the dark ground */
+.hero-panel{box-shadow:0 0 0 1px rgba(122,198,188,.18),0 30px 70px rgba(0,0,0,.60),0 2px 0 rgba(255,255,255,.06) inset}
+.rev-card,.subj-card{box-shadow:0 16px 38px rgba(0,0,0,.38)}
+.sp-day{box-shadow:0 14px 32px rgba(0,0,0,.32)}
+.sp-facts{box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.today{box-shadow:0 16px 36px rgba(0,0,0,.40)}
+.empty-card{background:rgba(255,255,255,.97);box-shadow:0 16px 38px rgba(0,0,0,.30)}
+.rev-grid>.rev-card:only-child{grid-column:1/-1}
+/* hub covers: one readable cover treatment for every subject colour */
+.hub-kicker{color:rgba(255,255,255,.95)}
+.hub-sub{color:rgba(255,255,255,.97)}
+.hub-chips li{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.30)}
+}
+</style><style id="sol-nav">
+.sol-band{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:26px 28px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+@media (max-width:700px){.sol-band{grid-template-columns:1fr;gap:18px;padding:22px 20px}}
+.sol-band h3{margin:0 0 8px;font-family:var(--v-sans);font-size:19px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-band p{margin:0;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:62ch}
+.sol-band-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.sol-band-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+  background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 11px}
+.sol-hub{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:24px 26px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c;margin:22px 0 0}
+@media (max-width:700px){.sol-hub{grid-template-columns:1fr;gap:16px;padding:20px 18px}}
+.sol-hub h3{margin:0 0 7px;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-hub p{margin:0;font-size:14px;line-height:1.85;color:var(--v-ink2);max-width:58ch}
+</style><style id="safari-fix">
+.stats-row,.stat,.doc-card,.subj-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{
+  background-color:#fffdf8!important;color:#221f1b!important}
+.stats-row,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{background-image:none!important}
+.stat-n{color:#0e4f4a!important}
+.stat-l{color:#6b6357!important}
+.doc-k,.sol-tag{color:#0e4f4a!important}
+.doc-t,.sol-t,.sol-hub h3,.sol-band h3,.hub-empty h2,.empty-card h2{color:#221f1b!important}
+.doc-s,.subj-desc,.sol-m,.sol-hub p,.sol-band p,.hub-empty p,.empty-card p{color:#5f574c!important}
+.subj-band{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#0e4f4a)!important}
+.subj-card.is-empty .subj-band{background-image:linear-gradient(150deg,#6d6659,#5c564b)!important;background-color:#6d6659!important}
+.hub-hero{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#3b3550)!important}
+.hub-hero h1,.hub-hero .hub-sub,.hub-hero .hub-kicker,.subj-name,.subj-meta{color:#fff!important}
+.hub-chips li,.hero-micro li{color:#fff!important}
+/* the signature stays gold everywhere: hero, subject pages, footer */
+.sign-name,.sign--light .sign-name{color:#f6dfae!important}
+.sign--light .sign-note{color:#9fd0c8!important}
+.sign-rule,.sign--light .sign-rule{background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))!important}
+.sign-mark,.sign--light .sign-mark{color:#0e4f4a!important;background:linear-gradient(160deg,#f8e3b4,#c9a15c)!important}
+.foot-logo{color:#f4d79a!important}
+</style><style id="practice">
+/* ---------- practice: chapter drill ---------- */
+.q-shell{margin:26px 0 0}
+.q-bar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.q-bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+font-family:var(--v-sans);font-size:12.5px;font-weight:700;color:#cfe4df;letter-spacing:.02em}
+#q-score{color:#f4d79a}
+.q-track{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:10px;overflow:hidden}
+.q-track>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f4d79a,#c9a15c);
+transition:width .45s cubic-bezier(.22,.68,.24,1)}
+
+.q-card{background:var(--v-paper);border-radius:var(--v-radius);padding:24px 22px 22px;
+box-shadow:var(--v-shadow);border-top:4px solid #0e4f4a}
+.q-kind{display:inline-block;font-family:var(--v-sans);font-size:11px;font-weight:800;letter-spacing:.06em;
+color:#0e4f4a;background:rgba(14,79,74,.08);border:1px solid rgba(14,79,74,.18);
+border-radius:99px;padding:4px 11px;margin:0 0 14px}
+.q-text{margin:0 0 6px;font-family:var(--v-sans);font-size:18px;line-height:1.65;font-weight:700;color:#221f1b}
+.q-code{direction:ltr;text-align:left;margin:16px 0 4px;padding:14px 15px;border-radius:12px;
+background:#0d2337;color:#e9f1f7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+font-size:12.5px;line-height:1.75;white-space:pre;overflow-x:auto;border:1px solid #0a1b2a}
+.q-opts{display:grid;gap:10px;margin:16px 0 0}
+.q-opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:right;
+font-family:var(--v-sans);font-size:15px;line-height:1.6;font-weight:600;color:#221f1b;
+background:#fff;border:1.5px solid #e0d9cb;border-radius:13px;padding:14px 15px;min-height:54px;
+cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .1s ease}
+.q-opt:hover:not(:disabled){border-color:#c9a15c;background:#fffaf0}
+.q-opt:active:not(:disabled){transform:translateY(1px)}
+.q-opt:disabled{cursor:default}
+.q-opt .k{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:12px;font-weight:800;color:#0e4f4a;background:#f0e9da;border:1px solid #e0d9cb}
+.q-opt.right{border-color:#1c7a52;background:#f1f8f3}
+.q-opt.right .k{background:#1c7a52;color:#fff;border-color:#1c7a52}
+.q-opt.wrong{border-color:#a83a35;background:#fdf2f1}
+.q-opt.wrong .k{background:#a83a35;color:#fff;border-color:#a83a35}
+.q-opt.dim{opacity:.55}
+
+.q-write{width:100%;box-sizing:border-box;margin:16px 0 0;min-height:104px;resize:vertical;
+font-family:var(--v-sans);font-size:15px;line-height:1.8;color:#221f1b;
+background:#fff;border:1.5px solid #e0d9cb;border-radius:13px;padding:13px 15px}
+.q-write:focus{outline:none;border-color:#c9a15c}
+
+.q-verdict{margin:16px 0 0;border-radius:13px;padding:14px 16px;font-family:var(--v-sans);font-size:14px;line-height:1.8}
+.q-verdict b{display:block;font-size:14.5px;margin:0 0 5px;font-weight:800}
+.q-verdict.ok{background:#f1f8f3;border:1px solid #bfe0cc;color:#185c3f}
+.q-verdict.no{background:#fdf2f1;border:1px solid #ecc8c5;color:#8c2f2a}
+.q-verdict p{margin:0}
+.q-model{margin:12px 0 0;border-radius:13px;padding:14px 16px;background:#fbf7ee;border:1px solid #e8dfcc;
+font-family:var(--v-sans);font-size:14px;line-height:1.85;color:#3f3a31}
+.q-model b{display:block;margin:0 0 5px;color:#0e4f4a;font-size:13px}
+
+.q-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.q-actions .btn{font-size:14.5px;padding:13px 20px}
+.q-self{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+
+.q-end{background:var(--v-paper);border-radius:var(--v-radius);padding:26px 22px;box-shadow:var(--v-shadow);
+border-top:4px solid #c9a15c;text-align:center}
+.q-end .big{font-family:var(--v-sans);font-size:44px;font-weight:800;color:#0e4f4a;line-height:1;margin:6px 0 4px}
+.q-end .of{font-family:var(--v-sans);font-size:13px;font-weight:700;color:#8b8375;letter-spacing:.04em}
+.q-end h2{margin:14px 0 6px;font-family:var(--v-sans);font-size:20px;color:#221f1b}
+.q-end p{margin:0;font-family:var(--v-sans);font-size:14px;line-height:1.8;color:#5f574c}
+.q-rev{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;text-align:right}
+.q-rev li{display:flex;align-items:center;justify-content:space-between;gap:12px;
+background:#fbf7ee;border:1px solid #e8dfcc;border-radius:12px;padding:12px 14px}
+.q-rev span{font-family:var(--v-sans);font-size:14px;font-weight:700;color:#221f1b}
+.q-rev a{font-family:var(--v-sans);font-size:12.5px;font-weight:700;color:#0e4f4a;text-decoration:none;
+border-bottom:1px solid rgba(14,79,74,.35);white-space:nowrap}
+.q-lnk{font-family:var(--v-sans);font-size:13px;font-weight:700;color:#0e4f4a;text-decoration:none;
+border-bottom:1px solid rgba(14,79,74,.35);padding:6px 2px;align-self:center}
+.q-src{margin:16px 2px 0;font-family:var(--v-sans);font-size:11.5px;line-height:1.8;color:#9fb4c4}
+@media (max-width:640px){
+  .q-card{padding:20px 16px 18px}
+  .q-text{font-size:16.5px}
+  .q-opt{font-size:14.5px;padding:13px 13px}
+  .q-end .big{font-size:38px}
+}
+
+/* ---------- readable ghost button, clean source line, visible focus ---------- */
+.q-actions .btn-ghost{background:#fffdf8;color:#0e4f4a;border:1.5px solid #cbbf9f;box-shadow:none}
+.q-actions .btn-ghost:hover{background:#f3ecdd;border-color:#a8843f}
+.q-actions .btn-ghost:active{background:#ece2cd}
+.q-src{direction:rtl;unicode-bidi:isolate}
+.q-src a{display:inline-block;color:#0e4f4a;text-decoration:none;border-bottom:1px solid rgba(14,79,74,.40);
+padding:0 1px;unicode-bidi:isolate;word-break:break-word}
+.q-src a:hover{border-bottom-color:#0e4f4a;background:#f3ecdd}
+.q-opt:focus-visible,.btn:focus-visible,.q-lnk:focus-visible,.q-daybtn:focus-visible{outline:2.5px solid #0e4f4a;outline-offset:2px}
+.q-opt:hover:not(:disabled){border-color:#a8843f}
+</style><style id="motion">
+@media (prefers-reduced-motion: no-preference){
+  html.js-motion .rv{opacity:0;transform:translateY(16px);
+    transition:opacity .55s cubic-bezier(.22,.68,.24,1),transform .55s cubic-bezier(.22,.68,.24,1);
+    transition-delay:var(--rv-d,0ms)}
+  html.js-motion .rv.in{opacity:1;transform:none}
+  .btn,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.rev-card,.solver-panel{
+    transition:transform .22s cubic-bezier(.22,.68,.24,1),box-shadow .22s ease,background .18s ease,color .18s ease}
+  .subj-card:hover,.doc-card:hover,.sol-card:hover,.sol-how-card:hover{transform:translateY(-3px);
+    box-shadow:0 22px 48px rgba(0,0,0,.42)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .sp-bar>span{transition:width .7s cubic-bezier(.22,.68,.24,1)}
+  .stat-n.is-counting{opacity:.6}
+  .sv-msg{transition:opacity .3s ease,transform .3s cubic-bezier(.22,.68,.24,1)}
+}
+@media (prefers-reduced-motion: reduce){
+  html.js-motion .rv{opacity:1!important;transform:none!important}
+}
+</style>
+
+<style id="qureo-page">
+body{background:#122a41;color:#eef3f8}
+.khero{padding:34px 0 8px}
+.khero h1{font-family:var(--v-sans);font-size:30px;margin:6px 0 8px;color:#fdf9f1}
+.khero p{margin:0;color:#c9d6e2;font-size:15px;line-height:1.9;max-width:60ch}
+.kmeta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.kmeta span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;
+padding:5px 12px;font-size:12.5px;color:#e7eef5}
+.kbar{position:sticky;top:0;z-index:30;background:#122a41f2;backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,.10);padding:10px 0;margin:18px 0 22px}
+.kbar-in{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.kbar-in::-webkit-scrollbar{display:none}
+.kchip{flex:0 0 auto;min-width:44px;padding:8px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);
+background:rgba(255,255,255,.05);color:#dfe8f0;font:inherit;font-size:13px;cursor:pointer}
+.kchip.is-on{background:#c9a15c;border-color:#c9a15c;color:#122a41;font-weight:800}
+.kch{margin:0 0 34px}
+.kch-h{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--v-sans);
+font-size:19px;color:#fdf9f1;flex-wrap:wrap}
+.kch-num{width:30px;height:30px;border-radius:50%;background:#c9a15c;color:#122a41;display:grid;place-items:center;
+font-size:13px;font-weight:800;flex:0 0 auto}
+.kch-count{margin-inline-start:auto;font-size:12px;color:#a9bccd;font-weight:400}
+.kch-desc{color:#a9bccd;font-size:13.5px;line-height:1.9;margin:4px 0 14px;max-width:70ch}
+.kq-list{display:grid;gap:12px}
+.kq{background:#fffdf8;border:1px solid #e8e1d4;border-radius:16px;padding:14px 16px;color:#221f1b}
+.kq-head{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.kq-n{width:24px;height:24px;border-radius:50%;background:#0e4f4a;color:#fffdf8;display:grid;place-items:center;
+font-size:12px;font-weight:700}
+.kq-type{font-size:11.5px;color:#8b8375;border:1px solid #e8e1d4;border-radius:999px;padding:2px 9px}
+.kq-text{font-size:15px;line-height:1.95;margin:0 0 10px}
+.kq-ans{width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+padding:10px 12px;border:1.5px solid #e8e1d4;border-radius:10px;background:#fdfbf6;color:#221f1b;
+resize:vertical;direction:ltr;text-align:left;line-height:1.7}
+.kq-ans:focus{outline:none;border-color:#0e4f4a}
+.kq-acts{display:flex;gap:8px;margin:10px 0 0}
+.kq-btn{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:10px;cursor:pointer;border:1.5px solid #0e4f4a;
+background:#0e4f4a;color:#fffdf8}
+.kq-btn.kq-clear{background:transparent;color:#0e4f4a}
+.kq-key{margin:12px 0 0;border-top:1px dashed #e8e1d4;padding-top:12px}
+.kq-keylabel{font-size:11.5px;color:#8b8375;margin:0 0 6px}
+.kq-code{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#f4efe4;border:1px solid #e8e1d4;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre-wrap}
+.kq-why{font-size:13.5px;line-height:1.9;color:#5f574c}
+.kq.is-done{border-color:#bcd7c6}
+.kfoot{padding:10px 0 60px;color:#8fa5b8;font-size:12.5px;text-align:center}
+</style>
+
+</head>
+<body>
+<header class="khero"><div class="wrap">
+<div class="sign"><span class="sign-mark">EO</span><span class="sign-body"><span class="sign-name">Eng.Omar</span></span></div>
+<h1>كيرو — بايثون</h1>
+<p>باك أسئلة منصة كيرو كامل: كل فصل بأسئلته بالترتيب. اقرأ السؤال، اكتب إجابتك في الصندوق، وبعدين اضغط «شوف الإجابة» تشوف الإجابة الصح وسطر يقولك ليه.</p>
+<div class="kmeta"><span>25 فصل</span><span>153 سؤال</span><span>82 اختيار · 71 كتابة كود</span></div>
+</div></header>
+<div class="kbar"><div class="kbar-in"><button type="button" class="kchip is-on" data-ch="all">كل الفصول</button><button type="button" class="kchip" data-ch="1">1</button><button type="button" class="kchip" data-ch="2">2</button><button type="button" class="kchip" data-ch="3">3</button><button type="button" class="kchip" data-ch="4">4</button><button type="button" class="kchip" data-ch="5">5</button><button type="button" class="kchip" data-ch="6">6</button><button type="button" class="kchip" data-ch="7">7</button><button type="button" class="kchip" data-ch="8">8</button><button type="button" class="kchip" data-ch="9">9</button><button type="button" class="kchip" data-ch="10">10</button><button type="button" class="kchip" data-ch="11">11</button><button type="button" class="kchip" data-ch="12">12</button><button type="button" class="kchip" data-ch="13">13</button><button type="button" class="kchip" data-ch="14">14</button><button type="button" class="kchip" data-ch="15">15</button><button type="button" class="kchip" data-ch="16">16</button><button type="button" class="kchip" data-ch="17">17</button><button type="button" class="kchip" data-ch="18">18</button><button type="button" class="kchip" data-ch="19">19</button><button type="button" class="kchip" data-ch="20">20</button><button type="button" class="kchip" data-ch="21">21</button><button type="button" class="kchip" data-ch="22">22</button><button type="button" class="kchip" data-ch="23">23</button><button type="button" class="kchip" data-ch="24">24</button><button type="button" class="kchip" data-ch="25">25</button></div></div>
+<main class="wrap">
+<section class="kch" id="ch-1" data-ch="1">
+<h2 class="kch-h"><span class="kch-num">1</span><span class="kch-name">مقدمة</span><span class="kch-count">6 أسئلة</span></h2>
+<p class="kch-desc">مرحبًا بك في عالم البرمجة! في هذا الفصل، سنتعلم البرمجة معًا بطريقة ممتعة. سنبدأ بسؤال: “ماذا يمكن أن تفعل البرمجة؟” ثم نتدرج إلى كتابة برنامجك الخاص لعرض النصوص على الشاشة.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لطباعة &quot;Hello&quot; في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;Hello&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع اللي بين القوسين زي ما هو، وعلامات التنصيص بتخلّيه نص، فالناتج هو Hello بالحرف.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">يرجى إنشاء البرنامج كما هو موضح أدناه.<br>(1) تتم طباعة &quot;Good morning&quot; في وحدة التحكم</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;Good morning&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع اللي بين القوسين زي ما هو، وعلامات التنصيص بتخلّيه نص، فالناتج هو Good morning بالحرف.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">يرجى إنشاء البرنامج كما هو موضح أدناه.<br>(1) اطبع &quot;programming&quot; في وحدة التحكم</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;programming&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع اللي بين القوسين زي ما هو، وعلامات التنصيص بتخلّيه نص، فالناتج هو programming بالحرف.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">يرجى إنشاء البرنامج كما هو موضح أدناه.<br>(1) اطبع &quot;hello&quot; في وحدة التحكم</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;hello&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع اللي بين القوسين زي ما هو، وعلامات التنصيص بتخلّيه نص، فالناتج هو hello بالحرف.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">يرجى اختيار الطريقة الصحيحة لكتابة تعليق.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">#Write a comment here</pre>
+<div class="kq-why"><b>ليه:</b> علامة # في بايثون بتحوّل السطر كله لتعليق، فالمترجم بيتخطاه ومش بينفّذه.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">علّق البرنامج بحيث تكون الطباعة كما هو موضح أدناه.<br>Hello<br>my name is<br>Cody</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;Hello&quot;)
+print(&quot;My name is&quot;)
+#print(&quot;Rick&quot;)
+print(&quot;Cody&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> السطر اللي فيه # تعليق بيتخطاه المترجم، فالطباعة اللي بتظهر هي سطور print الشغّالة بس، وترتيبها هو اللي بيحدد شكل الخرج.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-2" data-ch="2">
+<h2 class="kch-h"><span class="kch-num">2</span><span class="kch-name">الحسابات والنصوص</span><span class="kch-count">9 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية إخراج النصوص والأرقام والمعادلات إلى وحدة التحكم (console).</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لطباعة نتيجة حساب &quot;100+50&quot; في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(50 + 100)</pre>
+<div class="kq-why"><b>ليه:</b> الحساب بين الأقواس بيتنفّذ الأول (50 + 100 = 150) وبعدين print بتطبع الناتج.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر رمز القسمة الصحيح الذي يستخدم في البرنامج.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">/</pre>
+<div class="kq-why"><b>ليه:</b> علامة القسمة في بايثون هي / (والقسمة الصحيحة //)، وأي علامة تانية بتعمل حاجة مختلفة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اجعل الكمبيوتر يحسب &quot;40+19&quot; ويطبع نتيجة الحساب في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(19 + 40)</pre>
+<div class="kq-why"><b>ليه:</b> الحساب بين الأقواس بيتنفّذ الأول (19 + 40 = 59) وبعدين print بتطبع الناتج.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اجعل الكمبيوتر يحسب &quot;2-7&quot; ويطبع نتيجة الحساب في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(7 - 2)</pre>
+<div class="kq-why"><b>ليه:</b> الحساب بين الأقواس بيتنفّذ الأول (7 - 2 = 5) وبعدين print بتطبع الناتج.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اجعل الكمبيوتر يحسب &quot;5÷15&quot; ويطبع نتيجة الحساب في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(15 / 5)</pre>
+<div class="kq-why"><b>ليه:</b> علامة / بتعمل قسمة عادية والنتيجة بتطلع عدد عشري، فـ15 / 5 = 3.0 ودي اللي بتتطبع.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لطباعة &quot;Today is the 17th.7 days ago was the 10th&quot; في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;Today is the 17th. 7 days ago was the &quot; + str(17 - 7) + &quot;th.&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع اللي بين القوسين زي ما هو، وعلامات التنصيص بتخلّيه نص، فالناتج هو Today is the 17th. 7 days ago was the &quot; + str(17 - 7) + &quot;th. بالحرف.</div>
+</div>
+</article>
+<article class="kq" data-n="7">
+<div class="kq-head"><span class="kq-n">7</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اجعل الكمبيوتر يحسب &quot;2*5&quot; ويطبع &quot;.The answer is 10&quot; في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;The answer is &quot; + str(2 * 5))</pre>
+<div class="kq-why"><b>ليه:</b> الجمع بين نص ورقم لازم يتعمل بـstr، لأن بايثون بترفض تجمع str مع int مباشرة، والنتيجة بتطبع كنص واحد.</div>
+</div>
+</article>
+<article class="kq" data-n="8">
+<div class="kq-head"><span class="kq-n">8</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نوع البيانات الصحيح لما يلي.<br>print(&quot;50+30&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">نوع السلسلة النصية</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="9">
+<div class="kq-head"><span class="kq-n">9</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يطبع &quot;&lt;class &#x27;str&#x27;&gt;&quot; بشكل صحيح.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(type(&quot;1&quot;))</pre>
+<div class="kq-why"><b>ليه:</b> الدالة type بترجّع نوع القيمة، والنص بين علامات تنصيص نوعه str، فبتطبع &lt;class &#x27;str&#x27;&gt;.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-3" data-ch="3">
+<h2 class="kch-h"><span class="kch-num">3</span><span class="kch-name">المتغيرات</span><span class="kch-count">6 أسئلة</span></h2>
+<p class="kch-desc">سنتعلم عن “التعريف”، و”الإسناد”، و”إعادة الإسناد” للمتغيرات.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإنشاء المتغير score.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">score = 0</pre>
+<div class="kq-why"><b>ليه:</b> إنشاء المتغير بيكون بالشكل: الاسم على الشمال، علامة =، والقيمة على اليمين، فـscore بياخد القيمة 0.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لطباعة قيمة المتغير score في وحدة التحكم.<br>*المتغير score لديه قيمة بالفعل.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(score)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع قيمة المتغير score، مش اسمه، فالناتج هو اللي اتخزّن فيه.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>(1) أسند 0 إلى المتغير number<br>*حتى إذا ضغطت &quot;Run Code&quot;، فلن تتم طباعة أي شيء في وحدة التحكم.<br>بعد الإدخال، انقر على &quot;Answer&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">number = 0</pre>
+<div class="kq-why"><b>ليه:</b> إنشاء المتغير بيكون بالشكل: الاسم على الشمال، علامة =، والقيمة على اليمين، فـnumber بياخد القيمة 0.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">في السطر الثاني، أدخل البرنامج الذي تم إنشاؤه كما يلي.<br>(1) أسند 100 إلى المتغير number<br>*حتى إذا ضغطت &quot;Run Code&quot;، فلن تتم طباعة أي شيء في وحدة التحكم.<br>بعد الإدخال، انقر على &quot;Answer&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">number = 0
+number = 100</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">في السطر الثالث، أدخل البرنامج الذي تم إنشاؤه كما يلي.<br>(1) اطبع قيمة المتغير number في وحدة التحكم<br>اكتب برنامجا يطبع قيمة number في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">number = 0
+number = 10
+print(number)</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ابتداء من السطر الثاني، أدخل البرنامج الذي تم إنشاؤه كما يلي.<br>(1) أسند قيمة المتغير number زائد 10<br>(2) اطبع قيمة المتغير number في وحدة التحكم</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">number = 3
+number = number + 10
+print(number)</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-4" data-ch="4">
+<h2 class="kch-h"><span class="kch-num">4</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">8 أسئلة</span></h2>
+<p class="kch-desc">دعنا نراجع محتوى الفصول من 1 إلى 3 للتأكد من أنك تفهمه!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لطباعة &quot;Hello&quot; في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;Hello&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع اللي بين القوسين زي ما هو، وعلامات التنصيص بتخلّيه نص، فالناتج هو Hello بالحرف.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اطبع &quot;hello&quot; في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;hello&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> print بتطبع اللي بين القوسين زي ما هو، وعلامات التنصيص بتخلّيه نص، فالناتج هو hello بالحرف.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>حوّل الجملة &quot;Leave this text&quot; إلى تعليق.<br>*عند التنفيذ، ستتم طباعة الرسالة &quot;Make the first line a comment&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">#Leave this text
+print(&quot;Make the first line a comment&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> السطر اللي فيه # تعليق بيتخطاه المترجم، فالطباعة اللي بتظهر هي سطور print الشغّالة بس، وترتيبها هو اللي بيحدد شكل الخرج.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح الذي يجعل الكمبيوتر يحسب &quot;7+5&quot; ويطبع نتيجة الحساب في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(5 + 7)</pre>
+<div class="kq-why"><b>ليه:</b> الحساب بين الأقواس بيتنفّذ الأول (5 + 7 = 12) وبعدين print بتطبع الناتج.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر رمز الضرب الصحيح المستخدم في البرنامج.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">*</pre>
+<div class="kq-why"><b>ليه:</b> علامة الضرب في بايثون هي *، والنجمة الواحدة للضرب والاتنين ** للأس.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اجعل الكمبيوتر يحسب &quot;3*4&quot; ويطبع &quot;.The answer is 12&quot; في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(&quot;The answer is &quot; + str(3 * 4))</pre>
+<div class="kq-why"><b>ليه:</b> الجمع بين نص ورقم لازم يتعمل بـstr، لأن بايثون بترفض تجمع str مع int مباشرة، والنتيجة بتطبع كنص واحد.</div>
+</div>
+</article>
+<article class="kq" data-n="7">
+<div class="kq-head"><span class="kq-n">7</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإنشاء المتغير number.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">number = 0</pre>
+<div class="kq-why"><b>ليه:</b> إنشاء المتغير بيكون بالشكل: الاسم على الشمال، علامة =، والقيمة على اليمين، فـnumber بياخد القيمة 0.</div>
+</div>
+</article>
+<article class="kq" data-n="8">
+<div class="kq-head"><span class="kq-n">8</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>(1) أسند 5 إلى num<br>(2) اطبع قيمة num في وحدة التحكم</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 5
+print(num)</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-5" data-ch="5">
+<h2 class="kch-h"><span class="kch-num">5</span><span class="kch-name">جملة if</span><span class="kch-count">4 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم برنامج التفرع الشرطي الذي يقول: “إذا تحقق الشرط A، نفذ العملية A”.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">سؤال1 اختر الشكل الصحيح لبرنامج &quot;إذا...، فافعل شيئا&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">if condition:
+process</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها متزحزح للداخل، ولو الشرط False مفيش حاجة بتتنفّذ.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">سؤال2 اختر التعبير الشرطي &quot;قيمة المتغير num تساوي 50&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num == 50</pre>
+<div class="kq-why"><b>ليه:</b> ده التعبير الشرطي المطلوب: == بمعنى «يساوي»، وده اللي بيتحط بعد if أو جوه أي شرط.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي. (1)<br>أسند 100 إلى المتغير num<br>(2) إذا كان المتغير num يساوي 100، فاطبع &quot;Correct&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 100
+if num == 100:
+print(&quot;Correct&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها متزحزح للداخل، ولو الشرط False مفيش حاجة بتتنفّذ.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة الطباعة للبرنامج التالي.<br>num = 200<br>print(num == 100)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">False</pre>
+<div class="kq-why"><b>ليه:</b> المقارنة بترجّع قيمة منطقية: True لو الشرط اتحقق، وFalse لو ما اتحققش.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-6" data-ch="6">
+<h2 class="kch-h"><span class="kch-num">6</span><span class="kch-name">جمل if - else</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية كتابة برنامج تفرع شرطي يقول: “إذا تحقق الشرط A، نفذ العملية A. وإلا، نفذ العملية B”.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر الشكل الصحيح للبرنامج: إذا كان ~ فافعل A، وإلا فافعل B.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">if
+condition:
+:
+A
+else:
+B</pre>
+<div class="kq-why"><b>ليه:</b> else بتتنفّذ لما شرط if (وأي elif) يطلع False، فالبرنامج بيختار فرع واحد بس من الاتنين.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>(1) أسند 5 إلى المتغير num<br>(2) إذا كان المتغير num يساوي 10، فاطبع &quot;Win&quot;<br>(3) إذا لم يكن كذلك، فاطبع &quot;No prize&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 5
+if num == 10:
+print(&quot;Win&quot;)
+else:
+print(&quot;No prize&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيختار فرع واحد بس: كود if لو الشرط True، وكود else لو الشرط False، والاتنين لازم يكونوا متزحزحين جوه بعض.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يحتوي على التعبير الشرطي &quot;قيمة المتغير num تساوي 80 أو أقل&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num &lt;= 80</pre>
+<div class="kq-why"><b>ليه:</b> ده التعبير الشرطي المطلوب: &lt;= بمعنى «أصغر من أو يساوي»، وده اللي بيتحط بعد if أو جوه أي شرط.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يحتوي على التعبير الشرطي &quot;قيمة المتغير num أكبر من 30&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num &gt; 30</pre>
+<div class="kq-why"><b>ليه:</b> ده التعبير الشرطي المطلوب: &gt; بمعنى «أكبر من»، وده اللي بيتحط بعد if أو جوه أي شرط.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>(1) إذا كانت قيمة المتغير score تساوي 60 أو أكبر، فستكون &quot;Pass&quot;، وإلا فستكون &quot;Fail&quot;.<br>اطبع<br>*لا تحذف البرنامج المكتوب مسبقا، بل أدخل جزء التعبير الشرطي.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">score = 80
+if score &gt;= 60:
+print(&quot;Pass&quot;)
+else:
+print(&quot;Fail&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيختار فرع واحد بس: كود if لو الشرط True، وكود else لو الشرط False، والاتنين لازم يكونوا متزحزحين جوه بعض.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-7" data-ch="7">
+<h2 class="kch-h"><span class="kch-num">7</span><span class="kch-name">جمل elif</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية كتابة برنامج تفرع شرطي يقول: “إذا تحقق الشرط A، نفذ العملية A؛ وإلا إذا تحقق الشرط B، نفذ العملية B”.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يقول: &quot;إذا... فافعل A. وإلا، إذا... فافعل B.&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">If condition:
+A
+elif conditions:
+B</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها لازم يكون متزحزح للداخل، والنتيجة اللي بتتطبع هي فرع الشرط اللي اتحقق.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">من السطر بعد print(&quot;It&#x27;s 1&quot;)، أدخل البرنامج كما هو موضح أدناه.<br>(1) وإلا، إذا كان المتغير num يساوي 2، فاطبع &quot;2&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num=2
+if num == 1:
+print(&quot;It&#x27;s 1&quot;)
+elif num == 2:
+print(&quot;It&#x27;s 2&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيفحص if الأول، ولو فشل بيمشي على elif بالترتيب، وأول شرط يتحقق هو اللي بيتنفّذ والباقي بيتخطى.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أدخل البرنامج كما هو موضح أدناه، بدءا من السطر بعد print(&quot;Perfect score&quot;).<br>(1) وإلا، إذا كانت قيمة المتغير score تساوي 80 أو أكثر، فاطبع &quot;Pass&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">score = 82
+if score == 100:
+print(&quot;Perfect score&quot;)
+elif score &gt;= 80:
+print(&quot;Pass&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيفحص if الأول، ولو فشل بيمشي على elif بالترتيب، وأول شرط يتحقق هو اللي بيتنفّذ والباقي بيتخطى.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة الطباعة عند تشغيل البرنامج أدناه.<br>score = 62<br>if score == 100:<br>print(&quot;Perfect score&quot;)<br>elif score &gt;= 80:<br>print(&quot;Pass&quot;)<br>elif score &gt;= 60:<br>print(&quot;So close&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">So close</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ البرنامج كما هو موضح أدناه.<br>(1) أسند 5 إلى المتغير egg<br>(2) إذا كان المتغير egg يساوي 0، فاطبع &quot;Out of stock&quot;<br>(3) وإلا، إذا كان المتغير egg يساوي 3 أو أقل، فاطبع &quot;Low stock&quot;<br>(4) إذا لم يكن كذلك، فاطبع &quot;In stock&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">egg = 5
+if egg == 0:
+print(&quot;Out of stock&quot;)
+elif egg &lt;= 3:
+print(&quot;Low stock&quot;)
+else:
+print(&quot;In stock&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيفحص if الأول، ولو فشل بيمشي على elif بالترتيب، وأول شرط يتحقق هو اللي بيتنفّذ والباقي بيتخطى.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-8" data-ch="8">
+<h2 class="kch-h"><span class="kch-num">8</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">7 أسئلة</span></h2>
+<p class="kch-desc">دعنا نراجع محتوى الفصول من 5 إلى 7 للتأكد من أنك تفهمه!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ البرنامج كما هو موضح أدناه.<br>(1) أسند 7 إلى المتغير num<br>(2) إذا كان المتغير num يساوي 7، فاطبع &quot;Win&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 7
+if num == 7:
+print(&quot;Win&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها متزحزح للداخل، ولو الشرط False مفيش حاجة بتتنفّذ.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة الطباعة عند تشغيل البرنامج أدناه.<br>num = 10<br>print(num == 10)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">True</pre>
+<div class="kq-why"><b>ليه:</b> المقارنة بترجّع قيمة منطقية: True لو الشرط اتحقق، وFalse لو ما اتحققش.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">في السطر الثاني، أدخل البرنامج المنشأ كما يلي.<br>(1) إذا كانت قيمة المتغير score تساوي 60 أو أكثر، فاطبع &quot;Pass&quot;، وإلا فاطبع &quot;Fail&quot;<br>*يرجى إدخال التعبير الشرطي فقط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">score = 70
+if score &gt;= 60:
+print(&quot;Pass&quot;)
+else:
+print(&quot;Fail&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيختار فرع واحد بس: كود if لو الشرط True، وكود else لو الشرط False، والاتنين لازم يكونوا متزحزحين جوه بعض.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يحتوي على التعبير الشرطي &quot;قيمة المتغير num أقل من 20&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num &lt; 20</pre>
+<div class="kq-why"><b>ليه:</b> ده التعبير الشرطي المطلوب: &lt; بمعنى «أصغر من»، وده اللي بيتحط بعد if أو جوه أي شرط.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>(1) أسند 100 إلى المتغير num<br>(2) إذا كان المتغير num يساوي 100، فاطبع &quot;Win&quot;<br>(3) إذا لم يكن كذلك، فستتم طباعة &quot;No prize&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 100
+if num == 100:
+print(&quot;Win&quot;)
+else:
+print(&quot;No prize&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيختار فرع واحد بس: كود if لو الشرط True، وكود else لو الشرط False، والاتنين لازم يكونوا متزحزحين جوه بعض.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة الطباعة عند تشغيل البرنامج أدناه.<br>score = 92<br>if score == 100:<br>print(&quot;Perfect score&quot;)<br>elif score &gt;= 80:<br>print(&quot;Pass&quot;)<br>elif score &gt;= 60:<br>print(&quot;So close&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">Pass</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="7">
+<div class="kq-head"><span class="kq-n">7</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ البرنامج كما هو موضح أدناه.<br>(1) أسند 4 إلى المتغير num<br>(2) إذا كان المتغير num يساوي 3 أو أقل، فاطبع &quot;A&quot;<br>(3) وإلا، إذا كان num يساوي 6 أو أكثر، فاطبع &quot;B&quot;<br>(4) إذا لم يكن ذلك، فاطبع &quot;C&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 4
+if num &lt;= 3:
+print(&quot;It&#x27;s A&quot;)
+elif num &gt;= 6:
+print(&quot;It&#x27;s B&quot;)
+else:
+print(&quot;It&#x27;s C&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيفحص if الأول، ولو فشل بيمشي على elif بالترتيب، وأول شرط يتحقق هو اللي بيتنفّذ والباقي بيتخطى.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-9" data-ch="9">
+<h2 class="kch-h"><span class="kch-num">9</span><span class="kch-name">العامل المنطقي</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية كتابة واستخدام العوامل المنطقية “و” (and) و”أو” (or).</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يعني &quot;A and B&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">A and B</pre>
+<div class="kq-why"><b>ليه:</b> العامل and بيرجّع True بس لو الشرطين صح مع بعض؛ لو واحد منهم False النتيجة كلها False.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يعني &quot;A or B&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">A or B</pre>
+<div class="kq-why"><b>ليه:</b> العامل or بيرجّع True لو شرط واحد على الأقل صح، ومش لازم الاتنين.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة الطباعة للبرنامج التالي.<br>age = 20<br>if age &lt;= 18 or age &gt;= 60:<br>print(&quot;20% off&quot;)<br>else:<br>print(&quot;Regular price&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">Regular price</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>(1) إذا كان المتغير a يساوي 5 أو كان b يساوي 10، فاطبع &quot;The condition is met&quot;<br>*يرجى إدخال التعبير الشرطي فقط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">a = 5
+b = 10
+if a == 5 or b == 10:
+print(&quot;The condition is met&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها متزحزح للداخل، ولو الشرط False مفيش حاجة بتتنفّذ.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجا كما يلي.<br>(1) إذا كان المتغير a أكبر من أو يساوي 2 وكان b أكبر من أو يساوي 3، فاطبع &quot;The condition is met&quot;.<br>*أدخل التعبير الشرطي فقط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">a = 4
+b = 3
+if a &gt;= 2 and b &gt;= 3:
+print(&quot;The condition is met&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها متزحزح للداخل، ولو الشرط False مفيش حاجة بتتنفّذ.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-10" data-ch="10">
+<h2 class="kch-h"><span class="kch-num">10</span><span class="kch-name">العملية التكرارية</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية كتابة جملة “for” التي تكرر عملية معينة عددًا محددًا من المرات.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">كود</span></div>
+<div class="kq-text">عندما تقوم بكتابة &quot;تكرار طباعة كلمة apple على الشاشة 10 مرات&quot; كبرنامج، حدد ما تكتبه في بداية البرنامج.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإضافة 1 إلى المتغير i في كل مرة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">i = i + 1</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لتكرار عملية محددة 10 مرات.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for i in range(10):
+الكود الخاص بك</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجك كما يلي:<br>(1) اعرض &quot;Hello&quot; على الشاشة خمس مرات.<br>*استخدم &quot;i&quot; كاسم للمتغير، واستخدم range(5).</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for i in range(5):
+print(&quot;Hello&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجك كما يلي:<br>(1) اعرض &quot;Hello&quot; على الشاشة 7 مرات.<br>*استخدم &quot;i&quot; كاسم للمتغير، واستخدم range(7).</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for i in range(7):
+print(&quot;Hello&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-11" data-ch="11">
+<h2 class="kch-h"><span class="kch-num">11</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">8 أسئلة</span></h2>
+<p class="kch-desc">دعنا نراجع محتوى الفصول من 9 إلى 10 للتأكد من أنك تفهمه!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الذي يعني &quot;A or B&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">A or B</pre>
+<div class="kq-why"><b>ليه:</b> العامل or بيرجّع True لو شرط واحد على الأقل صح، ومش لازم الاتنين.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة تشغيل البرنامج التالي.<br>num = 9<br>if num &lt;= 3 or num &gt;= 7:<br>print(&quot;It&#x27;s A&quot;)<br>else:<br>print(&quot;It&#x27;s B&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">It&#x27;s A</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإضافة 1 إلى المتغير i في كل مرة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">i = i + 1</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر الخيار الصحيح لبرنامج يكرر عملية محددة 10 مرات.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for i in range(10):
+العملية المحددة</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة تشغيل البرنامج التالي.<br>for i in range(2):<br>print(&quot;hello&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">hello
+hello</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجك كما يلي:<br>(1) اطبع &quot;Good morning&quot; على الشاشة 10 مرات.<br>* استخدم &quot;i&quot; كاسم للمتغير و range(10).</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for i in range(10):
+print(&quot;Good morning&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="7">
+<div class="kq-head"><span class="kq-n">7</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجك كما يلي:<br>(1) إذا كانت قيمة المتغير a أكبر من أو تساوي 2، وقيمة المتغير b أكبر من أو تساوي 3، اطبع &quot;the condition is met&quot;<br>* أدخل العبارة الشرطية فقط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">a = 4
+b = 3
+if a &gt;= 2 and b &gt;= 3:
+print(&quot;the condition is met&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها متزحزح للداخل، ولو الشرط False مفيش حاجة بتتنفّذ.</div>
+</div>
+</article>
+<article class="kq" data-n="8">
+<div class="kq-head"><span class="kq-n">8</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجك كما يلي:<br>(1) اطبع &quot;Hello&quot; على الشاشة ثلاث مرات.<br>* استخدم &quot;i&quot; كاسم للمتغير و range(3).</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for i in range(3):
+print(&quot;Hello&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-12" data-ch="12">
+<h2 class="kch-h"><span class="kch-num">12</span><span class="kch-name">الدالة (1)</span><span class="kch-count">6 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية استخدام وكتابة الدوال التي تستقبل بيانات، وتنفذ عمليات محددة، وتعيد النتيجة.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر الطريقة الصحيحة لكتابة دالة تقوم بتقريب عدد.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">round(1.8)</pre>
+<div class="kq-why"><b>ليه:</b> round بتقرّب لأقرب عدد صحيح، ولو الكسر 0.5 بالظبط بتقرّب للعدد الزوجي الأقرب.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لطباعة رقم عشوائي.<br>* افترض أن عملية الاستيراد قد تمت بالفعل.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(random.random())</pre>
+<div class="kq-why"><b>ليه:</b> random.random بترجّع رقم عشري بين 0 و1 (1 مش داخلة)، فمقارنتها بـ0.7 معناها إن الاحتمال الأكبر للـFalse.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر الطريقة الصحيحة لكتابة دالة تقوم بتقريب عدد عشري إلى الأسفل.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(math.floor(10.5))</pre>
+<div class="kq-why"><b>ليه:</b> math.floor بتقرّب لتحت لأقرب عدد صحيح (ناحية الأصغر)، وده اللي بيفرقها عن round.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أدخل برنامجك كما يلي:<br>(1) استخدم دالة لتقريب العدد &quot;5.5&quot; وطباعته على الشاشة.<br>(2) استخدم دالة لتقريب العدد العشري &quot;8.8&quot; إلى أقرب عدد صحيح أصغر، وطباعته على الشاشة.<br>استخدم الدالتين &quot;math.floor&quot; و &quot;round&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import math
+print(round(5.5))
+print(math.floor(8.8))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجًا يطبع &quot;A bright day&quot; إذا كان الرقم العشوائي يساوي 0.5 أو أكثر، و &quot;Take it slow and do your best&quot; في غير ذلك.<br>أدخل التعبير الشرطي لـ &quot;إذا كانت القيمة العشوائية تساوي 0.5 أو أكثر&quot;.<br>استخدم الدالة &quot;random.random()&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import random
+if random.random() &gt;= 0.5:
+print(&quot;A bright day&quot;)
+else:
+print(&quot;Take it slow and do your best&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيختار فرع واحد بس: كود if لو الشرط True، وكود else لو الشرط False، والاتنين لازم يكونوا متزحزحين جوه بعض.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجًا يُعيد عددًا صحيحًا عشوائيًا كما يلي:<br>(1) استخدم الدالة &quot;random.random&quot; لإعادة عدد عشوائي.<br>(2) اضرب العدد العشوائي الناتج في 10.<br>(3) استخدم الدالة &quot;math.floor&quot; لإعادة عدد صحيح.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(math.floor(random.random() * 10))</pre>
+<div class="kq-why"><b>ليه:</b> math.floor بتقرّب لتحت لأقرب عدد صحيح (ناحية الأصغر)، وده اللي بيفرقها عن round.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-13" data-ch="13">
+<h2 class="kch-h"><span class="kch-num">13</span><span class="kch-name">الدالة (2)</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية استخدام وكتابة الدوال التي تستقبل بيانات، وتنفذ عمليات محددة، وتعيد النتيجة.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة البرنامج التالي.<br>print(max(20, 40, 60))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">60</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإنشاء دالة باسم calc مع وسيط باسم num.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calc(num):
+المعالجة</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وبعدها الاسم والأقواس، والكود اللي جواها مبيشتغلش غير لما تتنادى.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ما سيظهر على الشاشة بعد تشغيل البرنامج التالي.<br>def calc(num):<br>result = num * 3<br>return result<br>print(calc(5))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">15</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أضف برنامجًا يستدعي الدالة &quot;calc&quot;.<br>ضع الرقم &quot;3&quot; كوسيط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calc(num):
+result = num * 5
+return result
+print(calc(3))</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أضف إلى البرنامج المكتوب برنامجًا يقوم بإرجاع قيمة المتغير &quot;result&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calc(num):
+result = num * 7
+return result
+print(calc(10))</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-14" data-ch="14">
+<h2 class="kch-h"><span class="kch-num">14</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">8 أسئلة</span></h2>
+<p class="kch-desc">دعنا نراجع محتوى الفصول من 12 إلى 13 للتأكد من أنك تفهمه!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">يرجى تحديد الدالة الصحيحة لتقريب العدد.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">round(1.8)</pre>
+<div class="kq-why"><b>ليه:</b> round بتقرّب لأقرب عدد صحيح، ولو الكسر 0.5 بالظبط بتقرّب للعدد الزوجي الأقرب.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد نتيجة تشغيل البرنامج التالي.<br>print(max(20, 40, 60))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">60</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">يرجى اختيار البرنامج الصحيح لإخراج قيمة عددية عشوائية.<br>* افترض أنه تم استيراده مسبقًا.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(random.random())</pre>
+<div class="kq-why"><b>ليه:</b> random.random بترجّع رقم عشري بين 0 و1 (1 مش داخلة)، فمقارنتها بـ0.7 معناها إن الاحتمال الأكبر للـFalse.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة تشغيل البرنامج أدناه.<br>import math<br>print(math.floor(12.8))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">12</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجًا يُعيد عددًا صحيحًا عشوائيًا كما يلي:<br>(1) استخدم الدالة &quot;random.random&quot; لإعادة قيمة عددية عشوائية.<br>(2) اضرب القيمة العددية العشوائية المُعادة في 10.<br>(3) استخدم الدالة &quot;math.floor&quot; لإعادة عدد صحيح.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import math
+import random
+print(math.floor(random.random() * 10))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">يرجى تحديد البرنامج الصحيح لإنشاء دالة باسم الدالة calc واسم الوسيط num.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calc(num):
+المعالجة</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وبعدها الاسم والأقواس، والكود اللي جواها مبيشتغلش غير لما تتنادى.</div>
+</div>
+</article>
+<article class="kq" data-n="7">
+<div class="kq-head"><span class="kq-n">7</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أضف إلى البرنامج المكتوب سطرًا يُعيد قيمة المتغير &quot;result&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calc(num):
+result = num * 7
+return result
+print(calc(10))</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+<article class="kq" data-n="8">
+<div class="kq-head"><span class="kq-n">8</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أضف برنامجًا يستدعي الدالة &quot;calc&quot;.<br>استخدم &quot;3&quot; كوسيط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calc(num):
+result = num * 5
+return result
+print(calc(3))</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-15" data-ch="15">
+<h2 class="kch-h"><span class="kch-num">15</span><span class="kch-name">المصفوفة (1)</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية كتابة المصفوفات، واستخراج القيم منها، واستخدامها مع التكرار.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ضع القيم التالية في القائمة:<br>5، 10، 15<br>* لا يظهر أي ناتج حتى عند تشغيل البرنامج.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = [5, 10, 15]</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة تشغيل البرنامج التالي.<br>num = [5, 10, 15, 20, 25]<br>print(num[2])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">15</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اعرض جميع القيم الموجودة في القائمة على الشاشة.<br>* لا تُدخل القيم مباشرةً.<br>* دون حذف البرنامج المكتوب، أضف ما بداخل أقواس print إلى البرنامج.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = [5, 10, 15, 20, 25]
+print(num)</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر نتيجة تشغيل البرنامج التالي.<br>num = [1, 2, 3]<br>sum = 0<br>for i in range(3):<br>sum = sum + num[i]<br>print(sum)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">6</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اعرض طول القائمة على الشاشة.<br>* لا تُدخل رقم الطول مباشرةً.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = [5, 10, 15, 20, 25]
+print(len(num))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-16" data-ch="16">
+<h2 class="kch-h"><span class="kch-num">16</span><span class="kch-name">المصفوفة (2)</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">ستتعلم كيفية كتابة المصفوفات، واستخراج القيم منها، واستخدامها مع التكرار.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإنشاء مصفوفة تحتوي على أعداد صحيحة فقط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import array
+rank_array = array.array(&#x27;i&#x27;, [3, 1, 3, 2, 1])</pre>
+<div class="kq-why"><b>ليه:</b> array.array بتاخد نوع العناصر (&#x27;i&#x27; للأعداد الصحيحة) وبعدها القيم، والطباعة بتطلع بمكان محدد بالفهرسة اللي بتبدأ من 0.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر مخرجات البرنامج التالي.<br>import array<br>team_array = array.array(&#x27;i&#x27;, [10, 20, 30, 40, 50])<br>print(team_array[2])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">30</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أدخل البرنامج كما يلي:<br>(1) اكتب import array في بداية البرنامج.<br>(2) عيّن المتغير round_array باستخدام array.array(&#x27;i&#x27;, [1, 2, 3, 4, 5]).<br>(3) اطبع العنصرين 1 و4 من round_array في وحدة التحكم.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import array
+round_array = array.array(&#x27;i&#x27;, [1, 2, 3, 4, 5])
+print(round_array[1])
+print(round_array[4])</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر مخرجات البرنامج التالي.<br>import array<br>point_array = array.array(&#x27;i&#x27;, [8, 12, 15, 9, 11, 14])<br>print(len(point_array))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">6</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر مخرجات البرنامج التالي.<br>import numpy<br>read_array = numpy.array([35, 50, 62])<br>print(read_array + 3)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">[38 53 65]</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-17" data-ch="17">
+<h2 class="kch-h"><span class="kch-num">17</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">6 أسئلة</span></h2>
+<p class="kch-desc">دعنا نراجع محتوى الفصول من 15 إلى 16 للتأكد من أنك تفهمه!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ناتج تشغيل البرنامج التالي.<br>num = [5, 10, 15, 20, 25]<br>print(num[2])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">15</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اطبع جميع القيم الموجودة في القائمة على الشاشة.<br>* لا تكتب القيم مباشرةً.<br>* لا تحذف البرنامج المكتوب مسبقًا. أضف برنامجك داخل أقواس print.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = [5, 10, 15, 20, 25]
+print(num)</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ناتج تشغيل البرنامج التالي.<br>num = [1, 2, 3]<br>sum = 0<br>for i in range(3):<br>sum = sum + num[i]<br>print(sum)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">6</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ناتج تشغيل البرنامج التالي.<br>import array<br>team_array = array.array(&#x27;i&#x27;, [10, 20, 30, 40, 50])<br>print(team_array[2])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">30</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإنشاء مصفوفة من الأعداد الصحيحة فقط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import array
+rank_array = array.array(&#x27;i&#x27;, [3, 1, 3, 2, 1])</pre>
+<div class="kq-why"><b>ليه:</b> array.array بتاخد نوع العناصر (&#x27;i&#x27; للأعداد الصحيحة) وبعدها القيم، والطباعة بتطلع بمكان محدد بالفهرسة اللي بتبدأ من 0.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ناتج تشغيل البرنامج التالي.<br>import array<br>point_array = array.array(&#x27;i&#x27;, [8, 12, 15, 9, 11, 14])<br>print(len(point_array))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">6</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-18" data-ch="18">
+<h2 class="kch-h"><span class="kch-num">18</span><span class="kch-name">bool</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">سنراجع أنواع البيانات ونتعلم نوع bool.</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر مخرجات البرنامج التالي من الخيارات المتاحة.<br>True تعني تشغيل و False تعني إيقاف تشغيل لـ lamp_on.<br>lamp_on = True<br>if lamp_on:<br>print(&quot;ON&quot;)<br>else:<br>print(&quot;OFF&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">ON</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر مخرجات البرنامج التالي من الخيارات المتاحة.<br>is_ready = False<br>print(type(is_ready))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">&lt;class &#x27;bool&#x27;&gt;</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ما هو نوع البيانات للقيمة المعينة للمتغير team_name أدناه؟<br>team_name = &quot;False&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">str</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر ناتج البرنامج التالي من الخيارات المتاحة.<br>can_play = False<br>if can_play:<br>print(&quot;A&quot;)<br>else:<br>print(&quot;B&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">B</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">يشغّل البرنامج التالي مصباح الغرفة أو يطفئه وفقًا للوقت الحالي.<br>اختر ناتج هذا البرنامج من الخيارات المتاحة.<br>في المتغير lamp_on، تعني True أن المصباح يعمل، وتعني False أنه متوقف، وتمثل hour الوقت الحالي.<br>lamp_on = False<br>hour = 21<br>if hour &gt; 17 and hour &lt; 23:<br>lamp_on = True<br>else:<br>lamp_on = False<br>if lamp_on:<br>print(&quot;ON&quot;)<br>else:<br>print(&quot;OFF&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">ON</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-19" data-ch="19">
+<h2 class="kch-h"><span class="kch-num">19</span><span class="kch-name">الدوال (3)</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">دعنا نراجع كيفية استخدام وكتابة الدوال التي تستقبل بيانات، وتنفذ عملية معينة، وتعيد النتيجة!
+</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح الذي يستخدم math.floor.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import math
+print(math.floor(4.7))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر ناتج البرنامج التالي.<br>import math<br>print(math.floor(5.8))<br>print(round(5.8))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">5
+6</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر العبارة الصحيحة حول القيمة التي تم إرجاعها بواسطة random.random().</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">رقم من 0 إلى أقل من 1</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجًا يعرض عددًا صحيحًا عشوائيًا مكونًا من رقم واحد، كما يلي.<br>① اكتب import math و import random<br>② اعرض math.floor(random.random() * 10) على الشاشة</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import math
+import random
+print(math.floor(random.random() * 10))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">في البرنامج، أدخل تعبيرًا شرطيًا يقول إذا &quot;the random value is 0.7 or greater.&quot;<br>استخدم الدالة random.random().</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import random
+if random.random() &gt;= 0.7:
+print(&quot;Grand prize!&quot;)
+else:
+print(&quot;Consolation prize&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيختار فرع واحد بس: كود if لو الشرط True، وكود else لو الشرط False، والاتنين لازم يكونوا متزحزحين جوه بعض.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-20" data-ch="20">
+<h2 class="kch-h"><span class="kch-num">20</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">6 أسئلة</span></h2>
+<p class="kch-desc">دعنا نراجع محتوى الفصول من 18 إلى 19 للتأكد من أنك تفهمه!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر مخرجات البرنامج التالي من الخيارات المتاحة.<br>True تعني تشغيل و False تعني إيقاف تشغيل لـ lamp_on.<br>lamp_on = True<br>if lamp_on:<br>print(&quot;ON&quot;)<br>else:<br>print(&quot;OFF&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">ON</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ما هو نوع البيانات للقيمة المعينة للمتغير team_name أدناه؟<br>team_name = &quot;False&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">str</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر مخرجات البرنامج التالي من الخيارات المتاحة.<br>is_ready = False<br>print(type(is_ready))</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">&lt;class &#x27;bool&#x27;&gt;</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح الذي يستخدم math.floor.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import math
+print(math.floor(4.7))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجًا يعرض عددًا صحيحًا عشوائيًا مكونًا من رقم واحد، كما يلي.<br>① اكتب import math و import random<br>② اعرض math.floor(random.random() * 10) على الشاشة</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import math
+import random
+print(math.floor(random.random() * 10))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">في البرنامج، أدخل تعبيرًا شرطيًا يقول إذا &quot;the random value is 0.7 or greater.&quot;<br>استخدم الدالة random.random().</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">import random
+if random.random() &gt;= 0.7:
+print(&quot;Grand prize!&quot;)
+else:
+print(&quot;Consolation prize&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيختار فرع واحد بس: كود if لو الشرط True، وكود else لو الشرط False، والاتنين لازم يكونوا متزحزحين جوه بعض.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-21" data-ch="21">
+<h2 class="kch-h"><span class="kch-num">21</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">10 أسئلة</span></h2>
+<p class="kch-desc">لنقم بالمراجعة للتحقق مما إذا كنت قد فهمت بيانات if والحلقات والدوال!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أضف شرطًا ثانيًا إلى البرنامج الموضح، بحيث إذا كان A أصغر من B، فإن اطبع &quot;B is bigger&quot; إلى الشاشة.<br>يجب أن يكون التعبير الشرطي الثاني هو &quot;A &lt; B&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">A = 5
+B = 10
+if A &gt; B:
+print(&quot;A is bigger&quot;)
+elif A &lt; B:
+print(&quot;B is bigger&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيفحص if الأول، ولو فشل بيمشي على elif بالترتيب، وأول شرط يتحقق هو اللي بيتنفّذ والباقي بيتخطى.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر العامل الصحيح الذي يمثل &quot;multiple conditions being true at the same time&quot; (و).</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">and</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجًا يطبع &quot;Math is 100 points&quot; إذا كانت math تساوي 100 نقطة، ويطبع &quot;Math and English are 100 points&quot; if، ومن بين هذه النقاط، اللغة الإنجليزية أيضًا تساوي 100 نقطة.<br>ومع ذلك، لا تستخدم &quot; and &quot;، مما يعني &quot;and&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">math = 100
+english = 100
+if math == 100:
+print(&quot;Math is 100 points&quot;)
+if english == 100:
+print(&quot;Math and English are 100 points&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> جملة if بتشتغل بس لو الشرط بعدها True، والكود اللي جواها متزحزح للداخل، ولو الشرط False مفيش حاجة بتتنفّذ.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اكتب برنامجًا يقوم بما يلي.<br>(1) اطبع &quot;Good morning&quot; على الشاشة 7 مرات<br>* استخدم اسم المتغير name &quot;i&quot; وقم بتعيين القيمة 0 له أولاً.<br>* استخدم طريقة الكتابة التي تضيف 1.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">for i in range(7):
+print(&quot;Good morning&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد نتيجة تنفيذ البرنامج الآتي من بين الخيارات.<br>for i in range(3):<br>num = 100<br>print(num)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">ينتج عنه خطأ</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد نتيجة تنفيذ البرنامج الآتي من بين الخيارات.<br>for i in range(4):<br>print(&quot;0&quot;)<br>if i == 2:<br>print(&quot;1&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">00010</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="7">
+<div class="kq-head"><span class="kq-n">7</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج المكافئ للعبارة &quot;i = i + 5&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">i += 5</pre>
+<div class="kq-why"><b>ليه:</b> i += 5 اختصار لـi = i + 5، نفس النتيجة بس أقصر.</div>
+</div>
+</article>
+<article class="kq" data-n="8">
+<div class="kq-head"><span class="kq-n">8</span><span class="kq-type">كود</span></div>
+<div class="kq-text">لقد أنشأت دالة &quot;divide3&quot; تقسم القيمة إلى 3 أجزاء متساوية، لذا مرر القيمة &quot;12345&quot; إلى divide3 واطبع النتيجة على الشاشة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def divide3(num):
+result = num / 3
+return result
+print(divide3(12345))</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+<article class="kq" data-n="9">
+<div class="kq-head"><span class="kq-n">9</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح لإنشاء حركة الدالة motion وسائط.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def motion()
+البرنامج المراد تشغيله</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وبعدها الاسم والأقواس، والكود اللي جواها مبيشتغلش غير لما تتنادى.</div>
+</div>
+</article>
+<article class="kq" data-n="10">
+<div class="kq-head"><span class="kq-n">10</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ دالة mul تأخذ وسيطين.<br>(1) أنشئ دالة باسم &quot;mul&quot; مع أسماء الوسائط &quot;num1&quot; و &quot;num2&quot;<br>(2) قم بتعيين &quot;num1 x num2&quot; للمتغير &quot;result&quot;<br>(3) أعد المتغير &quot;result&quot;<br>(4) استدعِ الدالة mul مع الوسائط &quot;9&quot; و&quot;7&quot; واطبع النتيجة على الشاشة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def mul(num1, num2):
+result = num1 * num2
+return result
+print(mul(9, 7))</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-22" data-ch="22">
+<h2 class="kch-h"><span class="kch-num">22</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">6 أسئلة</span></h2>
+<p class="kch-desc">لنقم بالمراجعة للتحقق مما إذا كنت قد فهمت بيانات for والقوائم (المصفوفات)!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أنشئ برنامجًا يقوم بحساب &quot;7x7x7x7x7&quot;.<br>اكتب البرنامج على النحو التالي.<br>(1) أنشئ المتغير num وقم بتعيين قيمته إلى 1<br>(2) كرر العملية الحسابية &quot;num = num * 7&quot; خمس مرات<br>* بالنسبة لجملة for، استخدم range(5) بحيث تتكرر 5 مرات.<br>(3) في النهاية، اطبع قيمة المتغير num على الشاشة مرة واحدة</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 1
+for i in range(5):
+num = num * 7
+print(num)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر الخيار الذي يوضح بصورة صحيحة كيفية تغير قيمة المتغير i في البرنامج الآتي.<br>num = 1<br>for i in range(1, 8):<br>num = num * 2<br>print(num)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">1-&gt;2-&gt;3-&gt;4-&gt;5-&gt;6-&gt;7</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ستقوم بإنشاء برنامج يقوم بحساب &quot;5040/1/2/3/4/5&quot;.<br>اكتب البرنامج على النحو التالي.<br>(1) أنشئ المتغير num وقم بتعيين القيمة 5040 له<br>(2) كرر إسناد العملية الحسابية &quot;variable num divided by i&quot; إلى المتغير num خمس مرات<br>* بالنسبة لجملة for، استخدم range(1, 6) بحيث يتغير المتغير i من 1 إلى 5 بالترتيب.<br>(3) في النهاية، اطبع قيمة المتغير num على الشاشة مرة واحدة</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">num = 5040
+for i in range(1, 6):
+num = num / i
+print(num)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أدخل برنامجًا يقوم بطباعة القيمة &quot;57&quot; من المتغير mark_list على الشاشة.<br>لا تكتب &quot;57&quot; مباشرة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">mark_list = [48, 55, 74, 85, 63, 57, 91]
+print(mark_list[5])</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">أدخل برنامجًا يقوم بطباعة عدد القيم الموجودة في المتغير mark_list على الشاشة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">mark_list = [48, 55, 74, 85, 63, 57, 91]
+print(len(mark_list))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وكل print بتطبع سطرها، فالخرج هو مجموع الطباعات بالترتيب.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ستقوم بإنشاء برنامج يقوم بطباعة &quot;85 or above&quot; إذا كانت النتيجة 85 أو أعلى.<br>أنشئ برنامجك على النحو التالي.<br>(1) جملة for تتكرر لعدد القيم في المتغير mark_list<br>(2) في العملية المتكررة in (1)، إذا كانت قيمة المتغير mark_list تساوي 85 أو أعلى، اطبع &quot;85 or above&quot; على الشاشة</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">mark_list = [48, 55, 74, 85, 63, 57, 91]
+for i in range(len(mark_list)):
+if mark_list[i] &gt;= 85:
+print(&quot;85 or above&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-23" data-ch="23">
+<h2 class="kch-h"><span class="kch-num">23</span><span class="kch-name">جملة for والمصفوفة</span><span class="kch-count">5 أسئلة</span></h2>
+<p class="kch-desc">دعنا نتعلم كيفية دمج حلقات for مع المصفوفات لإخراج جميع القيم الموجودة في المصفوفة!
+</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد نتيجة تشغيل البرنامج التالي.<br>rank_list = [5, 7, 14, 11, 8, 6, 13]<br>print(rank_list[2])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">14</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد نتيجة تنفيذ البرنامج الآتي.<br>size_list = [8, 11, 14]<br>for i in range(3):<br>print(size_list[i])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">8
+11
+14</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد نتيجة تنفيذ البرنامج الآتي.<br>count_list = [3, 4, 5]<br>for i in range(len(count_list)):<br>print(count_list[i])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">3
+4
+5</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ستقوم بإنشاء برنامج يقوم بطباعة جميع قيم المتغير point_list على الشاشة.<br>أنشئ برنامجك على النحو التالي.<br>(1) اكتب القائمة بعد in، واطبع جميع قيم المتغير point_list<br>ومع ذلك، يجب أن يكون المتغير الذي يخزن كل قيمة مأخوذة من المتغير point_list هو نقطة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">point_list = [2, 5, 8, 11]
+for point in point_list:
+print(point)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ستقوم بإنشاء برنامج يقوم بطباعة جميع قيم المتغير word_list على الشاشة.<br>السلاسل المراد وضعها في word_list: Good morning, Good night, Hello<br>أنشئ برنامجك على النحو التالي.<br>(1) أضف قيمًا إلى المتغير word_list<br>(2) اكتب القائمة بعد in، واطبع جميع قيم المتغير word_list<br>ومع ذلك، يجب أن يكون المتغير الذي يخزن كل قيمة مأخوذة من المتغير word_list كلمة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">word_list = [&quot;Good morning&quot;, &quot;Good night&quot;, &quot;Hello&quot;]
+for word in word_list:
+print(word)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-24" data-ch="24">
+<h2 class="kch-h"><span class="kch-num">24</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">6 أسئلة</span></h2>
+<p class="kch-desc">لنقم بالمراجعة للتحقق مما إذا كنت قد فهمت التفرعات الشرطية المتداخلة التي تجمع بيانات if!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد نتيجة تنفيذ البرنامج الآتي.<br>size_list = [8, 11, 14]<br>for i in range(3):<br>print(size_list[i])</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">8
+11
+14</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ستقوم بإنشاء برنامج يقوم بطباعة جميع قيم المتغير point_list على الشاشة.<br>أنشئ البرنامج على النحو التالي.<br>(1) اكتب القائمة بعد in واطبع جميع قيم المتغير point_list.<br>استخدم النقطة المتغيرة للاحتفاظ بكل قيمة يتم إخراجها من المتغير point_list.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">point_list = [2, 5, 8, 11]
+for point in point_list:
+print(point)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ستقوم بإنشاء برنامج يقوم بطباعة جميع قيم المتغير word_list على الشاشة.<br>السلاسل المراد وضعها في word_list: good morning, good night, hello<br>أنشئ البرنامج على النحو التالي.<br>(1) أضف قيمًا إلى المتغير word_list.<br>(2) اكتب القائمة بعد in، واطبع جميع قيم المتغير word_list.<br>استخدم الكلمة المتغيرة للاحتفاظ بكل قيمة يتم إخراجها من المتغير word_list.<br>نسخة النص:<br>good morning good night hello</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">word_list = [&quot;good morning&quot;, &quot;good night&quot;, &quot;hello&quot;]
+for word in word_list:
+print(word)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ناتج البرنامج الآتي.<br>A = 500<br>B = 0<br>if A &gt;= 1:<br>B = B + 100<br>print(B)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">100</pre>
+<div class="kq-why"><b>ليه:</b> الناتج رقم لأن العملية كلها حسابية، فـprint بتطبع الرقم النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ناتج البرنامج الآتي.<br>weather = &quot;sunny&quot;<br>team = &quot;Team Blue&quot;<br>if weather == &quot;sunny&quot;:<br>if team == &quot;Team Red&quot;:<br>print(&quot;Destination is the park&quot;)<br>else:<br>print(&quot;Destination is the amusement park&quot;)<br>else:<br>print(&quot;Destination is the aquarium&quot;)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">الوجهة هي مدينة الملاهي</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">ستقوم بإنشاء برنامج يقوم، في حالة هطول الأمطار، بتغيير الوجهة حسب وقت اليوم، وإلا فإنه يذهب في نزهة.<br>إذا كان الجو ممطراً، فإن الوجهة هي دار السينما في الصباح، والمكتبة في الظهر، وإلا فالمنزل.<br>اتبع الخطوات التالية لإكمال البرنامج.<br>(1) قم بتفرع العملية بناءً على ما إذا كان المتغير weather ممطرًا أم لا.<br>(2) قم بإنشاء البرنامج لحالة المطر.<br>- إذا كان المتغير time هو الصباح، اطبع &quot;Let&#x27;s go to the movie theater&quot;.<br>- إذا كان المتغير time هو الظهر، اطبع &quot;Let&#x27;s go to the library&quot;.<br>- وإلا، اطبع &quot;Let&#x27;s stay home&quot;.<br>(3) إذا لم يكن المتغير weather ممطرًا، اطبع &quot;Let&#x27;s go for a walk&quot;.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">weather = &quot;rainy&quot;
+time = &quot;morning&quot;
+if weather == &quot;rainy&quot;:
+if time == &quot;morning&quot;:
+print(&quot;Let&#x27;s go to the movie theater&quot;)
+elif time == &quot;noon&quot;:
+print(&quot;Let&#x27;s go to the library&quot;)
+else:
+print(&quot;Let&#x27;s stay home&quot;)
+else:
+print(&quot;Let&#x27;s go for a walk&quot;)</pre>
+<div class="kq-why"><b>ليه:</b> البرنامج بيفحص if الأول، ولو فشل بيمشي على elif بالترتيب، وأول شرط يتحقق هو اللي بيتنفّذ والباقي بيتخطى.</div>
+</div>
+</article>
+</div>
+</section>
+<section class="kch" id="ch-25" data-ch="25">
+<h2 class="kch-h"><span class="kch-num">25</span><span class="kch-name">مراجعة الفهم</span><span class="kch-count">7 أسئلة</span></h2>
+<p class="kch-desc">لنقم بالمراجعة للتحقق مما إذا كنت قد فهمت الدوال والمخططات الانسيابية!</p>
+<div class="kq-list">
+<article class="kq" data-n="1">
+<div class="kq-head"><span class="kq-n">1</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">اختر البرنامج الصحيح الذي يمرر الوسائط الثلاثة &quot;3&quot; و &quot;5&quot; و &quot;10&quot; إلى الدالة &quot;calculation3&quot; ويطبع النتيجة على الشاشة.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(calculation3(3, 5, 10))</pre>
+<div class="kq-why"><b>ليه:</b> السطور بتتنفّذ بالترتيب من فوق لتحت، وprint بتطبع اللي بين القوسين في كل سطر، فالخرج هو الناتج النهائي بعد التنفيذ.</div>
+</div>
+</article>
+<article class="kq" data-n="2">
+<div class="kq-head"><span class="kq-n">2</span><span class="kq-type">كود</span></div>
+<div class="kq-text">تقوم بإنشاء برنامج حيث تعطي طباعة قيمة المتغير num1 على الشاشة نفس نتيجة حساب الدالة &quot;calculation3&quot;.<br>دون حذف البرنامج الأصلي، قم بإنشاء برنامجك فوق السطر print(num1).<br>(1) أنشئ المتغير &quot;num1&quot; وأسند إليه نتيجة الدالة &quot;calculation3&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calculation3(a, b, c):
+result = a * b * c
+return result
+num1 = calculation3(5, 10, 15)
+print(num1)</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+<article class="kq" data-n="3">
+<div class="kq-head"><span class="kq-n">3</span><span class="kq-type">كود</span></div>
+<div class="kq-text">تقوم بإنشاء برنامج حيث تعطي طباعة قيمة المتغير num2 على الشاشة نفس نتيجة حساب الدالة &quot;calculation3&quot;.<br>دون حذف البرنامج الأصلي، أنشئ برنامجك من السطر 7 فصاعدًا.<br>(1) قم بإنشاء المتغير &quot;num2&quot; وقم بتعيين نتيجة الدالة &quot;calculation3&quot; إليه، مع تمرير الوسائط &quot;4&quot; و &quot;4&quot; و &quot;4&quot;</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">def calculation3(a, b, c):
+result = a * b * c
+return result
+num1 = calculation3(5, 10, 15)
+print(num1)
+num2 = calculation3(4, 4, 4)
+print(num2)</pre>
+<div class="kq-why"><b>ليه:</b> الدالة بتتعرف بـdef وجواها الحساب، وreturn بترجّع الناتج للمكان اللي نادى الدالة عشان يتطبع.</div>
+</div>
+</article>
+<article class="kq" data-n="4">
+<div class="kq-head"><span class="kq-n">4</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">تقوم الدالة min بإرجاع أصغر قيمة بين وسائطها.<br>اختر البرنامج الذي يطبع أصغر قيمة بين num1 و num2 و num3.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">print(min(num1, num2, num3))</pre>
+<div class="kq-why"><b>ليه:</b> min بترجّع أصغر قيمة من الوسائط اللي بتتمرر لها.</div>
+</div>
+</article>
+<article class="kq" data-n="5">
+<div class="kq-head"><span class="kq-n">5</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">حدد ناتج البرنامج الآتي.<br>score_list = [70, 80, 66, 88, 92]<br>for score in score_list:<br>if score &gt;= 80:<br>print(score)</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">80
+88
+92</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+<article class="kq" data-n="6">
+<div class="kq-head"><span class="kq-n">6</span><span class="kq-type">كود</span></div>
+<div class="kq-text">اكتب برنامجًا يطبع فقط قيم المتغير score التي تساوي 80 أو أعلى.<br>لا تقم بحذف البرنامج الأصلي.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">score_list = [70, 80, 66, 88, 92]
+for score in score_list:
+if score &gt;= 80:
+print(score)</pre>
+<div class="kq-why"><b>ليه:</b> اللوب for بيلف على range أو على عناصر القائمة، وكل دورة بتنفّذ السطور اللي جواه، فالخرج بيتكرر أو بيتطبع عنصر عنصر.</div>
+</div>
+</article>
+<article class="kq" data-n="7">
+<div class="kq-head"><span class="kq-n">7</span><span class="kq-type">اختيار</span></div>
+<div class="kq-text">يُستخدم المخطط الانسيابي أدناه لتحديد ما إذا كان الشخص يستطيع ركوب الأفعوانية أم لا.<br>من بين الخيارات أدناه، اختر العبارة الخاطئة بناءً على ما يمكن استنتاجه من هذا المخطط الانسيابي.</div>
+<textarea class="kq-ans" rows="2" spellcheck="false" placeholder="اكتب إجابتك هنا…"></textarea>
+<div class="kq-acts"><button type="button" class="kq-btn kq-show">شوف الإجابة</button><button type="button" class="kq-btn kq-clear">مسح</button></div>
+<div class="kq-key" hidden>
+<div class="kq-keylabel">الإجابة الصح</div>
+<pre class="kq-code" dir="ltr">إذا كان عمرك 12 سنة أو أكثر وكان طولك 140 سم أو أكثر، يمكنك الركوب بمفردك.</pre>
+<div class="kq-why"><b>ليه:</b> ده البرنامج اللي بيحقق المطلوب: بيبدأ بالتعريف أو الإسناد اللي السؤال طلبه، وبعدها الخطوة اللي بتطلع النتيجة المطلوبة على الشاشة.</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<div class="kfoot">المصدر: ملف أسئلة كيرو — بايثون (25 فصل، 153 سؤال) اللي أومر بعته.</div>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.kchip');
+  var chs=document.querySelectorAll('.kch');
+  function pick(ch){
+    chs.forEach(function(s){ s.hidden = (ch!=='all' && s.getAttribute('data-ch')!==ch); });
+    chips.forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-ch')===ch); });
+    window.scrollTo(0,0);
+  }
+  chips.forEach(function(b){ b.addEventListener('click',function(){ pick(b.getAttribute('data-ch')); }); });
+  document.addEventListener('click',function(ev){
+    var t=ev.target;
+    if(!t||!t.closest) return;
+    var card=t.closest('.kq');
+    if(!card) return;
+    if(t.classList.contains('kq-show')){
+      var key=card.querySelector('.kq-key');
+      key.hidden=false;
+      card.classList.add('is-done');
+      try{ var seen=JSON.parse(localStorage.getItem('qureo_seen')||'{}');
+        seen[card.closest('.kch').getAttribute('data-ch')+'-'+card.getAttribute('data-n')]=1;
+        localStorage.setItem('qureo_seen',JSON.stringify(seen)); }catch(e){}
+    } else if(t.classList.contains('kq-clear')){
+      card.querySelector('.kq-ans').value='';
+      card.querySelector('.kq-key').hidden=true;
+      card.classList.remove('is-done');
+    }
+  });
+  pick('all');
+})();
+</script>
+
+</body>
+  </html>
