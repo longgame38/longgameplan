@@ -78,7 +78,8 @@ async function questions(subject) {
    own questions and sources, and the questions each team member may face */
 async function outline(subject, question, srcList, team) {
   const list = (srcList || []).map(function (x, i) { return '[' + (i + 1) + '] ' + x.t + ' — ' + x.u; }).join('\n');
-  const members = (team || []).length ? (team || []).join(' · ') : '٤ أعضاء (اكتب أسماءهم في الغلاف)';
+  const names = (team && team.names) ? team.names : (Array.isArray(team) ? team : []);
+  const members = names.length ? names.join(' · ') : '٤ أعضاء (اكتب أسماءهم في الغلاف)';
   const user = [
     'المادة: ' + clean(subject, 60),
     'موضوع البحث: ' + clean(question, 500),
@@ -187,6 +188,35 @@ function exportHtml(o) {
    write on, and a done checklist), the defence questions, the final check
    and the source list. It is a worksheet, never a finished essay.
    ------------------------------------------------------------------ */
+
+/* "أحمد، سارة / المدرسة: ... / المعلم: ... / التاريخ: ..." -> a team block */
+function parseTeam(text) {
+  const out = { names: [], school: '', teacher: '', date: '' };
+  String(text || '').split(/\n|،|,/).forEach(function (part) {
+    const t = part.trim();
+    if (!t) return;
+    let m = t.match(/^(?:المدرسة|المدرسه|مدرسه|مدرسة)\s*[:：-]\s*(.+)$/);
+    if (m) { out.school = m[1].trim(); return; }
+    m = t.match(/^(?:المعلم|المعلمه|المعلمة|الأستاذ|الاستاذ|استاذ)\s*[:：-]\s*(.+)$/);
+    if (m) { out.teacher = m[1].trim(); return; }
+    m = t.match(/^(?:التاريخ|تاريخ)\s*[:：-]\s*(.+)$/);
+    if (m) { out.date = m[1].trim(); return; }
+    out.names.push(t.replace(/^\d+\s*[.)-]\s*/, '').trim());
+  });
+  out.names = out.names.filter(Boolean).slice(0, 5);
+  return out;
+}
+
+const ROLES = ['باحث', 'كاتب', 'مراجع ومصادر', 'عارض', 'عضو فريق'];
+
+function teamInfo(team) {
+  const t = team || {};
+  const names = (t.names || []).filter(Boolean).slice(0, 5);
+  const roles = (t.roles || []).filter(Boolean);
+  const rows = [];
+  for (let i = 0; i < 5; i++) rows.push({ n: i + 1, name: names[i] || '', role: roles[i] || ROLES[i] });
+  return { rows: rows, school: t.school || '', teacher: t.teacher || '', date: t.date || '' };
+}
 
 /* the plan text is markdown-ish; pull the sections out of it */
 function splitSections(planText) {
@@ -304,18 +334,36 @@ function exportDoc(o) {
     return '<li value="' + n + '"><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><br><span class="u">[' + n + '] ' + esc(x.u) + '</span></li>';
   };
 
+  const team = teamInfo(o.team);
+  const slot = function (v) { return v ? esc(v) : '……………………………………………………'; };
   const cover = '<div class="cover"><div class="kicker">جمهورية مصر العربية · نظام البكالوريا المصرية · تانية بكالوريا</div>'
     + '<h1>' + esc(o.title || o.question || '') + '</h1>'
     + '<div class="sub">' + esc(o.subject || '') + '</div>'
     + '<table>'
-    + '<tr><td>الفريق</td><td>………………………………………………………………</td></tr>'
-    + '<tr><td>المدرسة</td><td>………………………………………………………………</td></tr>'
-    + '<tr><td>المعلم</td><td>………………………………………………………………</td></tr>'
-    + '<tr><td>التاريخ</td><td>………………………………………………………………</td></tr>'
+    + '<tr><td>عنوان البحث</td><td>' + slot(o.title || o.question || '') + '</td></tr>'
+    + '<tr><td>المادة</td><td>' + slot(o.subject || '') + '</td></tr>'
+    + team.rows.map(function (r) {
+      return '<tr><td>الطالب ' + ['١', '٢', '٣', '٤', '٥'][r.n - 1] + '</td><td>' + slot(r.name) + '</td></tr>';
+    }).join('')
+    + '<tr><td>المدرسة</td><td>' + slot(team.school) + '</td></tr>'
+    + '<tr><td>المعلم</td><td>' + slot(team.teacher) + '</td></tr>'
+    + '<tr><td>التاريخ</td><td>' + slot(team.date) + '</td></tr>'
     + '</table>'
     + '<p class="cover-note">ملف عمل: خطة وأسئلة ومصادر ومساحة للكتابة. النص النهائي بيكتبه الطالب بنفسه.</p></div>';
 
+  const teamPage = '<div class="page"><h2>بيانات الفريق</h2>'
+    + '<table class="tm"><tr><th>#</th><th>الاسم</th><th>الدور</th><th>التوقيع</th></tr>'
+    + team.rows.map(function (r) {
+      return '<tr><td class="box">' + ['١', '٢', '٣', '٤', '٥'][r.n - 1] + '</td><td>' + (r.name ? esc(r.name) : '') + '</td><td>' + esc(r.role) + '</td><td></td></tr>';
+    }).join('')
+    + '</table>'
+    + '<h3>توزيع الشغل</h3>'
+    + '<p class="muted">باحث: يجمع المصادر ويقرأ. كاتب: يحوّل الإجابات لفقرات بأسلوبه. مراجع ومصادر: يتأكد إن كل معلومة ليها مصدر ويكتب المراجع. عارض: يجهّز العرض ويتدرب على المناقشة.</p>'
+    + '<h3>ملاحظات الفريق</h3>' + ruledLines(8)
+    + '<p class="rule">المناقشة فردية: كل عضو بيتسأل عن الجزء اللي اشتغل عليه.</p></div>';
+
   const index = '<div class="page"><h2>الفهرس</h2><ol class="idx">'
+    + '<li>بيانات الفريق</li>'
     + '<li>منهجية البحث</li>'
     + '<li>الجدول الزمني للجلسات</li>'
     + sections.map(function (s2) { return '<li>' + esc(s2.title) + '</li>'; }).join('')
@@ -389,6 +437,11 @@ function exportDoc(o) {
     + '.idx{font-size:14px;line-height:1.9;padding:0 20px 0 0}'
     + '.meth{background:#fffdf8;border:1px solid #ece5d8;border-radius:8px;padding:7px 10px;margin-bottom:7px}'
     + '.meth p{font-size:12.5px;color:#4a443a;margin:2px 0 0}'
+    + '.tm{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}'
+    + '.tm th,.tm td{border:1px solid #e2dbcd;padding:9px 10px;text-align:right}'
+    + '.tm th{background:#f6f1e6;color:#6b5628}'
+    + '.tm td.box{text-align:center;width:44px;color:#8a6a2a;font-weight:700}'
+    + '.cover td{padding:5px 12px}'
     + '.tl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}'
     + '.tl th,.tl td{border:1px solid #e2dbcd;padding:6px 8px;text-align:right}'
     + '.tl th{background:#f6f1e6;color:#6b5628}'
@@ -409,7 +462,7 @@ function exportDoc(o) {
     + '.cite p{margin:0 0 4px}'
     + '.rule{margin-top:14px;background:#f6f1e6;border-right:4px solid #a8843f;padding:8px 10px;font-size:11.5px}'
     + '</style></head><body>'
-    + cover + index + method + timeline + sectionPages + defencePage + finalCheck + sourcesPage
+    + cover + teamPage + index + method + timeline + sectionPages + defencePage + finalCheck + sourcesPage
     + '</body></html>';
 }
 
@@ -423,4 +476,4 @@ function buildIndex(planText) {
   return '<ol>' + heads.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>';
 }
 
-module.exports = { SUBJECTS, RULE, plan, outline, questions, review, sources, exportHtml, exportDoc, buildIndex, dropSections, splitSections, splitDefence };
+module.exports = { SUBJECTS, RULE, ROLES, plan, outline, questions, review, sources, exportHtml, exportDoc, buildIndex, dropSections, splitSections, splitDefence, parseTeam, teamInfo };
