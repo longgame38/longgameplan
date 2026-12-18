@@ -5,6 +5,7 @@
 const crypto = require('crypto');
 const { solveWithFallback } = require('./providers');
 const { CHAPTERS, QUESTIONS } = require('./practice');
+const { QUREO } = require('./qureo_python');
 const plan = require('./schedule');
 const hard = require('./hardq');
 const research = require('./research');
@@ -62,8 +63,9 @@ const BTN_RESEARCH = 'البحث';
 const BTN_SOLVE = 'ورقة حل';
 const BTN_PLAN = 'الجدول';
 const BTN_HARD = 'أسئلة صعبة';
+const BTN_QUR = 'كيرو — بايثون';
 const MAIN_KB = {
-  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_RESEARCH }, { text: BTN_SOLVE }], [{ text: BTN_SUBJECTS }]],
+  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_QUR }, { text: BTN_RESEARCH }], [{ text: BTN_SOLVE }, { text: BTN_SUBJECTS }]],
   resize_keyboard: true,
   is_persistent: true,
   input_field_placeholder: 'اكتب سؤالك أو اختار من الأزرار'
@@ -291,6 +293,51 @@ function shapeAnswer(d) {
   const trap = String(d.trap || '').trim();
   if (trap) out.push('<b>خد بالك</b>\n' + esc(trap));
   return out.join('\n\n');
+}
+
+/* ------------------------------ qureo python ------------------------------ */
+function qureoTotal() { return QUREO.reduce((n, c) => n + c.qs.length, 0); }
+
+function qureoEntry() {
+  const rows = [];
+  let row = [];
+  QUREO.forEach((c, i) => {
+    row.push({ text: c.seq + ' · ' + c.name, callback_data: 'qc|' + i });
+    if (row.length === 2) { rows.push(row); row = []; }
+  });
+  if (row.length) rows.push(row);
+  rows.push([{ text: '🔙 القائمة', callback_data: 'menu' }]);
+  return {
+    text: '<b>كيرو — بايثون</b>\n' + QUREO.length + ' فصل · ' + qureoTotal() + ' سؤال من منصة كيرو، بترتيب المنصة.\nاختار الفصل:',
+    kb: { inline_keyboard: rows }
+  };
+}
+
+function qureoQ(ch, i) {
+  const c = QUREO[ch];
+  if (!c) return qureoEntry();
+  const k = Math.max(0, Math.min(i, c.qs.length - 1));
+  const q = c.qs[k];
+  const rows = [[{ text: '👀 شوف الإجابة', callback_data: 'qa|' + ch + '|' + k }]];
+  if (k + 1 < c.qs.length) rows.push([{ text: 'السؤال اللي بعده', callback_data: 'qq|' + ch + '|' + (k + 1) }]);
+  rows.push([{ text: '🔙 الفصول', callback_data: 'qr0' }]);
+  return {
+    text: '<b>' + esc(c.seq + ' · ' + c.name) + '</b>\nسؤال ' + (k + 1) + ' من ' + c.qs.length + '\n\n' + esc(q.q),
+    kb: { inline_keyboard: rows }
+  };
+}
+
+function qureoA(ch, i) {
+  const c = QUREO[ch];
+  const q = c.qs[i];
+  const rows = [];
+  if (i + 1 < c.qs.length) rows.push([{ text: 'السؤال اللي بعده', callback_data: 'qq|' + ch + '|' + (i + 1) }]);
+  rows.push([{ text: '🔙 الفصول', callback_data: 'qr0' }]);
+  return {
+    text: '<b>' + esc(c.seq + ' · ' + c.name) + '</b>\nسؤال ' + (i + 1) + ' من ' + c.qs.length
+      + '\n\n<b>الإجابة الصح</b>\n<code>' + esc(q.a) + '</code>\n\n<b>ليه</b>\n' + esc(q.why),
+    kb: { inline_keyboard: rows }
+  };
 }
 
 /* ------------------------------ hard questions ------------------------------ */
@@ -621,6 +668,22 @@ async function onCallback(cq) {
     const v = await dayView(chatId, idx);
     return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: 'تم ✅\n\n' + v.text, reply_markup: v.kb });
   }
+  if (parts[0] === 'qr' || parts[0] === 'qr0') {
+    const v = qureoEntry();
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: v.text, reply_markup: v.kb });
+  }
+  if (parts[0] === 'qc') {
+    const v = qureoQ(Number(parts[1]), Number(parts[2]) || 0);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: v.text, reply_markup: v.kb });
+  }
+  if (parts[0] === 'qq') {
+    const v = qureoQ(Number(parts[1]), Number(parts[2]) || 0);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: v.text, reply_markup: v.kb });
+  }
+  if (parts[0] === 'qa') {
+    const v = qureoA(Number(parts[1]), Number(parts[2]) || 0);
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: v.text, reply_markup: v.kb });
+  }
   if (parts[0] === 'ask') return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
   if (parts[0] === 'again') return send(chatId, 'ابعت المسألة الجديدة.', { reply_markup: MAIN_KB });
   if (parts[0] === 'exam') { practice.delete(chatId); return startPractice(chatId, null); }
@@ -930,6 +993,11 @@ async function onMessage(msg) {
   if (text === '/practice' || text === BTN_EXAM) return startPractice(chatId, null);
   if (text === BTN_ASK) {
     return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
+  }
+  if (text === BTN_QUR || text === '/qureo') {
+    const v = qureoEntry();
+    console.log('[tg] qureo entry chat=%s chapters=%d', chatId, QUREO.length);
+    return send(chatId, v.text, { reply_markup: v.kb });
   }
   if (text === BTN_HARD || text === '/hard') {
     const e = hardEntry();
