@@ -360,8 +360,10 @@ async function dayView(chatId, index) {
   const mask = await plan.getMask(identityOf(chatId));
   const done = (mask & (1 << index)) !== 0;
   const text = (done ? '✅ ' : '') + plan.dayText(index);
+  const token = await plan.saveLink(chatId);
   const kb = { inline_keyboard: [
     [{ text: done ? '✔️ متعلم عليه خلص' : '✅ علّم إن خلص', callback_data: 'done|' + index }],
+    [{ text: '🔗 افتح جدولك على الموقع', url: SITE + '/?k=' + token }],
     [{ text: '🔙 رجوع للجدول', callback_data: 'pg|' + Math.floor(index / PAGE) }]
   ] };
   return { text, kb };
@@ -611,6 +613,11 @@ async function onCallback(cq) {
   if (parts[0] === 'done') {
     const idx = Number(parts[1]);
     await plan.markDay(identityOf(chatId), idx);
+    // the day is done, so every session inside it is done on the site too
+    const dDone = plan.days()[idx];
+    if (dDone) {
+      for (const ss of dDone.sessions) { await plan.setSession(chatId, ss.id, true); }
+    }
     const v = await dayView(chatId, idx);
     return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: 'تم ✅\n\n' + v.text, reply_markup: v.kb });
   }
