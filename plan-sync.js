@@ -114,10 +114,14 @@
     }
     var done = j.done || [];
     var byId = {};
+    // what this browser already ticked before it was linked: keep it, send it up
+    var local = checks().filter(function (c) { return c.getAttribute('aria-checked') === 'true'; })
+      .map(function (c) { return c.getAttribute('data-id'); });
     checks().forEach(function (c) { byId[c.getAttribute('data-id')] = c; });
     done.forEach(function (id) {
       var c = byId[id];
       if (c && c.getAttribute('aria-checked') !== 'true') c.click();
     });
+    local.forEach(function (id) { if (done.indexOf(id) < 0) post(id, true); });
   }).catch(function () {});
 })();
