@@ -2,8 +2,9 @@
    the bot uses. The bot hands out a link with a short code (?k=...); the code ties
    this browser to that chat, so a session ticked here shows up in the bot and back.
 
-   It drives the page's own day picker (nav.sp-daypick) instead of adding a second
-   strip, and keeps the floating prayer bar from covering the last line. */
+   The page already filters days with the hidden attribute and its own picker, so
+   this only adds: an "all days" chip, the link box, the sync, and room at the
+   bottom for the floating prayer bar. */
 (function () {
   'use strict';
   var KEY = 'lg_plan_k';
@@ -19,11 +20,11 @@
   function checks() { return [].slice.call(document.querySelectorAll('.sp-check')); }
   if (!cards().length) return;   // only the page that has the plan
 
-  /* ---------- one day at a time, driven by the page's own picker ---------- */
   var cs = cards();
   var nav = document.querySelector('.sp-daypick');
+  var host = document.querySelector('.sp-days');
   var todayCard = document.querySelector('.sp-day.is-today') || cs[0];
-  var current = todayCard ? todayCard.getAttribute('data-day') : 'all';
+  var current = todayCard ? String(todayCard.getAttribute('data-day')) : 'all';
 
   function normalise(num) {
     var v = String(num == null ? '' : num);
@@ -42,40 +43,33 @@
   function show(num) {
     current = normalise(num);
     cs.forEach(function (c) {
-      c.style.display = (current === 'all' || c.getAttribute('data-day') === current) ? '' : 'none';
+      var on = current === 'all' || String(c.getAttribute('data-day')) === current;
+      if (on) c.removeAttribute('hidden'); else c.setAttribute('hidden', '');
+    });
+    [].slice.call(document.querySelectorAll('.sp-days')).forEach(function (g) {
+      var any = [].slice.call(g.children).some(function (c) { return !c.hasAttribute('hidden'); });
+      if (any) g.removeAttribute('hidden'); else g.setAttribute('hidden', '');
+      var prev = g.previousElementSibling;
+      if (prev && (prev.tagName === 'H2' || prev.tagName === 'H3')) {
+        if (any) prev.removeAttribute('hidden'); else prev.setAttribute('hidden', '');
+      }
     });
     if (nav) {
       [].slice.call(nav.children).forEach(function (b) {
-        var isOn = b.getAttribute('data-day') === current;
+        var isOn = normalise(dayOfChip(b)) === current;
         b.classList.toggle('is-on', isOn);
         b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       });
     }
-    // a week with no visible day keeps its heading out of the way too
-    [].slice.call(document.querySelectorAll('.sp-days')).forEach(function (g) {
-      var any = [].slice.call(g.children).some(function (c) { return c.style.display !== 'none'; });
-      g.style.display = any ? '' : 'none';
-      var prev = g.previousElementSibling;
-      while (prev && prev.tagName !== 'H2' && prev.tagName !== 'H3' && prev.className.indexOf('sp-days') < 0) {
-        if (prev.classList.contains('sp-week') || prev.tagName === 'P') break;
-        prev = prev.previousElementSibling;
-      }
-      if (prev && (prev.tagName === 'H2' || prev.tagName === 'H3')) prev.style.display = any ? '' : 'none';
-    });
   }
 
   if (nav) {
-    // an "all days" chip in front of the page's own chips
     var allBtn = document.createElement('button');
     allBtn.type = 'button';
     allBtn.className = 'sp-daybtn';
     allBtn.setAttribute('data-day', 'all');
     allBtn.innerHTML = '<span class="sp-daybtn-n">الكل</span><span class="sp-daybtn-d">الأيام</span>';
     nav.insertBefore(allBtn, nav.firstChild);
-
-    [].slice.call(nav.children).forEach(function (b, i) {
-      if (!b.getAttribute('data-day')) b.setAttribute('data-day', b === allBtn ? 'all' : String(i));
-    });
 
     nav.addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.sp-daybtn') : null;
@@ -85,19 +79,15 @@
     }, true);
   }
   show(current);
-  // the page repaints its own picker after load; keep our view in step
-  setTimeout(function () { show(current); }, 900);
 
-  /* the floating prayer bar sits over the last lines; give the page room */
   var style = document.createElement('style');
   style.textContent = 'body{padding-bottom:150px !important}'
-    + '.sp-daypick{scroll-behavior:smooth}'
+    + '.sp-days[hidden]{display:none !important}'
+    + 'h2[hidden],h3[hidden]{display:none !important}'
     + '.plan-link{margin:0 0 12px;padding:10px 12px;border:1px dashed #c9a15c;border-radius:12px;background:#fffdf8;font-size:12.5px;color:#5f574c}'
     + '.plan-link input{width:120px;padding:6px 8px;border:1px solid #e8e1d4;border-radius:8px;font:inherit;direction:ltr;text-align:center}'
     + '.plan-link button{margin-inline-start:8px;padding:6px 10px;border-radius:8px;border:0;background:#0e4f4a;color:#fff;font:inherit;font-size:12px;cursor:pointer}';
   document.head.appendChild(style);
-
-  var host = document.querySelector('.sp-days');
 
   /* ---------- the link code ---------- */
   if (!token) {
