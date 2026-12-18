@@ -192,12 +192,19 @@ async function onCallback(cq) {
     sst.set(chatId, { step: 'q' });
     return send(chatId, solverUi.INTRO, { reply_markup: subjectKb() });
   }
+  if (parts[0] === 'rteamskip') {
+    const s3 = st.get(chatId);
+    if (!s3 || !s3.question) return api('answerCallbackQuery', { callback_query_id: cq.id, text: 'ابدأ من الأول', show_alert: false }).catch(function () {});
+    s3.team = { names: [] };
+    await api('answerCallbackQuery', { callback_query_id: cq.id, text: 'تمام' }).catch(function () {});
+    return makePlan(chatId, s3);
+  }
   if (parts[0] === 'exp') {
     const s = st.get(chatId);
     if (!s || !s.planText) return send(chatId, 'ابدأ بحث جديد الأول.');
     try {
-      const html = research.exportDoc({ subject: s.subject, title: s.title || s.question, question: s.question, planText: s.planText, sources: s.sources });
-      const htmlPrint = research.exportDoc({ subject: s.subject, title: s.title || s.question, question: s.question, planText: s.planText, sources: s.sources , shortSources: true });
+      const html = research.exportDoc({ subject: s.subject, title: s.title || s.question, question: s.question, planText: s.planText, sources: s.sources, team: s.team });
+      const htmlPrint = research.exportDoc({ subject: s.subject, title: s.title || s.question, question: s.question, planText: s.planText, sources: s.sources, team: s.team, shortSources: true });
       const pdfmod = require('./pdf');
       if (pdfmod.available()) {
         try {
@@ -266,6 +273,29 @@ async function solvePhoto(chatId, msg) {
   return solveSheet(chatId, '', data);
 }
 
+async function makePlan(chatId, s2) {
+  await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(function () {});
+  const src = research.sources(s2.subject, s2.question);
+  let planText;
+  try { planText = await research.outline(s2.subject, s2.question, src, s2.team); }
+  catch (e) {
+    console.error('[tg2] plan failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
+    return send(chatId, 'مقدرتش أجهّز الخطة دلوقتي. ابعت سؤالك تاني بعد شوية.');
+  }
+  s2.planText = planText; s2.sources = src; s2.step = 'plan';
+  st.set(chatId, s2);
+  console.log('[tg2] plan chat=%s subject=%s chars=%d', chatId, s2.subject, planText.length);
+  await send(chatId, withRule(sourcesText(src)));
+  return send(chatId, withRule('<b>خطة البحث</b>\n' + esc(planText)), { reply_markup: planKb() });
+}
+
+const TEAM_PROMPT = '<b>بيانات الفريق</b>\nابعتلي في رسالة واحدة:\n'    + '• أسماء الطلاب (كل اسم في سطر أو بينهم فاصلة — لحد ٥)\n'    + '• المدرسة: ...\n• المعلم: ...\n• التاريخ: ...\n\n'    + '<i>مثال:\nأحمد علي، سارة محمد\nالمدرسة: مدرسة النور\nالمعلم: أ. حسن\nالتاريخ: ٢٩ مارس ٢٠٢٧</i>';
+function askTeam(chatId, s2) {
+  s2.step = 'team';
+  st.set(chatId, s2);
+  return send(chatId, TEAM_PROMPT, { reply_markup: { inline_keyboard: [[{ text: '⏭️ تخطّى (تتكتب بالقلم)', callback_data: 'rteamskip' }]] } });
+}
+
 async function onMessage(msg) {
   const chatId = msg.chat && msg.chat.id;
   if (!chatId) return;
@@ -284,21 +314,14 @@ async function onMessage(msg) {
     return send(chatId, WELCOME, { reply_markup: subjectKb() });
   }
   const s = st.get(chatId);
+  if (s && s.step === 'team') {
+    s.team = research.parseTeam(text);
+    st.set(chatId, s);
+    return makePlan(chatId, s);
+  }
   if (s && s.step === 'question') {
     s.question = text;
-    await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(function () {});
-    const src = research.sources(s.subject, s.question);
-    let planText;
-    try { planText = await research.outline(s.subject, s.question, src); }
-    catch (e) {
-      console.error('[tg2] plan failed chat=%s %s', chatId, String((e && e.message) || e).slice(0, 200));
-      return send(chatId, 'مقدرتش أجهّز الخطة دلوقتي. ابعت سؤالك تاني بعد شوية.');
-    }
-    s.planText = planText; s.sources = src; s.step = 'plan';
-    st.set(chatId, s);
-    console.log('[tg2] plan chat=%s subject=%s chars=%d', chatId, s.subject, planText.length);
-    await send(chatId, withRule(sourcesText(src)));
-    return send(chatId, withRule('<b>خطة البحث</b>\n' + esc(planText)), { reply_markup: planKb() });
+    return askTeam(chatId, s);
   }
   if (s && s.step === 'draft') {
     await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(function () {});
