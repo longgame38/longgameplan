@@ -93,6 +93,7 @@ async function outline(subject, question, srcList, team) {
     '## الفهرس',
     'قائمة الأقسام بأرقامها زي ما هيظهر في البحث (بدون أرقام صفحات، هتتحسب آلياً).',
     '## خطة الأقسام',
+    'عدد الأقسام: من ٩ لـ١٢ قسم بالظبط (مقدمة + أقسام رئيسية + خاتمة). كل قسم بياخد صفحة كاملة في الملف، فخليه قسم حقيقي مش سطر.',
     'لكل قسم:',
     'استخدم ٣ علامات مربع (###) قبل عنوان كل قسم بالظبط، زي: ### القسم ١: المقدمة',
     '- المحتوى المطلوب: سطرين بالظبط.',
@@ -105,7 +106,7 @@ async function outline(subject, question, srcList, team) {
     '- لو معلومة مش في المصادر: اكتب «محتاج مصدر» واقترح يدور فين، ومتقولهاش كحقيقة.',
     '- ممنوع أي فقرة جاهزة من نص البحث. إطار وأسئلة ومصادر بس.'
   ].join('\n');
-  const r = await solveRaw({ system: SYS, user: user, maxTokens: 1900 });
+  const r = await solveRaw({ system: SYS, user: user, maxTokens: 2600 });
   return r.text;
 }
 
@@ -179,43 +180,131 @@ function exportHtml(o) {
 }
 
 
-/* A4, RTL, page numbers, cover and index — prints to PDF in one click */
+/* ------------------------------------------------------------------
+   The file the student prints: 15-20 A4 pages, one page per section.
+   Cover, index, method, session timeline, one page per section (what to
+   write, the questions to answer, the sources with links, ruled space to
+   write on, and a done checklist), the defence questions, the final check
+   and the source list. It is a worksheet, never a finished essay.
+   ------------------------------------------------------------------ */
+
+/* the plan text is markdown-ish; pull the sections out of it */
+function splitSections(planText) {
+  const out = [];
+  let inPlan = false;
+  let cur = null;
+  String(planText || '').split('\n').forEach(function (raw) {
+    const line = raw.trim();
+    const h = line.match(/^(#{2,4})\s*(.*)$/);
+    if (h) {
+      const lvl = h[1].length;
+      const name = h[2].trim();
+      if (/^خطة الأقسام/.test(name)) { inPlan = true; cur = null; return; }
+      if (lvl <= 2) { inPlan = false; cur = null; return; }
+      if (inPlan && lvl >= 3) {
+        cur = { title: name.replace(/[:：]\s*$/, ''), need: '', questions: [], refs: [] };
+        out.push(cur);
+      }
+      return;
+    }
+    if (!inPlan || !cur) return;
+    const t = line.replace(/^[-•*]\s*/, '').trim();
+    if (!t) return;
+    if (/^(المحتوى المطلوب|المطلوب)\s*[:：]/.test(t)) { cur.need = t.replace(/^[^:：]*[:：]\s*/, ''); return; }
+    if (/^الأسئلة|^أسئلة/.test(t)) return;
+    if (/^(مصادره|المصادر)\s*[:：]?/.test(t)) {
+      cur.refs = (t.match(/\[(\d+)\]/g) || []).map(function (x) { return Number(x.replace(/\D/g, '')); });
+      return;
+    }
+    const q = t.match(/^(\d+)\s*[.)\-]\s*(.+)$/);
+    if (q) { cur.questions.push(q[2].trim()); return; }
+    if (!cur.need) cur.need = t;
+    else if (!cur.questions.length && !cur.refs.length) cur.need = (cur.need + ' ' + t).slice(0, 400);
+  });
+  return out;
+}
+
+/* the member-by-member defence questions, kept as their own page */
+function splitDefence(planText) {
+  const out = [];
+  let on = false;
+  let cur = null;
+  String(planText || '').split('\n').forEach(function (raw) {
+    const line = raw.trim();
+    const h = line.match(/^(#{2,4})\s*(.*)$/);
+    if (h) {
+      const lvl = h[1].length;
+      const name = h[2].trim();
+      if (/^أسئلة المناقشة/.test(name)) { on = true; cur = null; return; }
+      if (lvl <= 2) { on = false; cur = null; return; }
+      if (on && lvl >= 3) { cur = { title: name, lines: [] }; out.push(cur); }
+      return;
+    }
+    if (!on || !cur) return;
+    const t = line.replace(/^[-•*]\s*/, '').trim();
+    if (!t) return;
+    if (/^الأسئلة|^أسئلة/.test(t)) return;
+    cur.lines.push(t);
+  });
+  return out;
+}
+
+function ruledLines(n) {
+  let out = '';
+  for (let i = 0; i < n; i++) out += '<div class="ln"></div>';
+  return '<div class="lines">' + out + '</div>';
+}
+
+function refsLine(refs, sources) {
+  const picks = (refs || []).map(function (n) { return (sources || [])[n - 1]; }).filter(Boolean);
+  if (!picks.length) return '<p class="muted">مصادر القسم: اختار من صفحة المصادر اللي في آخر الملف، وسجّل رقمها هنا.</p>';
+  return '<ul class="refs">' + picks.map(function (x, i) {
+    return '<li>[' + (refs[i] || '') + '] ' + esc(x.t) + ' <span class="u">' + esc(hostOf(x.u)) + '</span></li>';
+  }).join('') + '</ul>';
+}
+
+const METHOD_STEPS = [
+  ['١. اختار سؤالك وحدوده', 'اكتب سؤال البحث في سطر واحد، وحدد إيه اللي داخل فيه وإيه اللي برّه. السؤال العام بيرجّع بحث عام.'],
+  ['٢. اجمع مصادرك الأول', 'قبل ما تكتب أي سطر: ٤–٦ مصادر على الأقل، واحد منها مصدر رسمي أو أكاديمي. سجّل كل مصدر (اسم الموقع/الكتاب + اللينك) في صفحة المصادر.'],
+  ['٣. اقرأ وسجّل', 'مع كل مصدر: اكتب ٣ نقاط بكلامك إنت + رقم الصفحة أو اللينك. متنسخش جملة زي ما هي.'],
+  ['٤. اكتب كل قسم بسؤال', 'جاوب أسئلة القسم الأول في المساحة المسطّرة، وبعدها حوّل إجاباتك لفقرات. كل فقرة فيها فكرة واحدة ومصدرها جنبها [n].'],
+  ['٥. راجع قبل التسليم', 'اقرأ بصوت عالي، شيل أي جملة مش فاهمها، وتأكد إن كل رقم أو تاريخ جنبه مصدره.'],
+  ['٦. الذكاء الاصطناعي', 'مسموح للفهم والتلخيص وترتيب الأفكار، بشرط التحقق من المعلومة وتوثيق المصدر والإشارة إنك استخدمته. ممنوع نسخ نص جاهز.']
+];
+
+const SESSIONS = [
+  ['٢٢ ديسمبر', 'سؤال البحث + المصادر الأولية'],
+  ['١١ يناير', 'القسم ١ و٢ مكتوبين بمسودة أولى'],
+  ['١٠ فبراير', 'القسم ٣ و٤ + توثيق المصادر'],
+  ['٢٢ فبراير', 'باقي الأقسام + الخاتمة'],
+  ['١٦ مارس', 'المراجعة النهائية والتنسيق'],
+  ['٢٩ مارس ٢٠٢٧', 'العرض النهائي والمناقشة']
+];
+
+const FINAL_CHECKS = [
+  'الغلاف فيه كل البيانات',
+  'الفهرس مطابق للأقسام',
+  'كل قسم فيه مصادره',
+  'كل رقم أو تاريخ جنبه [n]',
+  'مفيش جملة منسوخة',
+  'المصادر مكتوبة بشكل موحّد',
+  'الخاتمة فيها إجابة سؤال البحث',
+  'قرأت الملف كامل قبل التسليم'
+];
+
 function exportDoc(o) {
-  const src = (o.sources || []).map(function (s, i) {
+  const short = !!o.shortSources;
+  const sources = o.sources || [];
+  const sections = splitSections(o.planText);
+  const defence = splitDefence(o.planText);
+
+  const srcItem = function (x, i) {
     const n = i + 1;
-    if (o.shortSources) return '<li value="' + n + '">' + esc(s.t) + '<br><span class="u">[' + n + '] ' + esc(hostOf(s.u)) + '</span></li>';
-    return '<li value="' + n + '"><a href="' + esc(s.u) + '">' + esc(s.t) + '</a><br><span class="u">[' + n + '] ' + esc(s.u) + '</span></li>';
-  }).join('');
-  const body = esc(dropSections(o.planText, ['بيانات الغلاف', 'الفهرس'])).split('\n').map(function (line) {
-    const t = line.trim();
-    if (!t) return '<p class="sp"></p>';
-    if (/^#{1,2}\s/.test(t)) return '<h2>' + esc(t.replace(/^#+\s*/, '')) + '</h2>';
-    if (/^#{3,4}\s/.test(t)) return '<h3>' + esc(t.replace(/^#+\s*/, '')) + '</h3>';
-    if (/^-\s/.test(t)) return '<p class="li">• ' + esc(t.replace(/^-\s*/, '')) + '</p>';
-    return '<p>' + esc(t) + '</p>';
-  }).join('');
-  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
-    + '<title>بحث — ' + esc(o.subject || '') + '</title><style>'
-    + '@page{size:A4;margin:20mm 18mm 22mm}'
-    + '@page{@bottom-center{content:"صفحة " counter(page);font-size:11px;color:#777}}'
-    + 'body{font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;line-height:1.95;color:#1d1b17;margin:0}'
-    + '.cover{page-break-after:always;text-align:center;padding-top:55mm}'
-    + '.cover .kicker{letter-spacing:.12em;font-size:12px;color:#8a6a2a}'
-    + '.cover h1{font-size:30px;margin:14px 0 6px;line-height:1.4}'
-    + '.cover .sub{color:#5f574c;font-size:14px;margin-bottom:34px}'
-    + '.cover table{margin:0 auto;border-collapse:collapse;font-size:14px}'
-    + '.cover td{padding:7px 14px;border-bottom:1px solid #e8e1d4;text-align:right}'
-    + '.cover td:first-child{color:#8a6a2a;font-weight:700;white-space:nowrap}'
-    + 'h2{font-size:19px;color:#0e4f4a;border-bottom:2px solid #c9a15c;padding-bottom:5px;margin:26px 0 12px;page-break-after:avoid}'
-    + 'h3{font-size:16px;color:#221f1b;margin:18px 0 6px;page-break-after:avoid}'
-    + 'p{margin:0 0 9px;font-size:14.5px}.li{margin:0 0 7px;padding-right:10px}'
-    + '.sp{height:8px}'
-    + 'ol{padding:0 22px 0 0}ol li{font-size:13.5px;margin-bottom:9px}'
-    + '.u{color:#8b8375;font-size:11.5px;direction:ltr;display:inline-block}'
-    + '.rule{background:#f6f1e6;border-right:4px solid #a8843f;padding:10px 12px;font-size:13px;margin-top:22px}'
-    + '.index{page-break-after:always}.index ol{font-size:15px;line-height:2.1}'
-    + '</style></head><body>'
-    + '<div class="cover"><div class="kicker">جمهورية مصر العربية · نظام البكالوريا المصرية · تانية بكالوريا</div>'
+    if (short) return '<li value="' + n + '">' + esc(x.t) + '<br><span class="u">[' + n + '] ' + esc(hostOf(x.u)) + '</span></li>';
+    return '<li value="' + n + '"><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><br><span class="u">[' + n + '] ' + esc(x.u) + '</span></li>';
+  };
+
+  const cover = '<div class="cover"><div class="kicker">جمهورية مصر العربية · نظام البكالوريا المصرية · تانية بكالوريا</div>'
     + '<h1>' + esc(o.title || o.question || '') + '</h1>'
     + '<div class="sub">' + esc(o.subject || '') + '</div>'
     + '<table>'
@@ -223,11 +312,104 @@ function exportDoc(o) {
     + '<tr><td>المدرسة</td><td>………………………………………………………………</td></tr>'
     + '<tr><td>المعلم</td><td>………………………………………………………………</td></tr>'
     + '<tr><td>التاريخ</td><td>………………………………………………………………</td></tr>'
-    + '</table></div>'
-    + '<div class="index"><h2>الفهرس</h2>' + buildIndex(o.planText) + '</div>'
-    + body
-    + '<h2>المراجع (رقم المرجع جنب كل فقرة)</h2><ol>' + src + '</ol>'
-    + '<p class="rule">' + RULE + ' واذكر إنك استخدمت مساعد ذكاء اصطناعي في التخطيط، مع ذكر المصادر اللي رجعت لها.</p>'
+    + '</table>'
+    + '<p class="cover-note">ملف عمل: خطة وأسئلة ومصادر ومساحة للكتابة. النص النهائي بيكتبه الطالب بنفسه.</p></div>';
+
+  const index = '<div class="page"><h2>الفهرس</h2><ol class="idx">'
+    + '<li>منهجية البحث</li>'
+    + '<li>الجدول الزمني للجلسات</li>'
+    + sections.map(function (s2) { return '<li>' + esc(s2.title) + '</li>'; }).join('')
+    + (defence.length ? '<li>أسئلة المناقشة</li>' : '')
+    + '<li>المراجعة النهائية</li>'
+    + '<li>المصادر</li>'
+    + '</ol></div>';
+
+  const method = '<div class="page"><h2>منهجية البحث</h2>'
+    + METHOD_STEPS.map(function (m) { return '<div class="meth"><b>' + esc(m[0]) + '</b><p>' + esc(m[1]) + '</p></div>'; }).join('')
+    + '<h3>شكل كتابة المصدر</h3>'
+    + '<div class="cite"><p><b>كتاب:</b> اسم المؤلف، سنة النشر، عنوان الكتاب، دار النشر، الصفحة.</p>'
+    + '<p><b>موقع:</b> اسم الموقع، عنوان الصفحة، اللينك، تاريخ الزيارة.</p>'
+    + '<p><b>مثال:</b> وزارة التربية والتعليم، قرارات البكالوريا، moe.gov.eg، زُرت الموقع في ١٢/٢٠٢٦.</p></div>'
+    + '<p class="rule">' + RULE + '</p></div>';
+
+  const timeline = '<div class="page"><h2>الجدول الزمني للجلسات</h2>'
+    + '<table class="tl"><tr><th>الجلسة</th><th>اللي لازم يخلص قبلها</th><th>عملته؟</th></tr>'
+    + SESSIONS.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="box">☐</td></tr>'; }).join('')
+    + '</table>'
+    + '<h3>خطة الشغل بين الجلسات</h3>' + ruledLines(13) + '</div>';
+
+  const sectionPages = sections.map(function (s2, i) {
+    const qs = s2.questions.length
+      ? '<ol class="qs">' + s2.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>'
+      : '<p class="muted">الأسئلة: اكتب هنا الأسئلة اللي هتجاوب عليها في القسم ده.</p>';
+    return '<div class="page sec">'
+      + '<div class="sechead"><span class="num">' + (i + 1) + '</span><h2>' + esc(s2.title) + '</h2></div>'
+      + '<h3>المطلوب في القسم</h3><p>' + esc(s2.need || 'اكتب في سطرين إيه اللي القسم ده لازم يغطيه.') + '</p>'
+      + '<h3>أسئلة تتجاوب في القسم</h3>' + qs
+      + '<h3>مصادره</h3>' + refsLine(s2.refs, sources)
+      + '<h3>مساحة الكتابة</h3>' + ruledLines(15)
+      + '<div class="chk"><b>خلصت القسم؟</b> ☐ جاوبت كل الأسئلة &nbsp; ☐ كل فقرة ليها مصدر &nbsp; ☐ الكلام بأسلوبي &nbsp; ☐ راجعته بصوت عالي</div>'
+      + '</div>';
+  }).join('');
+
+  const defencePage = defence.length
+    ? '<div class="page"><h2>أسئلة المناقشة</h2>'
+      + defence.map(function (m) {
+        return '<h3>' + esc(m.title) + '</h3><ul class="qs2">' + m.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+      }).join('')
+      + '<p class="rule">المناقشة فردية: كل عضو بيتسأل عن الجزء اللي اشتغل عليه.</p></div>'
+    : '';
+
+  const finalCheck = '<div class="page"><h2>المراجعة النهائية قبل التسليم</h2>'
+    + FINAL_CHECKS.map(function (t) { return '<p class="ck">☐ ' + esc(t) + '</p>'; }).join('')
+    + '<h3>ملاحظات قبل التسليم</h3>' + ruledLines(13) + '</div>';
+
+  const sourcesPage = '<div class="page"><h2>المصادر</h2>'
+    + '<p class="muted">سجّل كل مصدر استخدمته فعلًا. اللي تحت دي نقطة بداية للبحث — راجعها واختار منها.</p>'
+    + '<ol class="srcs">' + sources.map(srcItem).join('') + '</ol>'
+    + '<h3>مصادرك الإضافية</h3>' + ruledLines(8)
+    + '<p class="rule">' + RULE + ' واذكر إنك استخدمت مساعد ذكاء اصطناعي في التخطيط، مع ذكر المصادر اللي رجعت لها.</p></div>';
+
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<title>بحث — ' + esc(o.subject || '') + '</title><style>'
+    + '@page{size:A4;margin:16mm 15mm 18mm}'
+    + 'body{font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;line-height:1.75;color:#1d1b17;margin:0;font-size:13px}'
+    + '.page{page-break-after:always}'
+    + '.cover{page-break-after:always;text-align:center;padding-top:50mm}'
+    + '.cover .kicker{letter-spacing:.12em;font-size:12px;color:#8a6a2a}'
+    + '.cover h1{font-size:28px;margin:14px 0 6px;line-height:1.4}'
+    + '.cover .sub{color:#5f574c;font-size:14px;margin-bottom:30px}'
+    + '.cover table{margin:0 auto;border-collapse:collapse;font-size:14px}'
+    + '.cover td{padding:6px 14px;border-bottom:1px solid #e8e1d4;text-align:right}'
+    + '.cover td:first-child{color:#8a6a2a;font-weight:700;white-space:nowrap}'
+    + '.cover-note{margin-top:26px;color:#6b6355;font-size:12px}'
+    + 'h2{font-size:19px;color:#0e4f4a;border-bottom:2px solid #c9a15c;padding-bottom:4px;margin:0 0 12px}'
+    + 'h3{font-size:13.5px;color:#221f1b;margin:13px 0 5px}'
+    + 'p{margin:0 0 6px}'
+    + '.idx{font-size:14px;line-height:1.9;padding:0 20px 0 0}'
+    + '.meth{background:#fffdf8;border:1px solid #ece5d8;border-radius:8px;padding:7px 10px;margin-bottom:7px}'
+    + '.meth p{font-size:12.5px;color:#4a443a;margin:2px 0 0}'
+    + '.tl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}'
+    + '.tl th,.tl td{border:1px solid #e2dbcd;padding:6px 8px;text-align:right}'
+    + '.tl th{background:#f6f1e6;color:#6b5628}'
+    + '.tl td.box{text-align:center;width:60px}'
+    + '.sechead{display:flex;align-items:center;gap:8px;margin-bottom:6px}'
+    + '.sechead .num{background:#0e4f4a;color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}'
+    + '.sechead h2{border:0;margin:0;padding:0;flex:1;font-size:17px}'
+    + '.qs,.qs2{padding:0 18px 0 0;margin:0}.qs li,.qs2 li{font-size:12.5px;margin-bottom:3px}'
+    + '.refs{padding:0 18px 0 0;margin:0;list-style:none}.refs li{font-size:12px;color:#4a443a;margin-bottom:2px}'
+    + '.u{color:#8b8375;font-size:10.5px;direction:ltr;display:inline-block}'
+    + '.muted{color:#8b8375;font-size:11.5px}'
+    + '.lines{margin-top:4px}'
+    + '.ln{height:7mm;border-bottom:1px dotted #c9c1b1}'
+    + '.chk{margin-top:9px;background:#eef5f1;border-right:4px solid #0e4f4a;border-radius:8px;padding:7px 10px;font-size:11.5px}'
+    + '.ck{font-size:12.5px;margin:0 0 4px}'
+    + '.srcs{padding:0 18px 0 0}.srcs li{font-size:12px;margin-bottom:5px}'
+    + '.cite{background:#fffdf8;border:1px solid #ece5d8;border-radius:8px;padding:7px 10px;font-size:12px;color:#4a443a}'
+    + '.cite p{margin:0 0 4px}'
+    + '.rule{margin-top:14px;background:#f6f1e6;border-right:4px solid #a8843f;padding:8px 10px;font-size:11.5px}'
+    + '</style></head><body>'
+    + cover + index + method + timeline + sectionPages + defencePage + finalCheck + sourcesPage
     + '</body></html>';
 }
 
@@ -241,4 +423,4 @@ function buildIndex(planText) {
   return '<ol>' + heads.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>';
 }
 
-module.exports = { SUBJECTS, RULE, plan, outline, questions, review, sources, exportHtml, exportDoc, buildIndex, dropSections };
+module.exports = { SUBJECTS, RULE, plan, outline, questions, review, sources, exportHtml, exportDoc, buildIndex, dropSections, splitSections, splitDefence };
