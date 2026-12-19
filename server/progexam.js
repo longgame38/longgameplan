@@ -317,7 +317,9 @@ async function onMessage(chatId, msg, text, ctx) {
     state.delete(chatId);
     return send(chatId, 'تم. اختار امتحان:', { reply_markup: menuKb() });
   }
-  return send(chatId, 'البوت ده للامتحانات بس.\nاختار امتحان من القائمة:', { reply_markup: menuKb() });
+  // any other input: reset the reply keyboard (old sections' buttons) and show the exam list
+  await send(chatId, 'البوت ده للامتحانات بس 👇', { reply_markup: mainKb() });
+  return send(chatId, listText(), { reply_markup: menuKb() });
 }
 
 module.exports = { onMessage, onCallback, mainKb, menuKb, BTN, listText, EXAMS };
