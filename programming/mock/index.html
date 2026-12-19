@@ -108,7 +108,7 @@ function submit(auto){
   var essays='<h2>الأسئلة المقالية — الإجابات النموذجية</h2>';
   ES.forEach(function(e){ essays+='<div class="card"><div class="qhead"><span class="num">'+e.n+'</span><span class="unit">مقالي · ٣ درجات</span></div><p class="stem">'+e.t+' — '+e.q+'</p><div class="answer"><b>الإجابة النموذجية:</b> '+e.a+'</div></div>'; });
   var box=document.getElementById('resultBox');
-  box.innerHTML='<div class="result"><div style="font-size:20px;font-weight:800;color:#0e4f4a">النتيجة في الاختيار من متعدد: '+g+' من '+QS.length+'</div><div>صحيح: '+g+' · خطأ: '+b+' · بدون إجابة: '+u+' · والأسئلة المقالية ١٠ أسئلة بإجاباتها النموذجية أدناه'</div></div>'+
+  box.innerHTML='<div class="result"><div style="font-size:20px;font-weight:800;color:#0e4f4a">النتيجة في الاختيار من متعدد: '+g+' من '+QS.length+'</div><div>صحيح: '+g+' · خطأ: '+b+' · بدون إجابة: '+u+' · والأسئلة المقالية ١٠ أسئلة بإجاباتها النموذجية أدناه</div></div>'+
     (rows? '<h2>مراجعة الأسئلة التي أخطأت فيها</h2>'+rows : '<p>لا أخطاء في الاختيار من متعدد.</p>')+essays+
     '<p><button class="btn" onclick="location.reload()">امتحان جديد</button></p>';
   document.getElementById('list').classList.add('hide');
