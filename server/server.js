@@ -720,18 +720,3 @@ const port = process.env.PORT || 10000;
 app.listen(port, function () {
   console.log('site up on ' + port + ' serving ' + ROOT + ' | store: ' + A.store.kind + ' | admin: ' + (ADMIN_TOKEN ? 'on' : 'OFF'));
 });
-
-// ---------------------------------------------------------------- keep-alive
-// Render's free instance sleeps after 15 minutes with no traffic, and GitHub's
-// scheduled workflow is throttled (observed ~28-30 min between runs), so the app
-// keeps itself awake with a light request to its own health endpoint.
-const SELF_URL = (process.env.SELF_URL || 'https://longgameplan-solver.onrender.com').replace(/\/$/, '');
-setInterval(function () {
-  const t0 = Date.now();
-  const req = require('https').get(SELF_URL + '/api/health', function (r) {
-    r.resume();
-    console.log('self-ping ' + r.statusCode + ' in ' + (Date.now() - t0) + 'ms');
-  });
-  req.on('error', function (e) { console.log('self-ping failed: ' + e.message); });
-  req.setTimeout(30000, function () { req.destroy(); });
-}, 10 * 60e3).unref();
