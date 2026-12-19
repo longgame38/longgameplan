@@ -24,6 +24,7 @@ function data(id) {
 }
 
 const state = new Map();   // chatId -> { id, kind, i, picks: {}, essays: {} }
+const lastExam = new Map(); // chatId -> id of the exam just finished (for the essay answers button)
 
 /* ------------------------------- keyboards ------------------------------- */
 function menuKb() {
@@ -232,6 +233,12 @@ async function onCallback(chatId, msgId, parts, ctx) {
     return edit(listText(), menuKb());
   }
   if (parts[1] === 's') return start(chatId, parts[2], ctx);
+  if (parts[1] === 'ea') {
+    const id = lastExam.get(chatId);
+    if (!id) return edit('اختار امتحان الأول:', menuKb());
+    await send(chatId, allEssaysText(id), { reply_markup: { inline_keyboard: [[{ text: '🔙 الامتحانات', callback_data: 'px|h' }]] } });
+    return null;
+  }
   const st = state.get(chatId);
   if (!st) return edit('ابدأ امتحان من الأول:', menuKb());
 
@@ -267,11 +274,25 @@ async function onCallback(chatId, msgId, parts, ctx) {
   return edit(listText(), menuKb());
 }
 
+function allEssaysText(id) {
+  const d = data(id);
+  const list = d.essays || [];
+  const parts = ['<b>الإجابات النموذجية — ' + esc(byId(id).title) + '</b>'];
+  list.forEach((e, k) => {
+    parts.push('<b>مقالي ' + AR(k + 1) + (e.t ? ' — ' + esc(e.t) : '') + '</b>\n' + esc(e.q) + '\n\n' + esc(e.a));
+  });
+  return parts.join('\n\n');
+}
+
 async function submit(chatId, st, ctx, edit) {
   const text = resultText(st);
   state.delete(chatId);
   console.log('[tg] exam result chat=%s exam=%s', chatId, st.id);
-  const kb = { inline_keyboard: [[{ text: 'جرّب امتحان تاني', callback_data: 'px|h' }]] };
+  const rows = [];
+  if ((data(st.id).essays || []).length) rows.push([{ text: '📄 الإجابات النموذجية للمقالي', callback_data: 'px|ea' }]);
+  rows.push([{ text: 'جرّب امتحان تاني', callback_data: 'px|h' }]);
+  const kb = { inline_keyboard: rows };
+  lastExam.set(chatId, st.id);
   await ctx.send(chatId, text, { reply_markup: kb });
   return null;
 }
