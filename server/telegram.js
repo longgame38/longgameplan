@@ -59,19 +59,12 @@ const GATE_TEXT = '<b>اشترك الأول</b>\nالبوت ده لطلبة ال
 
 const BTN_ASK = 'اسأل مسألة';
 const BTN_EXAM = 'امتحنّي';
-const BTN_SUBJECTS = 'المواد';
 const BTN_RESEARCH = 'البحث';
 const BTN_SOLVE = 'ورقة حل';
 const BTN_PLAN = 'الجدول';
 const BTN_HARD = 'أسئلة صعبة';
 const BTN_QUR = 'كيرو — بايثون';
 const MAIN_KB = progexam.mainKb();   // exam-only: the bot is focused on the programming exams
-const SUBJECTS = [
-  ['البرمجة والذكاء الاصطناعي', SITE + '/programming/'],
-  ['التاريخ', SITE + '/history/'],
-  ['اللغة العربية', SITE + '/arabic/'],
-  ['اللغة الإنجليزية', SITE + '/english/']
-];
 
 const NOTE = [
   'أهلاً بيك 👋',
@@ -453,6 +446,12 @@ async function onCallback(cq) {
   if (!chatId) return;
 
   if (parts[0] === 'px') return progexam.onCallback(chatId, msgId, parts, { api, send, MAIN_KB });
+  // everything except the subscription gate is gone: an old button in the chat history
+  // must land on the exam list, never on a section or a page that no longer exists
+  if (parts[0] !== 'regate') {
+    return api('editMessageText', { chat_id: chatId, message_id: msgId, parse_mode: 'HTML', text: progexam.listText(), reply_markup: progexam.menuKb() })
+      .catch(() => send(chatId, progexam.listText(), { reply_markup: progexam.menuKb() }));
+  }
 
   if (parts[0] === 'pr') return startPractice(chatId, msgId);
   if (parts[0] === 'regate') {
@@ -682,11 +681,6 @@ async function onCallback(cq) {
   if (parts[0] === 'ask') return send(chatId, 'ابعت المسألة زي ما هي — نص أو صورة، وأنا أحلها بالخطوات.', { reply_markup: MAIN_KB });
   if (parts[0] === 'again') return send(chatId, 'ابعت المسألة الجديدة.', { reply_markup: MAIN_KB });
   if (parts[0] === 'exam') { practice.delete(chatId); return startPractice(chatId, null); }
-  if (parts[0] === 'subjects') {
-    const rows = SUBJECTS.map(([name, url]) => [{ text: name, url: url }]);
-    rows.push([{ text: 'تدريب — تطبيقات الويب', callback_data: 'pr|0' }]);
-    return send(chatId, '<b>المواد</b>\nكل مادة ليها صفحتها وملفاتها الـPDF على الموقع. اختار:', { reply_markup: { inline_keyboard: rows } });
-  }
 
   if (parts[0] === 'ans') {
     const i = Number(parts[1]);
@@ -727,7 +721,6 @@ async function onCallback(cq) {
     const lines = ['<b>النتيجة</b>\n' + right + ' من ' + total + ' · ' + pct + '٪'];
     if (tops.length) {
       lines.push('<b>الحاجتين اللي تراجعهم</b>\n' + tops.map((t) => '• ' + esc(t)).join('\n'));
-      lines.push('المراجعة على الموقع:\n' + SITE + '/programming/review/');
     } else {
       lines.push('مفيش حاجة غلط. جرّب تاني بعد يومين.');
     }
@@ -1030,11 +1023,6 @@ async function onMessage(msg) {
   if (rstate && rstate.step === 'draft') {
     rstate.draft = text;
     return researchReview(chatId, rstate);
-  }
-  if (text === BTN_SUBJECTS || text === '/subjects') {
-    const rows = SUBJECTS.map(([name, url]) => [{ text: name, url: url }]);
-    rows.push([{ text: 'تدريب — تطبيقات الويب', callback_data: 'pr|0' }]);
-    return send(chatId, '<b>المواد</b>\nكل مادة ليها صفحتها وملفاتها الـPDF على الموقع. اختار:', { reply_markup: { inline_keyboard: rows } });
   }
   return askAndReply(chatId, text);
 }
