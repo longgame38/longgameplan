@@ -11,6 +11,7 @@ const hard = require('./hardq');
 const research = require('./research');
 const solverUi = require('./solver_ui');
 const catalog = require('./catalog');
+const progexam = require('./progexam');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const BOT_SECRET = process.env.BOT_SECRET || '';
@@ -64,12 +65,7 @@ const BTN_SOLVE = 'ورقة حل';
 const BTN_PLAN = 'الجدول';
 const BTN_HARD = 'أسئلة صعبة';
 const BTN_QUR = 'كيرو — بايثون';
-const MAIN_KB = {
-  keyboard: [[{ text: BTN_ASK }, { text: BTN_EXAM }], [{ text: BTN_PLAN }, { text: BTN_HARD }], [{ text: BTN_QUR }, { text: BTN_RESEARCH }], [{ text: BTN_SOLVE }, { text: BTN_SUBJECTS }]],
-  resize_keyboard: true,
-  is_persistent: true,
-  input_field_placeholder: 'اكتب سؤالك أو اختار من الأزرار'
-};
+const MAIN_KB = progexam.mainKb();   // exam-only: the bot is focused on the programming exams
 const SUBJECTS = [
   ['البرمجة والذكاء الاصطناعي', SITE + '/programming/'],
   ['التاريخ', SITE + '/history/'],
@@ -97,10 +93,7 @@ const WELCOME = [
 ].join('\n');
 
 function menuKb() {
-  return { inline_keyboard: [
-    [{ text: '✍️ اسأل مسألة', callback_data: 'ask' }, { text: '📝 امتحنّي', callback_data: 'exam' }],
-    [{ text: '📚 المواد', callback_data: 'subjects' }]
-  ] };
+  return progexam.menuKb();
 }
 
 const HELP = [
@@ -458,6 +451,8 @@ async function onCallback(cq) {
   const parts = String(cq.data || '').split('|');
   await api('answerCallbackQuery', { callback_query_id: cq.id }).catch(() => {});
   if (!chatId) return;
+
+  if (parts[0] === 'px') return progexam.onCallback(chatId, msgId, parts, { api, send, MAIN_KB });
 
   if (parts[0] === 'pr') return startPractice(chatId, msgId);
   if (parts[0] === 'regate') {
@@ -967,6 +962,7 @@ async function onMessage(msg) {
   const chatId = msg.chat && msg.chat.id;
   if (!chatId) return;
   const text = String(msg.text || '').trim();
+  return progexam.onMessage(chatId, msg, text, { send, api, MAIN_KB });   // exam-only bot
 
   if (!text && msg.photo && msg.photo.length) return solvePhoto(chatId, msg);
   if (!text) {
@@ -1215,16 +1211,13 @@ function register(app) {
         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
       }).catch(() => {});
       await post('setMyCommands', { commands: [
-        { command: 'start', description: 'ابدأ من الأول' },
-        { command: 'help', description: 'البوت بيعمل إيه' },
-        { command: 'subjects', description: 'المواد والملفات' },
-        { command: 'practice', description: 'امتحنّي في فصل' },
-        { command: 'schedule', description: 'جدول المذاكرة' },
-        { command: 'hard', description: 'أسئلة صعبة' },
-        { command: 'reset', description: 'امسح المحادثة' }
-      ] });
-      await post('setMyDescription', { description: 'ذاكر بسهولة لتانية بكالوريا: اسأل أي مسألة في المنهج، امتحن نفسك بأسئلة صعبة بمصدرها، وتابع جدول مذاكرة ٢٩ يوم.' });
-      await post('setMyShortDescription', { short_description: 'بوت مذاكرة لتانية بكالوريا — شرح خطوة خطوة وأسئلة بمصدرها.' });
+        { command: 'start', description: 'ابدأ واختار امتحان' },
+        { command: 'exams', description: 'امتحانات البرمجة' },
+        { command: 'stop', description: 'اخرج من الامتحان' },
+        { command: 'help', description: 'البوت بيعمل إيه' }
+      ] });;
+      await post('setMyDescription', { description: 'امتحانات البرمجة والذكاء الاصطناعي لتانية بكالوريا: نماذج وأسئلة، تصحيح فوري بالسبب، ونتيجة ومراجعة في الآخر.' });
+      await post('setMyShortDescription', { short_description: 'امتحانات البرمجة لتانية بكالوريا — جاوب وأنا أصحح.' });
     } catch (e) {
       console.error('[tg] setWebhook failed', String((e && e.message) || e).slice(0, 200));
       if (attempt < 5) setTimeout(() => setHook(attempt + 1), 4000 * (attempt + 1));
