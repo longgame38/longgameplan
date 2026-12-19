@@ -59,8 +59,10 @@ body.study .reveal{display:none}
 .score b{color:var(--ink)}
 @media (min-width:700px){body{font-size:17.5px}}
 @media print{.top,nav.tabs,.reveal,.score{display:none!important}.answer{display:block!important}}
+.pdfbtn{border:1.5px solid var(--brand);background:#fff;color:var(--brand);font:inherit;font-weight:800;font-size:14px;border-radius:999px;padding:7px 12px;cursor:pointer}
+@media print{header.top,.crumb,.pdfbtn,.switch,.reveal,.score,.jump{display:none!important}.answer,.pa{display:block!important}}
 </style></head><body>
-<header class="top"><div class="topin">
+<header class="top"><div class="topin"><button class="pdfbtn" onclick="document.body.classList.remove('study');window.print()">تحميل PDF</button>
   <div class="brand">مراجعة البرمجة والذكاء الاصطناعي</div>
   <label class="switch"><input type="checkbox" id="study"><span>وضع المذاكرة</span></label>
 </div></header>
