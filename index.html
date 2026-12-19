@@ -1,28 +1,1379 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>الخطة — الترم الأول</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول المذاكرة</title>
+<meta name="theme-color" content="#0e4f4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جدول المذاكرة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="منهج الترم الأول كله في 29 يوم — تانية بكالوريا، مسار الهندسة وعلوم الحاسب.">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogItis2K/ZiNmEINin2YTZhdiw2KfZg9ix2KkiLCAic2hvcnRfbmFtZSI6ICLYrNiv2YjZhCDYp9mE2YXYsNin2YPYsdipIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmYmY5ZjUiLCAidGhlbWVfY29sb3IiOiAiIzBlNGY0YSIsICJkaXIiOiAicnRsIiwgImxhbmciOiAiYXIifQ==">
 <style>
-:root{--ink:#221f1b;--green:#0e4f4a;--paper:#faf7f0;--line:#e2dac9}
+:root{--ink:#221f1b;--ink2:rgba(34,31,27,.72);--ink3:rgba(34,31,27,.5);--ink4:rgba(34,31,27,.22);
+--hair:#e5ded1;--page:#fbf9f5;--white:#fff;--teal:#0e4f4a;--muted:#f6f2ef;
+--emerald:#0e4f4a;--emerald2:#1c5f5b;--gold:#a8843f;--gold-soft:#fbf3e3;--gold-line:#ecd9b8;
+--sans:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
+--serif:"Noto Naskh Arabic","Amiri","Geeza Pro","Segoe UI",Tahoma,serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:system-ui,'Segoe UI',Tahoma,sans-serif;padding:24px}
-.card{max-width:520px;width:100%;margin:14vh auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 10px 30px rgba(34,31,27,.06)}
-h1{margin:0 0 10px;font-size:26px;color:var(--green)}
-p{margin:0 0 22px;color:#6b6357;font-size:15px;line-height:1.8}
-a.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:14px 28px;border-radius:14px}
-a.btn:active{transform:translateY(1px)}
-.foot{margin-top:20px;font-size:12.5px;color:#9b9284}
+html,body{margin:0;background:var(--page);color:var(--ink);
+font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,-apple-system,sans-serif;
+-webkit-text-size-adjust:100%}
+body{padding:0 20px 40px;max-width:1040px;margin:0 auto;font-size:15px;line-height:1.8;font-family:var(--serif)}
+h1{font-size:26px;line-height:1.3;margin:0 0 8px;font-weight:600}
+.sp-fact{color:var(--teal);font-size:13px;margin:0 0 12px}
+.sp-intro{color:var(--ink2);font-size:13px;margin:0 0 24px;max-width:60ch}
+.sp-progress{margin:0 0 28px}
+.sp-bar{height:6px;border-radius:999px;background:var(--hair);overflow:hidden}
+.sp-bar>span{display:block;height:100%;width:0;border-radius:999px;background:var(--teal);transition:width .18s ease}
+.sp-progress-line{margin:8px 0 0;font-size:12px;color:var(--ink2)}
+.sp-progress-line b{color:var(--ink);font-weight:600}
+h2{font-size:19px;margin:34px 0 14px;font-weight:600}
+.sp-facts{margin:0;padding:0}
+.sp-facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--hair)}
+.sp-facts div:last-child{border-bottom:1px solid var(--hair)}
+.sp-facts dt{color:var(--ink2);font-size:12px;flex:0 0 auto}
+.sp-facts dd{margin:0;font-size:13px;text-align:start;font-weight:600}
+.sp-legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:1fr}
+.sp-legend li{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;
+background:color-mix(in srgb,var(--c) 7%,var(--page));border:1px solid color-mix(in srgb,var(--c) 24%,var(--page))}
+.sp-dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.sp-legend-name{flex:1 1 auto;font-size:13px;min-width:0}
+.sp-legend-hours{font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.sp-caption{font-size:12px;color:var(--ink2);margin:10px 0 0}
+.sp-days{display:grid;gap:12px;grid-template-columns:1fr}
+.sp-day{border:1px solid var(--hair);border-radius:14px;background:var(--white);padding:14px 14px 6px;
+box-shadow:0 1px 2px rgba(77,53,51,.04)}
+.sp-day.is-done{border-color:color-mix(in srgb,var(--teal) 45%,var(--page))}
+.sp-day-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.sp-daynum{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--page);
+display:grid;place-items:center;font-size:13px;font-weight:600;flex:0 0 auto}
+.sp-day.is-done .sp-daynum{background:var(--teal)}
+.sp-day-when{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
+.sp-day-name{font-size:14px;font-weight:600}
+.sp-day-date{font-size:11px;color:var(--ink2)}
+.sp-day-total{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.sp-day-hours{font-size:12px;font-weight:600;white-space:nowrap}
+.sp-day-count{font-size:10px;color:var(--ink3);white-space:nowrap}
+.sp-list{list-style:none;margin:0;padding:0}
+.sp-session{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;
+padding:9px 0;border-top:1px solid var(--hair)}
+.sp-session:first-child{border-top:none}
+.sp-check{width:22px;height:22px;margin:1px 0 0;padding:0;border-radius:50%;border:1.5px solid var(--ink4);
+background:transparent;color:var(--page);font-size:11px;line-height:1;display:grid;place-items:center;
+cursor:pointer;font-family:inherit}
+.sp-check:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sp-session.is-done .sp-check{background:var(--c);border-color:var(--c)}
+.sp-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sp-subject{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--c)}
+.sp-subject::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.sp-title{font-size:13px;line-height:1.5}
+.sp-note{font-size:11px;line-height:1.45;color:var(--ink2)}
+.sp-session.is-done .sp-title{color:var(--ink3);text-decoration:line-through}
+.sp-session.is-done .sp-note{color:var(--ink3)}
+.sp-min{font-size:11px;font-weight:600;color:var(--ink2);white-space:nowrap;padding-top:2px}
+.sp-note-box{border-inline-start:2px solid var(--hair);padding:2px 12px;margin:0 0 14px}
+.sp-note-box h3{margin:0 0 4px;font-size:13px;font-weight:600}
+.sp-note-box p{margin:0;font-size:12.5px;color:var(--ink2)}
+.sp-sources{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.sp-closing{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-size:12px;color:var(--ink2)}
+@media(min-width:600px){.sp-legend{grid-template-columns:1fr 1fr}}
+@media(min-width:768px){.sp-days{grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+body{padding:36px 32px 56px}h1{font-size:34px}.sp-intro{font-size:14px}}
+
+.sp-exam{margin:0 0 28px}
+.sp-exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.sp-exam-grid{grid-template-columns:1fr}}
+.sp-exam-card{display:block;text-decoration:none;color:inherit;background:var(--white);
+border:1px solid var(--hair);border-radius:14px;padding:14px 16px;transition:border-color .15s ease}
+.sp-exam-card:hover,.sp-exam-card:focus-visible{border-color:var(--teal)}
+.sp-exam-k{display:block;font-size:12px;color:var(--teal);margin:0 0 4px}
+.sp-exam-t{display:block;font-size:15px;font-weight:600;margin:0 0 4px}
+.sp-exam-s{display:block;font-size:12px;color:var(--ink2)}
+
+/* ---------- emerald dressing, same language as the four documents ---------- */
+h1,h2,h3,.hero-kicker,.hero-facts,.today-k,.today-big,.today-sub,.today-btn,.prog-head,.streak,
+.rev-k,.rev-badge,.rev-t,.sp-subject,.sp-min,.sp-day-name,.sp-day-hours,.sp-day-count,.sp-today-tag,
+.sp-facts dt,.sp-facts dd,.sp-legend-name,.sp-legend-hours,.sp-caption,.sp-closing,.motto{font-family:var(--sans)}
+
+/* hero */
+.hero{margin:0 0 18px}
+.hero-panel{background:var(--emerald);color:#fff;border-bottom:6px solid var(--gold);
+border-radius:0 0 20px 20px;padding:22px 20px 18px;margin:0 calc(-1 * var(--gutter,20px));box-shadow:0 6px 22px rgba(14,79,74,.16)}
+.hero-kicker{margin:0 0 7px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#a9cbc6}
+.hero-panel h1{color:#fff;font-size:21px;line-height:1.35;margin:0 0 13px;font-weight:700;text-wrap:balance}
+.hero-facts{margin:0 0 14px;font-size:11.5px;line-height:1.7;color:#cfe0de}
+
+/* today / countdown card */
+.today{background:#fff;border-radius:14px;border-top:4px solid var(--gold);padding:13px 14px 12px;
+margin:0 0 15px;color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.today-k{margin:0 0 3px;font-size:11px;font-weight:700;color:var(--emerald);letter-spacing:.01em}
+.today-big{margin:0 0 9px;font-size:16.5px;font-weight:700;line-height:1.45;color:var(--ink);text-wrap:balance}
+.today-list{list-style:none;margin:0 0 11px;padding:0;display:flex;flex-direction:column;gap:7px}
+.today-list li{display:grid;grid-template-columns:7px minmax(0,1fr);gap:8px;align-items:start;
+font-size:12.5px;line-height:1.5}
+.today-dot{width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:.55em}
+.today-sub{display:block;font-size:10px;font-weight:700;color:var(--c);margin-bottom:1px}
+.today-title{display:block;font-size:12.5px;line-height:1.45}
+.today-btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--gold);color:#fff;
+border:0;border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:700;text-decoration:none;
+cursor:pointer;box-shadow:0 3px 12px rgba(168,132,63,.32)}
+.today-btn:active{transform:translateY(1px)}
+.today-btn.ghost{background:transparent;color:var(--emerald);border:1.5px solid var(--gold-line);
+box-shadow:none;font-size:12.5px;padding:9px 12px}
+
+/* progress */
+.prog{display:flex;flex-direction:column;gap:9px;margin:0 0 2px}
+.prog-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:#cfe0de}
+.prog-val b{color:#fff;font-size:13px;font-weight:700}
+.sp-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:5px}
+.sp-bar>span{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);
+transition:width .3s cubic-bezier(.2,.7,.3,1)}
+.streak{margin:1px 0 0;font-size:11px;color:#e6c98a}
+
+/* one motivational line under the hero */
+.motto{margin:15px 0 24px;font-size:15px;line-height:1.75;color:var(--emerald);font-weight:700}
+
+/* section headings */
+h2{position:relative;padding-inline-start:13px;font-size:18px;margin:32px 0 12px}
+h2::before{content:"";position:absolute;inset-inline-start:0;top:.42em;bottom:.42em;width:4px;
+border-radius:2px;background:var(--gold)}
+
+/* revision cards */
+.rev-grid{display:grid;gap:11px;grid-template-columns:1fr}
+.rev-card{position:relative;display:block;text-decoration:none;color:inherit;background:var(--white);
+border:1.5px solid color-mix(in srgb,var(--c) 26%,var(--page));border-radius:14px;padding:12px 14px 12px 16px;
+overflow:hidden;box-shadow:0 2px 10px rgba(168,132,63,.08);transition:border-color .15s,box-shadow .15s}
+.rev-card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c)}
+.rev-card:hover,.rev-card:focus-visible{border-color:color-mix(in srgb,var(--c) 55%,var(--page));
+box-shadow:0 3px 14px rgba(168,132,63,.16)}
+.rev-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 5px}
+.rev-k{font-size:11.5px;font-weight:700;color:var(--c)}
+.rev-badge{flex:0 0 auto;background:var(--gold-soft);color:#8a6a2a;border:1px solid var(--gold-line);
+border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.rev-t{display:block;font-size:14.5px;font-weight:600;line-height:1.45;margin:0 0 3px}
+.rev-s{display:block;font-size:11.5px;color:var(--ink2);line-height:1.6}
+
+/* facts, legend, days */
+.sp-facts{background:var(--white);border:1px solid var(--hair);border-radius:14px;padding:2px 14px;
+box-shadow:0 1px 2px rgba(34,31,27,.04)}
+.sp-facts div{border-top:1px solid var(--hair)}
+.sp-facts div:first-child{border-top:none}
+.sp-facts dd{font-size:13px}
+.sp-intro-low{font-size:12.5px;line-height:1.8;color:var(--ink2);margin:0 0 14px;max-width:62ch}
+.sp-day{border-radius:15px;box-shadow:0 1px 3px rgba(34,31,27,.05)}
+.sp-daynum{background:var(--emerald2)}
+.sp-day.is-done .sp-daynum{background:var(--gold)}
+.sp-day.is-done{border-color:color-mix(in srgb,var(--gold) 45%,var(--page))}
+.sp-day.is-today{border-color:var(--gold);box-shadow:0 0 0 2px rgba(168,132,63,.22)}
+.sp-today-tag{display:inline-block;margin-inline-start:6px;background:var(--gold-soft);color:#8a6a2a;
+border:1px solid var(--gold-line);border-radius:999px;padding:1px 7px;font-size:9.5px;font-weight:700;vertical-align:middle}
+.sp-title{font-size:13.5px}
+.sp-note{font-size:11.5px}
+.sp-closing{margin-top:32px;padding-top:16px;border-top:2px solid var(--gold);font-size:11.5px;color:var(--ink2)}
+
+@media (max-width:360px){.hero-panel h1{font-size:19px}.today-big{font-size:15.5px}}
+@media (min-width:640px){.rev-grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media (min-width:768px){
+  body{padding:0 32px 56px}
+  .hero-panel{margin:18px 0 0;border-radius:20px;padding:30px 32px 24px}
+  .hero-panel h1{font-size:32px}
+  .today{max-width:none}
+  h2{font-size:20px}
+}
+@media print{.hero-panel{background:#fff;color:#000;border-bottom-color:#a8843f}
+.today{box-shadow:none;border:1px solid #ccc}}
+</style>
+<style id="subj-layer">
+/* ---------- subjects ---------- */
+.subj-grid{display:grid;gap:11px;grid-template-columns:1fr}
+.subj-card{position:relative;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 24%,var(--page));
+border-radius:14px;padding:13px 15px 12px 16px;overflow:hidden;box-shadow:0 10px 26px rgba(58,44,20,.08)}
+.subj-card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c)}
+.subj-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.subj-k{font-size:13px;font-weight:700;color:var(--c)}
+.subj-s{margin:0 0 10px;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.subj-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.subj-go{font-size:12.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--c);
+border-radius:999px;padding:7px 14px}
+.subj-alt{font-size:12px;font-weight:600;text-decoration:none;color:var(--c);
+border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:6px 12px}
+.subj-card.is-empty{background:color-mix(in srgb,var(--c) 4%,#fff);border-style:dashed}
+.subj-card.is-empty .subj-go{background:transparent;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff)}
+@media (min-width:640px){.subj-grid{grid-template-columns:1fr 1fr}}
+</style>
+<style id="site-v2">
+/* ================= v2 design system ================= */
+:root{--v-em:#0e4f4a;--v-em2:#17635c;--v-gold:#a8843f;--v-gold2:#c9a15c;
+--v-paper:#fffdf8;--v-ink:#221f1b;--v-ink2:#5f574c;--v-ink3:#8b8375;--v-line:#e8e1d4;
+--v-sans:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
+--v-shadow:0 18px 44px rgba(0,0,0,.34);
+--v-radius:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (max-width:640px){.wrap{padding:0 14px}}
+
+
+/* ---------- signature lockup ---------- */
+.sign{display:flex;align-items:center;gap:13px;margin:0 0 18px}
+.sign-mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-family:var(--v-sans);font-size:14px;font-weight:800;letter-spacing:.03em;color:#0e4f4a;
+background:linear-gradient(160deg,#f8e3b4,#c9a15c);box-shadow:0 8px 20px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.30) inset}
+.sign-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sign-name{font-family:var(--v-sans);font-size:20px;font-weight:800;letter-spacing:.07em;color:#f6dfae;line-height:1}
+.sign-rule{display:block;width:52px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))}
+.sign-note{font-family:var(--v-sans);font-size:11px;font-weight:600;letter-spacing:.05em;color:#9fd0c8}
+.sign--light .sign-mark{background:rgba(255,255,255,.18);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+.sign--light .sign-name{color:#fff}
+.sign--light .sign-rule{background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.sign--light .sign-note{color:rgba(255,255,255,.85)}
+@media (max-width:640px){.sign-mark{width:40px;height:40px;font-size:13px}.sign-name{font-size:18px}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+font-family:var(--v-sans);font-size:15px;font-weight:700;line-height:1;text-decoration:none;
+border-radius:12px;padding:14px 22px;border:1.5px solid transparent;transition:transform .12s ease,box-shadow .12s ease}
+.btn-primary{background:linear-gradient(170deg,#14655d,#0e4f4a);color:#fff;border-color:#0b423d;
+box-shadow:0 10px 24px rgba(6,40,37,.45)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(6,40,37,.55)}
+.btn-gold{background:linear-gradient(170deg,#c9a15c,#a8843f);color:#231a09;border-color:#8f6f2e}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf1f7;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-paper{background:#fff;color:#0e4f4a;border-color:var(--v-line);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.btn-sm{padding:10px 16px;font-size:13.5px;border-radius:10px}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 10px}
+.hero-grid{display:flex;flex-direction:column;align-items:center;gap:26px}
+.hero-copy{position:relative;width:100%;max-width:470px;background:linear-gradient(158deg,#12574f 0%,#0e4f4a 52%,#0a3f3b 100%);
+border-radius:26px;padding:42px 34px 34px;color:#fff;border-bottom:6px solid var(--v-gold);
+box-shadow:0 26px 60px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.10) inset;text-align:center}
+.hero-kicker{margin:0 0 18px;font-family:var(--v-sans);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9fd0c8}
+.hero .sign{flex-direction:column;align-items:center;gap:13px;margin:0 0 28px}
+.hero .sign-body{align-items:center;gap:10px}
+.hero .sign-rule{width:76px}
+.hero .sign-name{font-size:22px}
+.hero h1{margin:0 auto 20px;font-family:var(--v-sans);font-size:clamp(25px,3.1vw,31px);line-height:1.36;font-weight:800;color:#fff;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 .hl{color:#f4d79a;white-space:nowrap}
+.hero-lede{margin:0 auto 28px;font-size:15px;line-height:1.95;color:#d6e7e3;max-width:33ch}
+.hero-cta{display:flex;flex-direction:column;gap:12px;margin:0 0 26px}
+.hero-cta .btn{width:100%;justify-content:center}
+.hero-micro{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0}
+.hero-micro li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#dcece8;
+background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px}
+.hero-art{position:relative;max-width:360px;width:100%;margin:0 auto}
+.hero-art svg{display:block;width:100%;height:auto;max-width:100%}
+/* tablet and up: plate beside the illustration, like the wide hero */
+@media (min-width:740px){
+  .hero{padding:30px 0 12px}
+  .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:28px;align-items:center}
+  .hero-copy{max-width:100%;padding:30px 26px 26px}
+  .hero .sign{margin:0 0 16px;gap:10px}
+  .hero .sign-name{font-size:21px}
+  .hero h1{font-size:clamp(25px,3.4vw,30px);margin:0 auto 12px}
+  .hero-lede{max-width:32ch;margin:0 auto 16px;font-size:14px;line-height:1.8}
+  .hero-cta{flex-direction:row;gap:10px;margin:0 0 14px}
+  .hero .prog{padding:14px 0 0}
+  .hero-cta .btn{flex:1 1 0;min-width:0;padding:13px 10px;font-size:13.5px}
+  .hero-micro{margin:0 0 2px}
+  .hero-art{max-width:100%;margin:0;align-self:center}
+}
+@media (max-width:739px){
+  .hero{padding:24px 0 6px}
+  .hero-grid{gap:22px}
+  .hero-copy{padding:36px 26px 30px;border-radius:24px}
+  .hero h1{font-size:clamp(24px,4.4vw,30px)}
+  .hero-art{max-width:320px}
+}
+
+/* ---------- progress (inside the hero) ---------- */
+.prog{margin:0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.prog-item{margin:0 0 12px}
+.prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+font-family:var(--v-sans);font-size:12.5px;margin:0 0 6px}
+.prog-lab{color:#c9ded9;font-weight:600}
+.prog-val{color:#fff}
+.prog-val b{font-size:15px;color:#f4d79a}
+.sp-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.sp-bar>span{display:block;height:100%;width:0;border-radius:999px;
+background:linear-gradient(90deg,#f4d79a,#c9a15c);transition:width .4s ease}
+.streak{margin:6px 0 0;font-family:var(--v-sans);font-size:12px;color:#bcd6d1}
+
+/* ---------- stats strip ---------- */
+.stats{margin:30px 0 0}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--v-paper);
+border-radius:var(--v-radius);box-shadow:var(--v-shadow);overflow:hidden}
+.stat{padding:22px 16px;text-align:center;border-inline-start:1px solid var(--v-line)}
+.stat:first-child{border-inline-start:0}
+.stat-n{display:block;font-family:var(--v-sans);font-size:34px;font-weight:800;line-height:1;
+color:#0e4f4a;letter-spacing:-.02em}
+.stat-l{display:block;margin:7px 0 0;font-family:var(--v-sans);font-size:12.5px;font-weight:600;color:var(--v-ink3)}
+@media (max-width:640px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--v-line)}
+  .stat-n{font-size:28px}
+}
+
+/* ---------- section headers on the navy ---------- */
+.sec-head{margin:44px 0 16px}
+.sec-k{display:block;font-family:var(--v-sans);font-size:11.5px;font-weight:700;letter-spacing:.08em;
+color:#c9a15c;margin:0 0 8px}
+.sec-h{margin:0;font-family:var(--v-sans);font-size:26px;font-weight:800;color:#eef3f8;line-height:1.3}
+.sec-h::before{content:"";display:inline-block;width:6px;height:20px;border-radius:3px;
+background:linear-gradient(180deg,#f4d79a,#a8843f);margin-inline-end:12px;vertical-align:-2px}
+.sec-sub{margin:10px 0 0;font-size:14.5px;line-height:1.8;color:#a9bccd;max-width:62ch}
+
+/* ---------- today band ---------- */
+.today-band{margin:34px 0 0}
+.today-band .today{background:var(--v-paper);border-radius:var(--v-radius);padding:26px 26px 24px;
+box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+.today-k{margin:0 0 6px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.04em;color:#8b8375}
+.today-big{margin:0 0 14px;font-family:var(--v-sans);font-size:22px;font-weight:800;color:#221f1b;line-height:1.4}
+.today-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.today-list li{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;
+background:#fbf8f1;border:1px solid var(--v-line)}
+.today-dot{flex:0 0 auto;width:10px;height:10px;border-radius:3px;background:var(--c,#0e4f4a);margin-top:7px}
+.today-sub{display:block;font-family:var(--v-sans);font-size:11px;font-weight:700;color:#8b8375;margin:0 0 2px}
+.today-title{display:block;font-size:15px;line-height:1.6;color:#221f1b}
+.today-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+font-family:var(--v-sans);font-size:15.5px;font-weight:700;color:#fff;cursor:pointer;
+background:linear-gradient(170deg,#14655d,#0e4f4a);border:1.5px solid #0b423d;border-radius:12px;padding:15px 20px;
+box-shadow:0 10px 22px rgba(6,40,37,.35)}
+.today-btn.ghost{background:#fff;color:#0e4f4a;border-color:#d8d0c0;box-shadow:none}
+.today-btn:hover{transform:translateY(-1px)}
+
+/* ---------- subject cards ---------- */
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.subj-grid{grid-template-columns:1fr}}
+.subj-card::before{display:none}
+.subj-card{position:relative;display:flex;flex-direction:column;background:var(--v-paper);
+border-radius:var(--v-radius);overflow:hidden;box-shadow:var(--v-shadow);text-decoration:none;color:inherit}
+.subj-band{position:relative;display:flex;align-items:center;gap:14px;padding:20px 22px;
+background:linear-gradient(150deg,color-mix(in srgb,var(--c) 88%,#000) 0%,var(--c) 60%,color-mix(in srgb,var(--c) 80%,#fff) 100%)}
+.subj-glyph{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.16);
+border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff}
+.subj-glyph svg{width:24px;height:24px}
+.subj-name{margin:0;font-family:var(--v-sans);font-size:17.5px;font-weight:800;color:#fff;line-height:1.35}
+.subj-meta{margin:3px 0 0;font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.subj-body{display:flex;flex-direction:column;flex:1;padding:18px 22px 20px}
+.subj-desc{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:var(--v-ink2)}
+.subj-chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px;padding:0}
+.subj-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 10px}
+.subj-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.subj-card.is-empty .subj-band{background:linear-gradient(150deg,#6d6659,#5c564b)}
+.subj-card.is-empty .subj-desc{color:#6b6357}
+.subj-note{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-family:var(--v-sans);
+font-size:11.5px;color:#8b8375}
+
+/* ---------- closing band ---------- */
+.closing{margin:46px 0 0;background:linear-gradient(150deg,#12574f,#0e4f4a 58%,#0a3f3b);
+border-radius:24px;padding:34px 32px;border-bottom:6px solid var(--v-gold);
+box-shadow:0 26px 60px rgba(0,0,0,.42);text-align:center}
+.closing h2{margin:0 0 10px;font-family:var(--v-sans);font-size:25px;font-weight:800;color:#fff;line-height:1.35}
+.closing p{margin:0 auto 20px;font-size:15px;line-height:1.8;color:#d6e7e3;max-width:52ch}
+.closing .btn{margin:0 5px}
+@media (max-width:640px){.closing{padding:26px 20px;border-radius:20px}.closing h2{font-size:21px}}
+
+/* ---------- footer ---------- */
+.site-foot{margin:52px 0 0;background:#08192b;border-top:1px solid rgba(255,255,255,.10);padding:34px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+.foot-logo{display:inline-block;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#fff;
+padding-inline-start:12px;border-inline-start:4px solid #c9a15c}
+.foot-brand p{margin:10px 0 0;font-size:13px;line-height:1.8;color:#93a8bb;max-width:34ch}
+.foot-col h3{margin:0 0 12px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.06em;color:#c9a15c}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-col a{font-family:var(--v-sans);font-size:13.5px;color:#cdd9e4;text-decoration:none}
+.foot-col a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.foot-bottom p{margin:0;font-family:var(--v-sans);font-size:11.5px;color:#7d93a6}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+/* ---------- hub pages ---------- */
+.hub-hero{position:relative;margin:18px 0 0;border-radius:24px;overflow:hidden;
+background:linear-gradient(150deg,color-mix(in srgb,var(--c) 86%,#000) 0%,var(--c) 62%,color-mix(in srgb,var(--c) 82%,#fff) 100%);
+padding:34px 32px 30px;border-bottom:6px solid var(--v-gold);box-shadow:0 26px 60px rgba(0,0,0,.42)}
+.hub-hero .hub-kicker{margin:0 0 10px;font-family:var(--v-sans);font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(255,255,255,.82)}
+.hub-hero h1{margin:0 0 12px;font-family:var(--v-sans);font-size:clamp(26px,4vw,38px);font-weight:800;color:#fff;line-height:1.25}
+.hub-hero .hub-sub{margin:0 0 18px;font-size:15px;line-height:1.85;color:rgba(255,255,255,.92);max-width:56ch}
+.hub-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.hub-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#fff;
+background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:5px 12px}
+.hub-stats .stats-row{grid-template-columns:repeat(3,1fr)}
+.hub-hero-art{position:absolute;inset-inline-start:26px;top:50%;transform:translateY(-50%);opacity:.20;pointer-events:none}
+.hub-hero-art svg{width:190px;height:190px;color:#fff}
+@media (max-width:820px){.hub-hero-art{display:none}.hub-hero{padding:26px 20px 24px;border-radius:20px}}
+
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0}
+@media (max-width:820px){.doc-grid{grid-template-columns:1fr}}
+.doc-card{position:relative;display:flex;flex-direction:column;background:var(--v-paper);border-radius:var(--v-radius);
+padding:22px 22px 20px;box-shadow:var(--v-shadow);border-top:4px solid var(--c)}
+.doc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.doc-k{font-family:var(--v-sans);font-size:11.5px;font-weight:700;color:var(--c);letter-spacing:.02em}
+.doc-pages{flex:0 0 auto;font-family:var(--v-sans);font-size:11px;font-weight:700;color:#7a6a3f;
+background:#fbf3e3;border:1px solid #ecd9b8;border-radius:999px;padding:3px 10px}
+.doc-t{margin:0 0 8px;font-family:var(--v-sans);font-size:18px;font-weight:800;color:#221f1b;line-height:1.4}
+.doc-s{margin:0 0 16px;font-size:14px;line-height:1.8;color:var(--v-ink2)}
+.doc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.doc-note{margin:16px 0 0;display:flex;align-items:flex-start;gap:9px;font-family:var(--v-sans);font-size:12.5px;
+color:#93a8bb;line-height:1.7}
+.hub-empty{background:var(--v-paper);border-radius:var(--v-radius);padding:30px 26px;box-shadow:var(--v-shadow);text-align:center}
+.hub-empty .ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;
+background:#f4efe4;color:var(--c);margin:0 0 14px}
+.hub-empty p{margin:0 auto;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:48ch}
+.hub-empty p+p{margin-top:9px;font-size:12.5px;color:#8b8375}
+.hub-back{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<style id="bg-layer">
+/* ---------- shared background: deep navy, warm glow, paper sheets ---------- */
+@media screen{
+:root{--gutter:10px}
+html{background:linear-gradient(90deg,#0e4f4a 0%,#1c5f5b 42%,#a8843f 100%) top/100% 5px no-repeat,#10203a}
+body{
+  background-color:#16304c;
+  background-image:
+    url("data:image/png;base64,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"),
+    radial-gradient(circle 340px at 88% 34px, rgba(198,160,88,.22), rgba(198,160,88,0) 100%),
+    radial-gradient(circle 300px at 5% 240px, rgba(36,142,130,.24), rgba(36,142,130,0) 100%),
+    radial-gradient(1200px 680px at 90% -12%, rgba(48,116,168,.44), rgba(48,116,168,0) 66%),
+    radial-gradient(1000px 620px at -4% -8%, rgba(24,98,92,.40), rgba(24,98,92,0) 62%),
+    radial-gradient(980px 640px at 50% 112%, rgba(16,46,72,.70), rgba(16,46,72,0) 72%),
+    radial-gradient(130% 110% at 50% 38%, rgba(0,0,0,0) 40%, rgba(0,0,0,.30) 100%),
+    linear-gradient(178deg,#1b3a5c 0%,#152c47 46%,#10203a 100%);
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-size:64px 64px,auto,auto,auto,auto,auto,auto,auto;
+  background-attachment:scroll;
+}
+/* the documents are light paper sheets on the dark desk */
+main{max-width:760px;margin:14px auto 0;background:#fffdf8;border-radius:20px;
+  overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.9) inset}
+body{padding:0 var(--gutter) 40px}
+.crumb{max-width:760px;margin:14px auto 0;padding:0 10px;font-family:"Noto Sans Arabic",Tahoma,sans-serif;font-size:12px}
+.crumb a{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;
+padding:5px 12px;text-decoration:none;font-weight:600;color:#e7eef4}
+@media (min-width:700px){:root{--gutter:22px}body{padding:0 var(--gutter) 46px}main{margin:22px auto 0}}
+@media (min-width:1000px){main{max-width:800px}}
+}
+@media screen{
+/* text that sits straight on the navy (schedule page) */
+body>h2{color:#eef3f8}
+body>h2::before{background:linear-gradient(180deg,#e0bb82,#a8843f)}
+.motto{color:#f2dcaa}
+.sp-intro-low{color:#bccbd8}
+.sp-caption{color:#a2b3c2}
+.sp-sources li{color:#ccd8e2}
+.sp-closing{color:#a2b3c2;border-top-color:rgba(201,161,92,.55)}
+.sp-legend li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17)}
+.sp-legend-name{color:#eaf0f6}
+.sp-legend-hours{color:#adbfcd}
+.sp-dot{box-shadow:0 0 0 2px rgba(255,255,255,.10)}
+.sp-note-box{border-inline-start-color:rgba(201,161,92,.55)}
+.sp-note-box h3{color:#eef3f8}
+.sp-note-box p{color:#bccbd8}
+/* lift on the dark ground */
+.hero-panel{box-shadow:0 0 0 1px rgba(122,198,188,.18),0 30px 70px rgba(0,0,0,.60),0 2px 0 rgba(255,255,255,.06) inset}
+.rev-card,.subj-card{box-shadow:0 16px 38px rgba(0,0,0,.38)}
+.sp-day{box-shadow:0 14px 32px rgba(0,0,0,.32)}
+.sp-facts{box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.today{box-shadow:0 16px 36px rgba(0,0,0,.40)}
+.empty-card{background:rgba(255,255,255,.97);box-shadow:0 16px 38px rgba(0,0,0,.30)}
+.rev-grid>.rev-card:only-child{grid-column:1/-1}
+/* hub covers: one readable cover treatment for every subject colour */
+.hub-kicker{color:rgba(255,255,255,.95)}
+.hub-sub{color:rgba(255,255,255,.97)}
+.hub-chips li{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.30)}
+}
+</style>
+<style id="sol-nav">
+.sol-band{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:26px 28px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c}
+@media (max-width:700px){.sol-band{grid-template-columns:1fr;gap:18px;padding:22px 20px}}
+.sol-band h3{margin:0 0 8px;font-family:var(--v-sans);font-size:19px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-band p{margin:0;font-size:14.5px;line-height:1.85;color:var(--v-ink2);max-width:62ch}
+.sol-band-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.sol-band-chips li{font-family:var(--v-sans);font-size:11.5px;font-weight:600;color:#4d463c;
+  background:#f4efe4;border:1px solid #e5dcc9;border-radius:999px;padding:4px 11px}
+.sol-hub{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:var(--v-paper);
+  border-radius:var(--v-radius);padding:24px 26px;box-shadow:var(--v-shadow);border-top:4px solid #c9a15c;margin:22px 0 0}
+@media (max-width:700px){.sol-hub{grid-template-columns:1fr;gap:16px;padding:20px 18px}}
+.sol-hub h3{margin:0 0 7px;font-family:var(--v-sans);font-size:17px;font-weight:800;color:#221f1b;line-height:1.4}
+.sol-hub p{margin:0;font-size:14px;line-height:1.85;color:var(--v-ink2);max-width:58ch}
+</style>
+<style id="safari-fix">
+.stats-row,.stat,.doc-card,.subj-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{
+  background-color:#fffdf8!important;color:#221f1b!important}
+.stats-row,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.empty-card,.hub-empty,.today{background-image:none!important}
+.stat-n{color:#0e4f4a!important}
+.stat-l{color:#6b6357!important}
+.doc-k,.sol-tag{color:#0e4f4a!important}
+.doc-t,.sol-t,.sol-hub h3,.sol-band h3,.hub-empty h2,.empty-card h2{color:#221f1b!important}
+.doc-s,.subj-desc,.sol-m,.sol-hub p,.sol-band p,.hub-empty p,.empty-card p{color:#5f574c!important}
+.subj-band{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#0e4f4a)!important}
+.subj-card.is-empty .subj-band{background-image:linear-gradient(150deg,#6d6659,#5c564b)!important;background-color:#6d6659!important}
+.hub-hero{background-image:linear-gradient(150deg,rgba(0,0,0,.30),rgba(255,255,255,.14))!important;
+  background-color:var(--c,#3b3550)!important}
+.hub-hero h1,.hub-hero .hub-sub,.hub-hero .hub-kicker,.subj-name,.subj-meta{color:#fff!important}
+.hub-chips li,.hero-micro li{color:#fff!important}
+/* the signature stays gold everywhere: hero, subject pages, footer */
+.sign-name,.sign--light .sign-name{color:#f6dfae!important}
+.sign--light .sign-note{color:#9fd0c8!important}
+.sign-rule,.sign--light .sign-rule{background:linear-gradient(90deg,#f4d79a,rgba(244,215,154,0))!important}
+.sign-mark,.sign--light .sign-mark{color:#0e4f4a!important;background:linear-gradient(160deg,#f8e3b4,#c9a15c)!important}
+.foot-logo{color:#f4d79a!important}
+</style>
+<style id="solver-panel">
+/* ---------- first screen: schedule column + solver column ---------- */
+.today-band .wrap.today-cols{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:22px;align-items:start}
+.today-col{min-width:0}
+@media (max-width:1023px){
+  .today-band .wrap.today-cols{grid-template-columns:minmax(0,1fr);gap:18px}
+}
+/* ---------- solver panel ---------- */
+.solver-panel{min-width:0;background:var(--v-paper,#fffdf8);color:var(--v-ink,#221f1b);
+  border-radius:var(--v-radius,20px);box-shadow:var(--v-shadow,0 18px 44px rgba(0,0,0,.34));
+  overflow:hidden;display:flex;flex-direction:column}
+.sv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:3px solid #a8843f;
+  padding:14px 18px;background:linear-gradient(150deg,#0e4f4a,#17635c);color:#f2f7f5}
+.sv-title{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px}
+.sv-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(160deg,#f8e3b4,#c9a15c);
+  box-shadow:0 0 0 3px rgba(201,161,92,.22)}
+.sv-chip{font-size:12.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22);white-space:nowrap}
+.sv-chip b{color:#f8e3b4}
+.sv-thread{padding:16px 16px 4px;display:flex;flex-direction:column;gap:10px;
+  max-height:430px;overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:1023px){.sv-thread{max-height:none}}
+.sv-empty{color:#6b6459;font-size:14px;line-height:1.9}
+.sv-empty p{margin:0 0 10px}
+.sv-empty ul{margin:0;padding:0 18px 0 0;color:#8b8375;font-size:13px;line-height:1.9}
+.sv-msg{display:flex;flex-direction:column;gap:6px;max-width:100%}
+.sv-msg.user{align-items:flex-start}
+.sv-bubble{background:#0e4f4a;color:#f4fbf8;border-radius:16px 16px 16px 6px;
+  padding:10px 14px;font-size:14px;line-height:1.8;max-width:88%}
+.sv-bubble img{display:block;max-width:100%;border-radius:10px;margin-top:8px}
+.sv-answer{background:#f7f5ec;border:1px solid #e8e1d4;border-radius:16px 16px 6px 16px;
+  padding:13px 15px;font-size:14px;line-height:1.85;color:#221f1b;width:100%}
+.sv-intro{color:#3f3a33;font-size:13.5px;line-height:1.9;margin:0 0 12px;padding:0 0 12px;
+  border-bottom:1px dashed #e3dbc9}
+.sv-finalbox{margin-top:14px;background:#eef5f1;border:1px solid #d9e6de;border-radius:12px;padding:12px 14px}
+.sv-finallabel{display:inline-block;font-size:11px;font-weight:800;color:#0e4f4a;letter-spacing:.02em;
+  background:#dcebe4;border-radius:999px;padding:2px 10px;margin:0 0 8px}
+.sv-answer .sv-final{font-weight:800;color:#123f3b;font-size:15.5px;line-height:1.95;margin:0;white-space:pre-wrap}
+.sv-trap{margin:12px 0 0;font-size:13px;line-height:1.85;color:#7a5f24;background:#fdf7ea;
+  border:1px solid #eddfc2;border-radius:12px;padding:10px 12px}
+.sv-steps{margin:0;padding:0;list-style:none;counter-reset:sv}
+.sv-steps li{counter-increment:sv;position:relative;padding:9px 32px 9px 0;color:#3f3a33;font-size:13.5px;
+  line-height:1.85;border-top:1px solid #eee7d8}
+.sv-steps li:first-child{border-top:0}
+.sv-step-h{display:block;color:#0e4f4a;font-size:13.5px;font-weight:800;margin:0 0 3px}
+.sv-step-b{display:block;color:#3f3a33}
+.sv-steps li:before{content:counter(sv);position:absolute;right:0;top:7px;width:21px;height:21px;border-radius:50%;
+  background:#0e4f4a;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sv-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #e3dbc9}
+.sv-tag{font-size:11.5px;padding:4px 10px;border-radius:999px;background:#eef3ee;color:#0e4f4a;border:1px solid #d9e3d9}
+.sv-tag.gold{background:#fdf3e0;color:#7a5f24;border-color:#eddfc2}
+.sv-err{background:#fdf0ee;border:1px solid #f0cfc9;color:#8c2f1e;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.8}
+.sv-retry{margin-top:8px;align-self:flex-start;border:1px solid #0e4f4a;background:#fff;color:#0e4f4a;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.sv-busy{display:flex;align-items:center;gap:8px;color:#6b6459;font-size:13px;padding:6px 2px}
+.sv-spin{width:15px;height:15px;border-radius:50%;border:2.5px solid #e2dcc9;border-top-color:#a8843f;
+  animation:svspin .8s linear infinite}
+@keyframes svspin{to{transform:rotate(360deg)}}
+.sv-compose{display:flex;align-items:flex-end;gap:8px;padding:12px 14px 14px;border-top:1px solid #ece5d8;background:#fffdf8}
+.sv-pick{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid #e0d9ca;background:#fbf8ef;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px}
+.sv-pick:hover{background:#f5efdf}
+.sv-input{flex:1 1 auto;min-width:0;resize:none;border:1px solid #e0d9ca;border-radius:14px;background:#fff;
+  padding:11px 13px;font-family:inherit;font-size:14px;line-height:1.6;color:#221f1b;max-height:110px}
+.sv-input:focus{outline:none;border-color:#a8843f;box-shadow:0 0 0 3px rgba(168,132,63,.14)}
+.sv-send{flex:0 0 auto;border:0;cursor:pointer;border-radius:12px;padding:0 18px;height:42px;font-family:inherit;
+  font-size:14px;font-weight:800;color:#241c0d;background:linear-gradient(160deg,#c9a15c,#a8843f)}
+.sv-send:disabled{opacity:.5;cursor:default}
+.sv-preview[hidden]{display:none}
+.sv-preview{display:flex;align-items:center;gap:10px;padding:0 14px 12px;background:#fffdf8}
+.sv-preview img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid #e0d9ca}
+.sv-clear{border:0;background:#f1ece0;color:#6b6459;border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:15px}
+.sv-foot{font-size:11.5px;color:#8b8375;padding:0 16px 14px;line-height:1.7;background:#fffdf8}
+</style>
+<style id="daypick">
+.sp-daypick{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px;margin:4px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sp-daypick::-webkit-scrollbar{display:none}
+.sp-daybtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;
+cursor:pointer;background:var(--white,#fffdf8);border:1.5px solid var(--hair,#e8e1d4);border-radius:12px;
+padding:8px 13px;min-width:60px;color:var(--ink,#221f1b);transition:background .15s ease,color .15s ease,border-color .15s ease}
+.sp-daybtn-n{font-size:14px;font-weight:700;line-height:1}
+.sp-daybtn-d{font-size:10px;color:var(--ink2,#5f574c);white-space:nowrap}
+.sp-daybtn.is-on{background:#0e4f4a;border-color:#0e4f4a;color:#fff}
+.sp-daybtn.is-on .sp-daybtn-d{color:#cfe4df}
+.sp-day[hidden]{display:none!important}
+.sp-week-hidden{display:none!important}
 </style>
 </head>
+<style id="dhikr-css">
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
+.dhikr{position:relative;margin:16px auto 6px;max-width:1040px;padding:0 20px}
+.dhikr-in{position:relative;background:linear-gradient(180deg,#fffdf7 0%,#fbf7ee 100%);
+  border:1px solid #e8e1d4;border-top:3px solid var(--gold,#a8843f);border-radius:18px;
+  padding:22px 26px 20px;box-shadow:0 10px 30px rgba(8,24,42,.18);text-align:center}
+.dhikr-aya{font-family:'Amiri Quran','Noto Naskh Arabic','Geeza Pro',serif;
+  font-size:22px;line-height:2.05;color:#123f3b;margin:0 0 10px;direction:rtl;
+  word-break:normal;overflow-wrap:break-word}
+.dhikr-ref{font-size:12.5px;color:#8b8375;margin:0 0 14px}
+.dhikr-sep{height:1px;background:linear-gradient(90deg,transparent,#e3dbc9,transparent);margin:0 0 12px}
+.dhikr-salawat{font-family:'Noto Naskh Arabic','Geeza Pro',serif;font-size:17px;font-weight:700;
+  color:#0e4f4a;margin:0;line-height:1.9}
+.dhikr-x{position:absolute;top:10px;left:12px;width:34px;height:34px;border-radius:50%;border:1px solid #e2d9c8;
+  background:#fff;color:#6b6357;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.dhikr-x:hover{background:#f6f1e6}
+@media (max-width:640px){.dhikr-aya{font-size:19px;line-height:2}.dhikr-in{padding:18px 16px 16px}}
+</style>
 <body>
-<div class="card">
-  <h1>خطة المذاكرة</h1>
-  <p>الموقع اتقفل. جدول الترم الأول كله — الأيام والجلسات — موجود في مكانه.</p>
-  <a class="btn" href="https://longgameplan.surge.sh/">افتح الخطة</a>
-  <div class="foot">البرمجة والذكاء الاصطناعي · الترم الأول</div>
+<div class="dhikr" id="dhikrCard" hidden>
+  <div class="dhikr-in">
+    <button class="dhikr-x" id="dhikrX" type="button" aria-label="إخفاء">×</button>
+    <p class="dhikr-aya" id="dhikrAya"></p>
+    <p class="dhikr-ref" id="dhikrRef"></p>
+    <div class="dhikr-sep"></div>
+    <p class="dhikr-salawat">اللهم صل وسلم على نبينا محمد</p>
+  </div>
 </div>
+<!-- V2TOP --><header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="sign"><span class="sign-mark">EO</span><span class="sign-body"><span class="sign-name">Eng.Omar</span><span class="sign-rule"></span><span class="sign-note">جدول المذاكرة · الترم الأول · تانية بكالوريا</span></span></div>
+      <h1>منهج الترم الأول كله في <span class="hl">29 يوم</span></h1>
+      <p class="hero-lede">خطة يومية جاهزة: 3 دروس كل يوم من 3 مواد مختلفة، ومراجعات كاملة لكل مادة بصفحة وملف PDF. علّم على اللي خلصته والجدول يحسب الباقي.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#today">ابدأ درس النهارده</a>
+        <a class="btn btn-ghost" href="#plan">شوف المواد</a>
+      </div>
+      <ul class="hero-micro"><li>3 دروس كل يوم</li><li>5 ملفات PDF</li></ul>
+      <div class="prog">
+        <div class="prog-item">
+          <div class="prog-head"><span class="prog-lab">الأيام</span><span class="prog-val"><b id="daysDone">0</b> من 29</span></div>
+          <div class="sp-bar sp-bar-days"><span></span></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-head"><span class="prog-lab">الجلسات</span><span class="prog-val"><b id="sessDone">0</b> من 86</span></div>
+          <div class="sp-bar sp-bar-sess"><span></span></div>
+        </div>
+        <p class="streak" id="streak"></p>
+      </div>
+    </div>
+    <div class="hero-art">
+<svg viewBox="0 0 520 430" width="520" height="430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="رسم للخطة: ورقة أسابيع فيها مربعات المواد، وكارت تقدم، وورقة PDF">
+  <defs>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f6f1e6"/>
+    </linearGradient>
+    <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4d79a"/><stop offset="1" stop-color="#a8843f"/>
+    </linearGradient>
+    <linearGradient id="emcard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17635c"/><stop offset="1" stop-color="#0b423d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- main sheet -->
+  <g>
+    <rect x="18" y="34" width="356" height="286" rx="18" fill="url(#sheet)" stroke="#e8e1d4"/>
+    <rect x="18" y="34" width="356" height="7" rx="3.5" fill="#a8843f" opacity=".9"/>
+    <rect x="42" y="62" width="118" height="11" rx="5.5" fill="#0e4f4a" opacity=".85"/>
+    <rect x="42" y="82" width="74" height="8" rx="4" fill="#b9b0a0"/>
+    <g fill="#efe8da">
+      <rect x="42" y="104" width="308" height="1"/>
+    </g>
+    <!-- 7 columns x 4 rows of day cells -->
+    <g>
+      <!-- row 1 -->
+      <g fill="#0e4f4a" opacity=".92">
+        <rect x="42" y="118" width="38" height="38" rx="9"/><rect x="86" y="118" width="38" height="38" rx="9"/>
+        <rect x="174" y="118" width="38" height="38" rx="9"/>
+      </g>
+      <g fill="#b8892f" opacity=".92">
+        <rect x="130" y="118" width="38" height="38" rx="9"/><rect x="218" y="118" width="38" height="38" rx="9"/>
+        <rect x="306" y="118" width="38" height="38" rx="9"/>
+      </g>
+      <rect x="262" y="118" width="38" height="38" rx="9" fill="#e9e2d3"/>
+      <!-- row 2 -->
+      <g fill="#c95f5b" opacity=".9">
+        <rect x="42" y="162" width="38" height="38" rx="9"/><rect x="130" y="162" width="38" height="38" rx="9"/>
+        <rect x="262" y="162" width="38" height="38" rx="9"/>
+      </g>
+      <g fill="#5c76ad" opacity=".9">
+        <rect x="86" y="162" width="38" height="38" rx="9"/><rect x="218" y="162" width="38" height="38" rx="9"/>
+      </g>
+      <rect x="174" y="162" width="38" height="38" rx="9" fill="#e9e2d3"/>
+      <rect x="306" y="162" width="38" height="38" rx="9" fill="#e9e2d3"/>
+      <!-- row 3 -->
+      <g fill="#0e4f4a" opacity=".55">
+        <rect x="42" y="206" width="38" height="38" rx="9"/><rect x="218" y="206" width="38" height="38" rx="9"/>
+      </g>
+      <g fill="#b8892f" opacity=".55">
+        <rect x="86" y="206" width="38" height="38" rx="9"/><rect x="174" y="206" width="38" height="38" rx="9"/>
+      </g>
+      <g fill="#e9e2d3">
+        <rect x="130" y="206" width="38" height="38" rx="9"/><rect x="262" y="206" width="38" height="38" rx="9"/>
+        <rect x="306" y="206" width="38" height="38" rx="9"/>
+      </g>
+      <!-- row 4 -->
+      <g fill="#e9e2d3">
+        <rect x="42" y="250" width="38" height="38" rx="9"/><rect x="86" y="250" width="38" height="38" rx="9"/>
+        <rect x="130" y="250" width="38" height="38" rx="9"/><rect x="174" y="250" width="38" height="38" rx="9"/>
+        <rect x="218" y="250" width="38" height="38" rx="9"/><rect x="262" y="250" width="38" height="38" rx="9"/>
+        <rect x="306" y="250" width="38" height="38" rx="9"/>
+      </g>
+      <!-- a checked cell -->
+      <g>
+        <rect x="218" y="206" width="38" height="38" rx="9" fill="#0e4f4a"/>
+        <path d="M228 225l7 7 13-14" fill="none" stroke="#f4d79a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <rect x="42" y="300" width="120" height="6" rx="3" fill="#dcd4c4"/>
+  </g>
+
+  <!-- progress card -->
+  <g>
+    <rect x="300" y="236" width="196" height="150" rx="18" fill="url(#emcard)" stroke="rgba(255,255,255,.14)"/>
+    <circle cx="356" cy="298" r="30" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/>
+    <circle cx="356" cy="298" r="30" fill="none" stroke="url(#ringg)" stroke-width="9" stroke-linecap="round"
+            stroke-dasharray="118 71" transform="rotate(-90 356 298)"/>
+    <text x="356" y="305" text-anchor="middle" font-family="Noto Sans Arabic,Tahoma,sans-serif"
+          font-size="17" font-weight="700" fill="#fff">9</text>
+    <rect x="402" y="272" width="66" height="9" rx="4.5" fill="rgba(255,255,255,.85)"/>
+    <rect x="402" y="290" width="46" height="7" rx="3.5" fill="rgba(255,255,255,.45)"/>
+    <rect x="402" y="312" width="72" height="7" rx="3.5" fill="rgba(255,255,255,.30)"/>
+    <rect x="402" y="330" width="38" height="7" rx="3.5" fill="rgba(255,255,255,.30)"/>
+  </g>
+
+  <!-- PDF chip -->
+  <g>
+    <rect x="352" y="42" width="150" height="126" rx="16" fill="url(#sheet)" stroke="#e8e1d4"/>
+    <rect x="352" y="42" width="150" height="6" rx="3" fill="#c95f5b" opacity=".85"/>
+    <rect x="370" y="66" width="34" height="34" rx="9" fill="#fbf3e3" stroke="#ecd9b8"/>
+    <path d="M381 76v9m0 0l-4-4m4 4l4-4M377 89h12" fill="none" stroke="#a8843f" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="414" y="70" width="70" height="9" rx="4.5" fill="#0e4f4a" opacity=".85"/>
+    <rect x="414" y="86" width="50" height="7" rx="3.5" fill="#b9b0a0"/>
+    <g fill="#e9e2d3">
+      <rect x="370" y="116" width="114" height="7" rx="3.5"/>
+      <rect x="370" y="131" width="86" height="7" rx="3.5"/>
+      <rect x="370" y="146" width="100" height="7" rx="3.5"/>
+    </g>
+  </g>
+</svg>
+</div>
+  </div>
+</header>
+
+<section class="stats"><div class="wrap"><div class="stats-row">
+  <div class="stat"><span class="stat-n">29</span><span class="stat-l">يوم في الخطة</span></div>
+  <div class="stat"><span class="stat-n">96</span><span class="stat-l">جلسة مذاكرة</span></div>
+  <div class="stat"><span class="stat-n">4</span><span class="stat-l">مواد</span></div>
+  <div class="stat"><span class="stat-n">5</span><span class="stat-l">ملفات PDF</span></div>
+</div></div></section>
+
+<section class="today-band" id="today-band"><div class="wrap today-cols">
+  <div class="today-col">
+  <div class="sec-head"><span class="sec-k">النهارده</span><h2 class="sec-h">3 جلسات مستنياك</h2></div>
+  <section class="today" id="today" aria-live="polite"></section>
+  </div>
+  <aside class="solver-panel" id="solver" aria-label="حل الأسئلة">
+      <div class="sv-head">
+        <span class="sv-title"><span class="sv-dot"></span>الحل المباشر</span>
+        <span class="sv-chip" id="svLeft">…</span>
+      </div>
+      <div class="sv-thread" id="svThread">
+        <div class="sv-empty" id="svEmpty">
+          <p>صوّر السؤال أو اكتبه، والرد ييجي تحته. وتقدر تكمّل تسأل على نفس المسألة: «ليه؟»، «لو الرقم اتغير؟»، «حلها بطريقة تانية».</p>
+          <ul><li>4 مسائل في اليوم للجهاز الواحد</li><li>المسألة والرد بتاعها بيتحسبوا مرة واحدة</li><li>من غير حساب ومن غير كلمة سر</li></ul>
+        </div>
+      </div>
+      <div class="sv-preview" id="svPreview" hidden><img id="svImg" alt=""><button class="sv-clear" type="button" id="svClear" aria-label="شيل الصورة">×</button></div>
+      <form class="sv-compose" id="svForm">
+        <label class="sv-pick" for="svFile" title="صورة السؤال">📷</label>
+        <input id="svFile" type="file" accept="image/*" hidden>
+        <textarea class="sv-input" id="svText" rows="1" placeholder="اكتب سؤالك…" aria-label="سؤالك"></textarea>
+        <button class="sv-send" type="submit" id="svSend">ابعت</button>
+      </form>
+      <p class="sv-foot" id="svFoot">أول فتح بعد فترة سكون بياخد نص دقيقة عشان الخدمة تصحى.</p>
+    </aside>
+</div></section>
+<p class="motto">مش محتاج تلم المنهج كله النهارده — محتاج تخلص 3 دروس وخلاص.</p>
+
+<!-- /V2TOP --><h2 id="plan">الخطة باختصار</h2>
+<dl class="sp-facts">
+<div><dt>المدة</dt><dd>29 يوم، من السبت 19 ديسمبر إلى السبت 16 يناير</dd></div>
+<div><dt>الجلسات</dt><dd>86 جلسة على 6 مواد · 3 دروس في اليوم</dd></div>
+<div><dt>إجمالي المذاكرة</dt><dd>82 س 45 د</dd></div>
+<div><dt>أطول يوم</dt><dd>3 س 20 د</dd></div>
+<div><dt>أقصر يوم</dt><dd>2 س 30 د</dd></div>
+</dl>
+
+<h2>دليل المواد</h2>
+<ul class="sp-legend"><li style="--c:#c95f5b"><span class="sp-dot"></span><span class="sp-legend-name">اللغة العربية</span><span class="sp-legend-hours">17 س 30 د</span></li><li style="--c:#5c76ad"><span class="sp-dot"></span><span class="sp-legend-name">اللغة الإنجليزية</span><span class="sp-legend-hours">18 س 30 د</span></li><li style="--c:#987fa0"><span class="sp-dot"></span><span class="sp-legend-name">قصة The Lost World</span><span class="sp-legend-hours">2 س 5 د</span></li><li style="--c:#b8892f"><span class="sp-dot"></span><span class="sp-legend-name">التاريخ</span><span class="sp-legend-hours">18 س</span></li><li style="--c:#706f9c"><span class="sp-dot"></span><span class="sp-legend-name">البرمجة والذكاء الاصطناعي</span><span class="sp-legend-hours">21 س 10 د</span></li><li style="--c:#7f9c7d"><span class="sp-dot"></span><span class="sp-legend-name">النحو والبلاغة</span><span class="sp-legend-hours">5 س 30 د</span></li></ul>
+<p class="sp-caption">الساعات دي إجمالي المذاكرة المخصصة لكل مادة على مدى الأسابيع الأربعة.</p>
+
+<p class="sp-intro-low">الخطة مبنية على فهرس كتب الوزارة للترم الأول، درس ورا درس، لكل مادة لونها. النحو والبلاغة بقى ليه جلساته لوحده جنب العربي. كل يوم 3 دروس من 3 مواد مختلفة، والمواد ماشية مع بعضها من أول يوم لآخر يوم. علّم على كل جلسة تخلصها، والجدول هيحسب اللي فاضل. علاماتك بتتحفظ على الجهاز.</p>
+<h2>الأسبوع الأول · 19 إلى 25 ديسمبر</h2>
+<div class="sp-days"><article class="sp-day" data-day="1"><header class="sp-day-head"><span class="sp-daynum">1</span><div class="sp-day-when"><span class="sp-day-name">السبت</span><span class="sp-day-date">19 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 35 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d1s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي" data-id="d1s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">1-1 تطور تكنولوجيا المعلومات والتحول الاجتماعي</span><span class="sp-note">الفصل الأول: تكنولوجيا المعلومات والمجتمع</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d1s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 1 · Social Media and Self-Image" data-id="d1s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 1 · Social Media and Self-Image</span><span class="sp-note">Living Well in a Complex World · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d1s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — الأسماء الخمسة" data-id="d1s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">الأسماء الخمسة</span><span class="sp-note">نحو · الوحدة الأولى: العلم والضمير · ص ٢١</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="2"><header class="sp-day-head"><span class="sp-daynum">2</span><div class="sp-day-when"><span class="sp-day-name">الأحد</span><span class="sp-day-date">20 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 45 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d2s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — العلم بين القانون والضمير" data-id="d2s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">العلم بين القانون والضمير</span><span class="sp-note">الوحدة الأولى: العلم والضمير · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d2s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 1 · Exploring Modern Lifestyles" data-id="d2s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 1 · Exploring Modern Lifestyles</span><span class="sp-note">Living Well in a Complex World · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d2s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — الصورة الخيالية والأسلوب الخبري والإنشائي" data-id="d2s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">الصورة الخيالية والأسلوب الخبري والإنشائي</span><span class="sp-note">بلاغة · الوحدة الأولى: العلم والضمير · التشبيه والاستعارة والكناية والمجاز المرسل وأثر التكرار والتقابل</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="3"><header class="sp-day-head"><span class="sp-daynum">3</span><div class="sp-day-when"><span class="sp-day-name">الاثنين</span><span class="sp-day-date">21 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 20 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d3s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 1-2 كيف يعمل الذكاء الاصطناعي" data-id="d3s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">1-2 كيف يعمل الذكاء الاصطناعي</span><span class="sp-note">الفصل الأول: تكنولوجيا المعلومات والمجتمع</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d3s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — بناء الدولة المصرية واستمرارها عبر التاريخ" data-id="d3s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">بناء الدولة المصرية واستمرارها عبر التاريخ</span><span class="sp-note">الوحدة الأولى: مصر بين الماضي والحاضر</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d3s3" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 1 · Whose Responsibility Is It?" data-id="d3s3"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 1 · Whose Responsibility Is It?</span><span class="sp-note">Living Well in a Complex World · Section B</span></div><span class="sp-min">45 د</span></li></ul></article><article class="sp-day" data-day="4"><header class="sp-day-head"><span class="sp-daynum">4</span><div class="sp-day-when"><span class="sp-day-name">الثلاثاء</span><span class="sp-day-date">22 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">4 س 20 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d4s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 1-3 الذكاء الاصطناعي في الحياة اليومية والصناعة" data-id="d4s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">1-3 الذكاء الاصطناعي في الحياة اليومية والصناعة</span><span class="sp-note">الفصل الأول: تكنولوجيا المعلومات والمجتمع</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d4s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — الدولة المصرية القديمة ومقاومة الاحتلال" data-id="d4s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">الدولة المصرية القديمة ومقاومة الاحتلال</span><span class="sp-note">الوحدة الأولى: مصر بين الماضي والحاضر</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d4s3" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 1 · Understanding Mental Health" data-id="d4s3"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 1 · Understanding Mental Health</span><span class="sp-note">Living Well in a Complex World · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d4s4" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ١: Participial Phrases و Relative Clauses" data-id="d4s4"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ١: Participial Phrases و Relative Clauses</span><span class="sp-note">الوحدة الأولى · ص ٢٥</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d4s5" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ٢: Conditionals للتحوّط" data-id="d4s5"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ٢: Conditionals للتحوّط</span><span class="sp-note">الوحدة الأولى · ص ٣٥</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="5"><header class="sp-day-head"><span class="sp-daynum">5</span><div class="sp-day-when"><span class="sp-day-name">الأربعاء</span><span class="sp-day-date">23 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 10 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d5s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — الخلق جوهر الفضيلة" data-id="d5s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">الخلق جوهر الفضيلة</span><span class="sp-note">الوحدة الأولى: العلم والضمير · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d5s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — التحولات الكبرى في مصر (العصر الوسيط)" data-id="d5s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">التحولات الكبرى في مصر (العصر الوسيط)</span><span class="sp-note">الوحدة الأولى: مصر بين الماضي والحاضر</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d5s3" style="--c:#987fa0"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="قصة The Lost World — Chapter 1: A Dream of Adventure" data-id="d5s3"></button><div class="sp-body"><span class="sp-subject">قصة The Lost World</span><span class="sp-title">Chapter 1: A Dream of Adventure</span><span class="sp-note">قراءة + مفردات وأسئلة الفصل</span></div><span class="sp-min">25 د</span></li></ul></article><article class="sp-day" data-day="6"><header class="sp-day-head"><span class="sp-daynum">6</span><div class="sp-day-when"><span class="sp-day-name">الخميس</span><span class="sp-day-date">24 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 45 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d6s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — نص شعري: العلم نور" data-id="d6s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">نص شعري: العلم نور</span><span class="sp-note">الوحدة الأولى: العلم والضمير · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d6s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 2 · Screen Time and Young People" data-id="d6s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 2 · Screen Time and Young People</span><span class="sp-note">Leisure Time · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d6s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — تابع الأسماء الخمسة" data-id="d6s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">تابع الأسماء الخمسة</span><span class="sp-note">نحو · الوحدة الأولى: العلم والضمير · ص ٣٧</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="7"><header class="sp-day-head"><span class="sp-daynum">7</span><div class="sp-day-when"><span class="sp-day-name">الجمعة</span><span class="sp-day-date">25 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 35 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d7s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 1-4 القضايا الأخلاقية للذكاء الاصطناعي" data-id="d7s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">1-4 القضايا الأخلاقية للذكاء الاصطناعي</span><span class="sp-note">الفصل الأول: تكنولوجيا المعلومات والمجتمع</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d7s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 2 · Creative Arts as Leisure Activities" data-id="d7s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 2 · Creative Arts as Leisure Activities</span><span class="sp-note">Leisure Time · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d7s3" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — مراجعة الوحدة الأولى" data-id="d7s3"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">مراجعة الوحدة الأولى</span><span class="sp-note">تدريبات الكتاب وأسئلة الوحدة</span></div><span class="sp-min">30 د</span></li></ul></article></div>
+
+<h2>الأسبوع الثاني · 26 ديسمبر إلى 1 يناير</h2>
+<div class="sp-days"><article class="sp-day" data-day="8"><header class="sp-day-head"><span class="sp-daynum">8</span><div class="sp-day-when"><span class="sp-day-name">السبت</span><span class="sp-day-date">26 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 30 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d8s1" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — التحولات الكبرى في مصر (العصر الحديث)" data-id="d8s1"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">التحولات الكبرى في مصر (العصر الحديث)</span><span class="sp-note">الوحدة الأولى: مصر بين الماضي والحاضر</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d8s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 2 · Sport and Physical Activity as Leisure" data-id="d8s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 2 · Sport and Physical Activity as Leisure</span><span class="sp-note">Leisure Time · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d8s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — تطبيق على الأسماء الخمسة" data-id="d8s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">تطبيق على الأسماء الخمسة</span><span class="sp-note">نحو · الوحدة الأولى: العلم والضمير · ص ٥٠</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="9"><header class="sp-day-head"><span class="sp-daynum">9</span><div class="sp-day-when"><span class="sp-day-name">الأحد</span><span class="sp-day-date">27 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 35 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d9s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 2-1 تقنيات التشفير والمصادقة" data-id="d9s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">2-1 تقنيات التشفير والمصادقة</span><span class="sp-note">الفصل الثاني: الأمن السيبراني</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d9s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 2 · Not Exactly a Relaxing Day" data-id="d9s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 2 · Not Exactly a Relaxing Day</span><span class="sp-note">Leisure Time · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d9s3" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — مراجعة الوحدة الأولى" data-id="d9s3"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">مراجعة الوحدة الأولى</span><span class="sp-note">أسئلة الكتاب وتلخيص</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d9s4" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ١: Gerunds & Infinitives" data-id="d9s4"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ١: Gerunds & Infinitives</span><span class="sp-note">الوحدة التانية · ص ٥٢</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d9s5" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ٢: أزمنة السرد الثلاثة" data-id="d9s5"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ٢: أزمنة السرد الثلاثة</span><span class="sp-note">الوحدة التانية · من نص الوحدة</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="10"><header class="sp-day-head"><span class="sp-daynum">10</span><div class="sp-day-when"><span class="sp-day-name">الاثنين</span><span class="sp-day-date">28 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 15 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d10s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — التقنية وصناعة الرأي العام" data-id="d10s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">التقنية وصناعة الرأي العام</span><span class="sp-note">الوحدة الثانية: سلطان الكلمة الرقمية · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d10s2" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 2-2 تصميم أمن الشبكات" data-id="d10s2"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">2-2 تصميم أمن الشبكات</span><span class="sp-note">الفصل الثاني: الأمن السيبراني</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d10s3" style="--c:#987fa0"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="قصة The Lost World — Chapter 2: Professor Challenger’s Secret" data-id="d10s3"></button><div class="sp-body"><span class="sp-subject">قصة The Lost World</span><span class="sp-title">Chapter 2: Professor Challenger’s Secret</span><span class="sp-note">قراءة + مفردات وأسئلة الفصل</span></div><span class="sp-min">25 د</span></li></ul></article><article class="sp-day" data-day="11"><header class="sp-day-head"><span class="sp-daynum">11</span><div class="sp-day-when"><span class="sp-day-name">الثلاثاء</span><span class="sp-day-date">29 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 15 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d11s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — بين الذوق والعقل" data-id="d11s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">بين الذوق والعقل</span><span class="sp-note">الوحدة الثانية: سلطان الكلمة الرقمية · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d11s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — سياسات الاحتلال بمصر في العصر الحديث" data-id="d11s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">سياسات الاحتلال بمصر في العصر الحديث</span><span class="sp-note">الوحدة الثانية: تحولات القوة وبناء الوعي</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d11s3" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Consolidation Review A" data-id="d11s3"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Consolidation Review A</span><span class="sp-note">مراجعة تجميعية بعد الوحدتين 1 و2</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="12"><header class="sp-day-head"><span class="sp-daynum">12</span><div class="sp-day-when"><span class="sp-day-name">الأربعاء</span><span class="sp-day-date">30 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 20 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d12s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 2-3 الاستجابة للحوادث وإدارة المخاطر" data-id="d12s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">2-3 الاستجابة للحوادث وإدارة المخاطر</span><span class="sp-note">الفصل الثاني: الأمن السيبراني</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d12s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — صمود الشعب المصري ومقاومة الاحتلال" data-id="d12s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">صمود الشعب المصري ومقاومة الاحتلال</span><span class="sp-note">الوحدة الثانية: تحولات القوة وبناء الوعي</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d12s3" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 3 · Sites of Memory" data-id="d12s3"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 3 · Sites of Memory</span><span class="sp-note">Echoes of the Past · Section A</span></div><span class="sp-min">45 د</span></li></ul></article><article class="sp-day" data-day="13"><header class="sp-day-head"><span class="sp-daynum">13</span><div class="sp-day-when"><span class="sp-day-name">الخميس</span><span class="sp-day-date">31 ديسمبر</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 45 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d13s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — نص شعري: أثر الكلمة وحفظ اللسان" data-id="d13s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">نص شعري: أثر الكلمة وحفظ اللسان</span><span class="sp-note">الوحدة الثانية: سلطان الكلمة الرقمية · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d13s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 3 · The Museum as a Storyteller" data-id="d13s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 3 · The Museum as a Storyteller</span><span class="sp-note">Echoes of the Past · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d13s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — الممنوع من الصرف وعلل منعه" data-id="d13s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">الممنوع من الصرف وعلل منعه</span><span class="sp-note">نحو · الوحدة الثانية: سلطان الكلمة الرقمية · ص ٦٨</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="14"><header class="sp-day-head"><span class="sp-daynum">14</span><div class="sp-day-when"><span class="sp-day-name">الجمعة</span><span class="sp-day-date">1 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 5 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d14s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 3-1 البنية العامة لتطبيقات الويب" data-id="d14s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">3-1 البنية العامة لتطبيقات الويب</span><span class="sp-note">الفصل الثالث: تطبيقات الويب</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d14s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — ثورة 23 يوليو والتحولات الكبرى في مصر" data-id="d14s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">ثورة 23 يوليو والتحولات الكبرى في مصر</span><span class="sp-note">الوحدة الثانية: تحولات القوة وبناء الوعي</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d14s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — تابع الممنوع من الصرف وعلل منعه" data-id="d14s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">تابع الممنوع من الصرف وعلل منعه</span><span class="sp-note">نحو · الوحدة الثانية: سلطان الكلمة الرقمية · ص ٨٥</span></div><span class="sp-min">30 د</span></li></ul></article></div>
+
+<h2>الأسبوع الثالث · 2 إلى 8 يناير</h2>
+<div class="sp-days"><article class="sp-day" data-day="15"><header class="sp-day-head"><span class="sp-daynum">15</span><div class="sp-day-when"><span class="sp-day-name">السبت</span><span class="sp-day-date">2 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 35 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d15s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 3-2 طرق الاتصال في تطبيقات الويب" data-id="d15s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">3-2 طرق الاتصال في تطبيقات الويب</span><span class="sp-note">الفصل الثالث: تطبيقات الويب</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d15s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 3 · The Viral Past" data-id="d15s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 3 · The Viral Past</span><span class="sp-note">Echoes of the Past · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d15s3" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — مراجعة الوحدة الثانية" data-id="d15s3"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">مراجعة الوحدة الثانية</span><span class="sp-note">تدريبات الكتاب وأسئلة الوحدة</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="16"><header class="sp-day-head"><span class="sp-daynum">16</span><div class="sp-day-when"><span class="sp-day-name">الأحد</span><span class="sp-day-date">3 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 30 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d16s1" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — الهوية الوطنية في مواجهة الاستعمار الجديد" data-id="d16s1"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">الهوية الوطنية في مواجهة الاستعمار الجديد</span><span class="sp-note">الوحدة الثانية: تحولات القوة وبناء الوعي</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d16s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 3 · Social Media and Historical Events" data-id="d16s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 3 · Social Media and Historical Events</span><span class="sp-note">Echoes of the Past · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d16s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — الإيجاز والإطناب" data-id="d16s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">الإيجاز والإطناب</span><span class="sp-note">بلاغة · الوحدة الثانية: سلطان الكلمة الرقمية · ص ٨٧ و١٠٠</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d16s4" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ١: حروف الجر للمكان والزمان" data-id="d16s4"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ١: حروف الجر للمكان والزمان</span><span class="sp-note">الوحدة التالتة</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d16s5" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ٢: Concession Clauses" data-id="d16s5"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ٢: Concession Clauses</span><span class="sp-note">الوحدة التالتة</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="17"><header class="sp-day-head"><span class="sp-daynum">17</span><div class="sp-day-when"><span class="sp-day-name">الاثنين</span><span class="sp-day-date">4 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 40 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d17s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — حقوق الإنسان بين العالمية والخصوصية" data-id="d17s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">حقوق الإنسان بين العالمية والخصوصية</span><span class="sp-note">الوحدة الثالثة: الإنسان وكرامته · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d17s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 4 · Food Waste" data-id="d17s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 4 · Food Waste</span><span class="sp-note">The Power of Choice · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d17s3" style="--c:#987fa0"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="قصة The Lost World — Chapter 3: The Expedition Is Chosen" data-id="d17s3"></button><div class="sp-body"><span class="sp-subject">قصة The Lost World</span><span class="sp-title">Chapter 3: The Expedition Is Chosen</span><span class="sp-note">قراءة + مفردات وأسئلة الفصل</span></div><span class="sp-min">25 د</span></li></ul></article><article class="sp-day" data-day="18"><header class="sp-day-head"><span class="sp-daynum">18</span><div class="sp-day-when"><span class="sp-day-name">الثلاثاء</span><span class="sp-day-date">5 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 35 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d18s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 3-3 أساسيات تكنولوجيا الواجهة الأمامية" data-id="d18s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">3-3 أساسيات تكنولوجيا الواجهة الأمامية</span><span class="sp-note">الفصل الثالث: تطبيقات الويب</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d18s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 4 · Beyond the Brand" data-id="d18s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 4 · Beyond the Brand</span><span class="sp-note">The Power of Choice · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d18s3" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — مراجعة الوحدة الثانية" data-id="d18s3"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">مراجعة الوحدة الثانية</span><span class="sp-note">أسئلة الكتاب وتلخيص</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="19"><header class="sp-day-head"><span class="sp-daynum">19</span><div class="sp-day-when"><span class="sp-day-name">الأربعاء</span><span class="sp-day-date">6 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 20 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d19s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 4-1 أنواع الوسائط وخصائصها" data-id="d19s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">4-1 أنواع الوسائط وخصائصها</span><span class="sp-note">الفصل الرابع: تصميم الويب والوسائط</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d19s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — حركات التحرر الوطني ضد الاحتلال الفرنسي والإيطالي" data-id="d19s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">حركات التحرر الوطني ضد الاحتلال الفرنسي والإيطالي</span><span class="sp-note">الوحدة الثالثة: مصر وقضايا التحرر الوطني</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d19s3" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 4 · Digital Consumption" data-id="d19s3"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 4 · Digital Consumption</span><span class="sp-note">The Power of Choice · Section B</span></div><span class="sp-min">45 د</span></li></ul></article><article class="sp-day" data-day="20"><header class="sp-day-head"><span class="sp-daynum">20</span><div class="sp-day-when"><span class="sp-day-name">الخميس</span><span class="sp-day-date">7 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 45 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d20s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — الحرية الفكرية" data-id="d20s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">الحرية الفكرية</span><span class="sp-note">الوحدة الثالثة: الإنسان وكرامته · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d20s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 4 · Black Friday and Sales Culture" data-id="d20s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 4 · Black Friday and Sales Culture</span><span class="sp-note">The Power of Choice · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d20s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — تطبيق على الممنوع من الصرف وعلل منعه" data-id="d20s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">تطبيق على الممنوع من الصرف وعلل منعه</span><span class="sp-note">نحو · الوحدة الثانية: سلطان الكلمة الرقمية · ص ٩٩</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d20s4" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ١: Fronting للتأكيد" data-id="d20s4"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ١: Fronting للتأكيد</span><span class="sp-note">الوحدة الرابعة</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d20s5" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ٢: Present Perfect" data-id="d20s5"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ٢: Present Perfect</span><span class="sp-note">الوحدة الرابعة</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="21"><header class="sp-day-head"><span class="sp-daynum">21</span><div class="sp-day-when"><span class="sp-day-name">الجمعة</span><span class="sp-day-date">8 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d21s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 4-2 تصميم المعلومات وتجربة المستخدم للمواقع" data-id="d21s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">4-2 تصميم المعلومات وتجربة المستخدم للمواقع</span><span class="sp-note">الفصل الرابع: تصميم الويب والوسائط</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d21s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — حركات التحرر الوطني ضد الاحتلال البريطاني والإسباني" data-id="d21s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">حركات التحرر الوطني ضد الاحتلال البريطاني والإسباني</span><span class="sp-note">الوحدة الثالثة: مصر وقضايا التحرر الوطني</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d21s3" style="--c:#987fa0"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="قصة The Lost World — Chapter 4: Into the Unknown" data-id="d21s3"></button><div class="sp-body"><span class="sp-subject">قصة The Lost World</span><span class="sp-title">Chapter 4: Into the Unknown</span><span class="sp-note">قراءة + مفردات وأسئلة الفصل</span></div><span class="sp-min">25 د</span></li></ul></article></div>
+
+<h2>الأسبوع الرابع · 9 إلى 15 يناير</h2>
+<div class="sp-days"><article class="sp-day" data-day="22"><header class="sp-day-head"><span class="sp-daynum">22</span><div class="sp-day-when"><span class="sp-day-name">السبت</span><span class="sp-day-date">9 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 45 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d22s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — نص شعري: يا أخي الإنسان" data-id="d22s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">نص شعري: يا أخي الإنسان</span><span class="sp-note">الوحدة الثالثة: الإنسان وكرامته · قراءة ونصوص</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d22s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 5 · The Climate Crisis" data-id="d22s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 5 · The Climate Crisis</span><span class="sp-note">The Greenhouse Effect · Section A</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d22s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — النعت والبدل والفرق بينهما" data-id="d22s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">النعت والبدل والفرق بينهما</span><span class="sp-note">نحو · الوحدة الثالثة: الإنسان وكرامته · ص ١٢٠</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="23"><header class="sp-day-head"><span class="sp-daynum">23</span><div class="sp-day-when"><span class="sp-day-name">الأحد</span><span class="sp-day-date">10 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 20 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d23s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 4-3 أساليب تقييم المواقع الإلكترونية" data-id="d23s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">4-3 أساليب تقييم المواقع الإلكترونية</span><span class="sp-note">الفصل الرابع: تصميم الويب والوسائط</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d23s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — مرتكزات الدور المصري إقليميًا ودوليًا" data-id="d23s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">مرتكزات الدور المصري إقليميًا ودوليًا</span><span class="sp-note">الوحدة الثالثة: مصر وقضايا التحرر الوطني</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d23s3" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 5 · Renewable Energy — Powering a Sustainable Future" data-id="d23s3"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 5 · Renewable Energy — Powering a Sustainable Future</span><span class="sp-note">The Greenhouse Effect · Section A</span></div><span class="sp-min">45 د</span></li></ul></article><article class="sp-day" data-day="24"><header class="sp-day-head"><span class="sp-daynum">24</span><div class="sp-day-when"><span class="sp-day-name">الاثنين</span><span class="sp-day-date">11 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 35 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d24s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — 4-4 عملية التحسين التكراري للمواقع" data-id="d24s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">4-4 عملية التحسين التكراري للمواقع</span><span class="sp-note">الفصل الرابع: تصميم الويب والوسائط</span></div><span class="sp-min">1 س 20 د</span></li><li class="sp-session" data-id="d24s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 5 · Greening Projects in Egypt" data-id="d24s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 5 · Greening Projects in Egypt</span><span class="sp-note">The Greenhouse Effect · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d24s3" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — مراجعة الوحدة الثالثة" data-id="d24s3"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">مراجعة الوحدة الثالثة</span><span class="sp-note">تدريبات الكتاب وأسئلة الوحدة</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="25"><header class="sp-day-head"><span class="sp-daynum">25</span><div class="sp-day-when"><span class="sp-day-name">الثلاثاء</span><span class="sp-day-date">12 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س 30 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d25s1" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — دور مصر في دعم حركات التحرر الوطني" data-id="d25s1"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">دور مصر في دعم حركات التحرر الوطني</span><span class="sp-note">الوحدة الثالثة: مصر وقضايا التحرر الوطني</span></div><span class="sp-min">1 س 15 د</span></li><li class="sp-session" data-id="d25s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Unit 5 · Individual and Collective Actions" data-id="d25s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Unit 5 · Individual and Collective Actions</span><span class="sp-note">The Greenhouse Effect · Section B</span></div><span class="sp-min">45 د</span></li><li class="sp-session" data-id="d25s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — التشبيه والاستعارة في النصوص الفكرية" data-id="d25s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">التشبيه والاستعارة في النصوص الفكرية</span><span class="sp-note">بلاغة · الوحدة الثالثة: الإنسان وكرامته · ص ١٢١ و١٤٠</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d25s4" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ١: تراكيب السبب والنتيجة" data-id="d25s4"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ١: تراكيب السبب والنتيجة</span><span class="sp-note">الوحدة الخامسة · ص ١٥٤</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d25s5" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — قواعد ٢: الأفعال الناقصة للتقدير الحذر" data-id="d25s5"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية · قواعد</span><span class="sp-title">قواعد ٢: الأفعال الناقصة للتقدير الحذر</span><span class="sp-note">الوحدة الخامسة · ص ١٥٥</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="26"><header class="sp-day-head"><span class="sp-daynum">26</span><div class="sp-day-when"><span class="sp-day-name">الأربعاء</span><span class="sp-day-date">13 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 30 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d26s1" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — مراجعة: الفصول 1 إلى 4 وأسئلة الكتاب" data-id="d26s1"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">مراجعة: الفصول 1 إلى 4 وأسئلة الكتاب</span><span class="sp-note">مراجعة نهائية</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d26s2" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — مراجعة الوحدة الثالثة" data-id="d26s2"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">مراجعة الوحدة الثالثة</span><span class="sp-note">أسئلة الكتاب وتلخيص</span></div><span class="sp-min">30 د</span></li><li class="sp-session" data-id="d26s3" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — Consolidation Review B" data-id="d26s3"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">Consolidation Review B</span><span class="sp-note">مراجعة تجميعية بعد الوحدتين 3 و4</span></div><span class="sp-min">30 د</span></li></ul></article><article class="sp-day" data-day="27"><header class="sp-day-head"><span class="sp-daynum">27</span><div class="sp-day-when"><span class="sp-day-name">الخميس</span><span class="sp-day-date">14 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 55 د</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d27s1" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — مراجعة: القراءة والنصوص في الوحدات الثلاث" data-id="d27s1"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">مراجعة: القراءة والنصوص في الوحدات الثلاث</span><span class="sp-note">مراجعة نهائية</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d27s2" style="--c:#706f9c"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="البرمجة والذكاء الاصطناعي — مراجعة: أسئلة الفصول 1 إلى 4 ونماذج الامتحان" data-id="d27s2"></button><div class="sp-body"><span class="sp-subject">البرمجة والذكاء الاصطناعي</span><span class="sp-title">مراجعة: أسئلة الفصول 1 إلى 4 ونماذج الامتحان</span><span class="sp-note">مراجعة نهائية</span></div><span class="sp-min">1 س</span></li><li class="sp-session" data-id="d27s3" style="--c:#987fa0"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="قصة The Lost World — Chapter 5: Trapped in the Lost World" data-id="d27s3"></button><div class="sp-body"><span class="sp-subject">قصة The Lost World</span><span class="sp-title">Chapter 5: Trapped in the Lost World</span><span class="sp-note">قراءة + مفردات وأسئلة الفصل</span></div><span class="sp-min">25 د</span></li></ul></article><article class="sp-day" data-day="28"><header class="sp-day-head"><span class="sp-daynum">28</span><div class="sp-day-when"><span class="sp-day-name">الجمعة</span><span class="sp-day-date">15 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">3 س</span><span class="sp-day-count">0 من 3</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d28s1" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — مراجعة: مفردات وقواعد الوحدات الخمس" data-id="d28s1"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">مراجعة: مفردات وقواعد الوحدات الخمس</span><span class="sp-note">مراجعة نهائية</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d28s2" style="--c:#c95f5b"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة العربية — مراجعة: النصوص الشعرية والقراءة المتحررة" data-id="d28s2"></button><div class="sp-body"><span class="sp-subject">اللغة العربية</span><span class="sp-title">مراجعة: النصوص الشعرية والقراءة المتحررة</span><span class="sp-note">مراجعة نهائية</span></div><span class="sp-min">1 س</span></li><li class="sp-session" data-id="d28s3" style="--c:#7f9c7d"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="النحو والبلاغة — العطف + مراجعة النحو والبلاغة" data-id="d28s3"></button><div class="sp-body"><span class="sp-subject">النحو والبلاغة</span><span class="sp-title">العطف + مراجعة النحو والبلاغة</span><span class="sp-note">نحو · الوحدة الثالثة: الإنسان وكرامته · ص ١٣٩</span></div><span class="sp-min">30 د</span></li></ul></article></div>
+
+<h2>الختام · السبت 16 يناير</h2>
+<div class="sp-days"><article class="sp-day" data-day="29"><header class="sp-day-head"><span class="sp-daynum">29</span><div class="sp-day-when"><span class="sp-day-name">السبت</span><span class="sp-day-date">16 يناير</span></div><div class="sp-day-total"><span class="sp-day-hours">2 س 30 د</span><span class="sp-day-count">0 من 2</span></div></header><ul class="sp-list"><li class="sp-session" data-id="d29s1" style="--c:#b8892f"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="التاريخ — مراجعة: الوحدات الثلاث كاملة" data-id="d29s1"></button><div class="sp-body"><span class="sp-subject">التاريخ</span><span class="sp-title">مراجعة: الوحدات الثلاث كاملة</span><span class="sp-note">مراجعة نهائية</span></div><span class="sp-min">1 س 30 د</span></li><li class="sp-session" data-id="d29s2" style="--c:#5c76ad"><button class="sp-check" type="button" role="checkbox" aria-checked="false" aria-label="اللغة الإنجليزية — مراجعة: الإنجليزية والقصة (فصول 1-5)" data-id="d29s2"></button><div class="sp-body"><span class="sp-subject">اللغة الإنجليزية</span><span class="sp-title">مراجعة: الإنجليزية والقصة (فصول 1-5)</span><span class="sp-note">مراجعة نهائية</span></div><span class="sp-min">1 س</span></li></ul></article></div>
+
+<h2>قبل ما تبدأ</h2>
+<div class="sp-note-box"><h3>الخطة تبدأ السبت 19 ديسمبر</h3><p>لو بدأت يوم تاني، امشي بنفس ترتيب الأيام من غير ما تغيّر المحتوى. آخر أربع أيام كلها مراجعة تقريبًا، فمتأجّلهاش.</p></div>
+<div class="sp-note-box"><h3>الترم الأول بس</h3><p>الفهارس دي للترم الأول: 3 وحدات عربي، 5 وحدات إنجليزي، 3 وحدات تاريخ، الفصول 1 إلى 4 برمجة، وفصول 1 إلى 5 من القصة. منهج الترم الثاني مش داخل هنا.</p></div>
+<div class="sp-note-box"><h3>النحو والبلاغة مادة لوحدها</h3><p>قواعد النحو والبلاغة اللي جوه كتاب العربي بقى ليها 11 جلسة مستقلة بالترتيب اللي في الكتاب، بدل ما كانت متوزعة على دروس القراءة. جلساتها نص ساعة ومحطوطة آخر اليوم. التربية الرياضية نشاط عملي ومش داخلة الجدول.</p></div>
+
+<h2>مصادر الفهارس</h2>
+<ul class="sp-sources">
+<li>اللغة العربية — الجزء الأول</li>
+<li>اللغة الإنجليزية — Part 1</li>
+<li>The Lost World — القصة</li>
+<li>التاريخ — الجزء الأول</li>
+<li>البرمجة والذكاء الاصطناعي — الفصول 1 إلى 4</li>
+<li>النحو والبلاغة — أقسام القواعد والتذوق في كتاب اللغة العربية، الجزء الأول</li>
+</ul>
+<p class="sp-caption">كتب الطالب الرسمية المنشورة على موقع وزارة التربية والتعليم.</p>
+
+<p class="sp-closing">الفهارس راجعتها يوم 11 ديسمبر 2026 من كتب الوزارة الرسمية. علاماتك بتتحفظ على الجهاز ده، ومفيش حاجة بتتبعت لحد.</p>
+<section class="closing"><h2>جاهز تبدأ؟ خد أول جلسة النهارده</h2><p>الخطة محسوبة يوم بيوم — متحتاجش تقرر تذاكر إيه. افتح جلسات النهارده وابدأ، والجدول هيمشي معاك.</p><div><a class="btn btn-gold" href="#today">ابدأ درس النهارده</a><a class="btn btn-ghost" href="#plan">الخطة</a></div></section>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="foot-logo">Eng.Omar</span>
+      <p>جدول مذاكرة تانية بكالوريا — الترم الأول، مع مراجعات وملفات PDF لكل مادة.</p>
+    </div>
+    <div class="foot-col"><h3>الخطة</h3><ul>
+      <li><a href="#today">جلسات النهارده</a></li>
+      <li><a href="#plan">الخطة يوم بيوم</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap foot-bottom"><p>الترم الأول ٢٠٢٦/٢٠٢٧ · تانية بكالوريا · علاماتك بتتحفظ على جهازك</p></div>
+</footer>
+<script>
+(function(){
+  var KEY='study-done-v3';
+  var START='2026-12-19';
+  var state={};
+  try{var raw=localStorage.getItem(KEY); if(raw) state=JSON.parse(raw)||{};}catch(e){}
+  var checks=[].slice.call(document.querySelectorAll('.sp-check'));
+  var cards=[].slice.call(document.querySelectorAll('.sp-day'));
+  var total=checks.length, DAYS=cards.length;
+
+  function midnight(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+  function startDate(){return new Date(START+'T00:00:00');}
+  function dayOffset(){return Math.round((midnight(new Date())-midnight(startDate()))/86400000);} // 0 = start day
+
+  function paintProgress(){
+    checks.forEach(function(b){
+      var on=!!state[b.dataset.id];
+      b.setAttribute('aria-checked',on?'true':'false');
+      b.textContent=on?'\u2713':'';
+      var li=b.closest('.sp-session');
+      if(li) li.classList.toggle('is-done',on);
+    });
+    var done=0, full=[], daysDone=0;
+    cards.forEach(function(card){
+      var items=[].slice.call(card.querySelectorAll('.sp-session'));
+      var d=items.filter(function(i){return i.classList.contains('is-done');}).length;
+      var label=card.querySelector('.sp-day-count');
+      if(label) label.textContent=d+' \u0645\u0646 '+items.length;
+      var all=items.length>0 && d===items.length;
+      card.classList.toggle('is-done',all);
+      full.push(all);
+      if(all) daysDone++;
+      done+=d;
+    });
+    var last=-1;
+    for(var i=full.length-1;i>=0;i--){ if(full[i]){ last=i; break; } }
+    var streak=0;
+    if(last>=0){ for(var j=last;j>=0 && full[j];j--) streak++; }
+
+    var dEl=document.getElementById('daysDone'); if(dEl) dEl.textContent=daysDone;
+    var sEl=document.getElementById('sessDone'); if(sEl) sEl.textContent=done;
+    var bd=document.querySelector('.sp-bar-days>span');
+    if(bd) bd.style.width=(DAYS?Math.round(daysDone/DAYS*100):0)+'%';
+    var bs=document.querySelector('.sp-bar-sess>span');
+    if(bs) bs.style.width=(total?Math.round(done/total*100):0)+'%';
+    var st=document.getElementById('streak');
+    if(st){
+      st.textContent = streak===0 ? '\u0644\u0633\u0647 \u0645\u0627 \u0628\u062f\u0623\u062a\u0634 \u2014 \u0623\u0648\u0644 \u062c\u0644\u0633\u0629 \u062a\u0641\u062a\u062d \u0627\u0644\u0628\u0627\u0628'
+        : streak===1 ? '\u064a\u0648\u0645 \u0648\u0627\u062d\u062f \u062e\u0644\u0635'
+        : streak===2 ? '\u064a\u0648\u0645\u064a\u0646 \u0648\u0631\u0627 \u0628\u0639\u0636'
+        : streak<=10 ? streak+' \u0623\u064a\u0627\u0645 \u0648\u0631\u0627 \u0628\u0639\u0636'
+        : streak+' \u064a\u0648\u0645 \u0648\u0631\u0627 \u0628\u0639\u0636';
+    }
+    return {done:done,daysDone:daysDone,streak:streak};
+  }
+
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+
+  function sessionList(card){
+    var ul=el('ul','today-list');
+    [].slice.call(card.querySelectorAll('.sp-session')).forEach(function(s){
+      var li=el('li');
+      li.style.setProperty('--c', getComputedStyle(s).getPropertyValue('--c'));
+      li.appendChild(el('span','today-dot'));
+      var box=el('span');
+      box.appendChild(el('span','today-sub', (s.querySelector('.sp-subject')||{}).textContent||''));
+      box.appendChild(el('span','today-title', (s.querySelector('.sp-title')||{}).textContent||''));
+      li.appendChild(box);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function goToCard(card,btn){
+    if(!card) return;
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+    card.classList.add('is-today');
+    var first=card.querySelector('.sp-session:not(.is-done) .sp-check')||card.querySelector('.sp-check');
+    if(first) setTimeout(function(){ first.focus({preventScroll:true}); }, 450);
+  }
+
+  function renderToday(){
+    var box=document.getElementById('today');
+    if(!box||!cards.length) return;
+    box.innerHTML='';
+    var off=dayOffset();          // 0 = start day
+    var idx=off+1;                // 1-based day number
+    var first=cards[0];
+    var dayName=(first.querySelector('.sp-day-name')||{}).textContent||'';
+    var dayDate=(first.querySelector('.sp-day-date')||{}).textContent||'';
+
+    if(idx<1){
+      var left=1-idx;
+      var when=left===1?'\u0641\u0627\u0636\u0644 \u064a\u0648\u0645':left===2?'\u0641\u0627\u0636\u0644 \u064a\u0648\u0645\u064a\u0646':'\u0641\u0627\u0636\u0644 '+left+' \u0623\u064a\u0627\u0645';
+      box.appendChild(el('p','today-k','\u0627\u0644\u062e\u0637\u0629 \u0644\u0633\u0647 \u0645\u0627 \u0628\u062f\u0623\u062a\u0634'));
+      box.appendChild(el('p','today-big','\u0627\u0644\u062e\u0637\u0629 \u062a\u0628\u062f\u0623 '+dayName+' '+dayDate+' \u2014 '+when));
+      box.appendChild(sessionList(first));
+      var b1=el('button','today-btn ghost','\u0634\u0648\u0641 \u064a\u0648\u0645 1 \u0643\u0627\u0645\u0644');
+      b1.type='button'; b1.addEventListener('click',function(){goToCard(first);});
+      box.appendChild(b1);
+      first.classList.add('is-today');
+      return;
+    }
+
+    if(idx>DAYS){
+      box.appendChild(el('p','today-k','\u0627\u0644\u062e\u0637\u0629 \u062e\u0644\u0635\u062a'));
+      box.appendChild(el('p','today-big','\u0631\u0627\u062c\u0639 \u0627\u0644\u0644\u064a \u0641\u0627\u062a \u0648\u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0627\u062a \u062a\u062d\u062a'));
+      var bl=el('button','today-btn ghost','\u0631\u0648\u062d \u0644\u064a\u0648\u0645 '+DAYS);
+      bl.type='button'; bl.addEventListener('click',function(){goToCard(cards[DAYS-1]);});
+      box.appendChild(bl);
+      return;
+    }
+
+    var card=cards[idx-1];
+    card.classList.add('is-today');
+    var name=(card.querySelector('.sp-day-name')||{}).textContent||'';
+    var date=(card.querySelector('.sp-day-date')||{}).textContent||'';
+    var head=card.querySelector('.sp-day-head');
+    if(head && !head.querySelector('.sp-today-tag')){
+      var tag=el('span','sp-today-tag','\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647');
+      head.appendChild(tag);
+    }
+    box.appendChild(el('p','today-k','\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647 \u00b7 \u064a\u0648\u0645 '+idx+' \u0645\u0646 '+DAYS));
+    box.appendChild(el('p','today-big',name+' '+date));
+    box.appendChild(sessionList(card));
+    var btn=el('button','today-btn','\u0627\u0628\u062f\u0623 \u062f\u0631\u0633 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647');
+    btn.type='button';
+    btn.addEventListener('click',function(){goToCard(card,btn);});
+    box.appendChild(btn);
+  }
+
+  checks.forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.dataset.id;
+      state[id]=!state[id];
+      if(!state[id]) delete state[id];
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      paintProgress();
+    });
+  });
+
+  paintProgress();
+  renderToday();
+})();
+</script>
+<script id="solver-panel-js">
+(function(){
+  var panel=document.getElementById('solver');
+  if(!panel) return;
+  var thread=document.getElementById('svThread'), empty=document.getElementById('svEmpty'),
+      form=document.getElementById('svForm'), text=document.getElementById('svText'),
+      send=document.getElementById('svSend'), file=document.getElementById('svFile'),
+      preview=document.getElementById('svPreview'), img=document.getElementById('svImg'),
+      clear=document.getElementById('svClear'), leftChip=document.getElementById('svLeft'),
+      foot=document.getElementById('svFoot');
+  var dev=localStorage.getItem('lgdev');
+  if(!dev){ dev=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('lgdev',dev); }
+  var convId=null, pending=null, busy=false;
+
+  function chip(left,cap){
+    leftChip.innerHTML='باقي لك <b>'+left+'</b> من '+cap;
+  }
+  function quota(){
+    fetch('/api/quota',{headers:{'x-device':dev}}).then(function(r){return r.json();})
+      .then(function(j){ if(j.unlimited){ leftChip.innerHTML='من غير حد'; } else { chip(j.left,j.cap); } })
+      .catch(function(){
+        leftChip.textContent='مش شغال هنا';
+        foot.textContent='الحل المباشر شغال على نسخة الموقع الجديدة.';
+        send.disabled=true; text.disabled=true;
+      });
+  }
+  quota();
+
+  function bubble(html){
+    var wrap=document.createElement('div');
+    wrap.className='sv-msg user';
+    wrap.innerHTML=html;
+    return wrap;
+  }
+  function addUser(txt,imageUrl){
+    if(empty) empty.style.display='none';
+    var b=document.createElement('div');
+    b.className='sv-bubble';
+    b.textContent=txt||'';
+    if(imageUrl){ var im=document.createElement('img'); im.src=imageUrl; b.appendChild(im); }
+    var w=document.createElement('div'); w.className='sv-msg user'; w.appendChild(b);
+    thread.appendChild(w);
+    thread.scrollTop=thread.scrollHeight;
+  }
+  function addBusy(){
+    var w=document.createElement('div');
+    w.className='sv-msg'; w.id='svBusy';
+    w.innerHTML='<div class="sv-busy"><span class="sv-spin"></span><span>بقرأ السؤال وبحلّه…</span></div>';
+    thread.appendChild(w); thread.scrollTop=thread.scrollHeight;
+  }
+  function dropBusy(){ var b=document.getElementById('svBusy'); if(b) b.remove(); }
+  function addError(msg){
+    var w=document.createElement('div'); w.className='sv-msg';
+    w.innerHTML='<div class="sv-err"></div>';
+    w.firstChild.textContent=msg;
+    thread.appendChild(w); thread.scrollTop=thread.scrollHeight;
+  }
+  function esc(t){ var d=document.createElement('div'); d.textContent=t==null?'':String(t); return d.innerHTML; }
+  function splitStep(s){
+    var t=String(s==null?'':s).trim();
+    t=t.replace(/^[0-9]+\s*[.)\-:]\s*/,'');
+    var i=t.indexOf(':');
+    if(i>0&&i<=42){ return {h:t.slice(0,i).trim(),b:t.slice(i+1).trim()}; }
+    return {h:'',b:t};
+  }
+  function stepParts(st){
+    if(st&&typeof st==='object'){ return {h:String(st.title||'').trim(),b:String(st.detail||'').trim()}; }
+    return splitStep(st);
+  }
+  function addAnswer(j){
+    var w=document.createElement('div'); w.className='sv-msg';
+    var html='<div class="sv-answer">';
+    if(j.intro){ html+='<p class="sv-intro">'+esc(j.intro)+'</p>'; }
+    if(j.steps&&j.steps.length){
+      html+='<ol class="sv-steps">';
+      j.steps.forEach(function(st){ var p=stepParts(st);
+        html+='<li>'+(p.h?'<b class="sv-step-h">'+esc(p.h)+'</b>':'')+'<span class="sv-step-b">'+esc(p.b)+'</span></li>'; });
+      html+='</ol>';
+    }
+    html+='<div class="sv-finalbox"><span class="sv-finallabel">الإجابة</span><p class="sv-final">'+esc(j.answer)+'</p></div>';
+    if(j.trap){ var tr=String(j.trap).replace(/^\s*خد\s*بالك\s*:?\s*/,''); if(tr) html+='<p class="sv-trap"><b>خد بالك:</b> '+esc(tr)+'</p>'; }
+    html+='<div class="sv-meta">';
+    if(typeof j.confidence==='number') html+='<span class="sv-tag gold">التأكد '+Math.round(j.confidence*100)+'%</span>';
+    if(j.provider) html+='<span class="sv-tag">'+esc(j.provider)+'</span>';
+    if(typeof j.left==='number') html+='<span class="sv-tag">باقي '+j.left+' النهارده</span>';
+    html+='</div></div>';
+    w.innerHTML=html;
+    thread.appendChild(w); thread.scrollTop=thread.scrollHeight;
+  }
+
+  function shrink(f,cb){
+    var i=new Image(), fr=new FileReader();
+    fr.onload=function(){ i.onload=function(){
+      var max=1500,w=i.width,h=i.height;
+      if(w>max||h>max){ var k=Math.min(max/w,max/h); w=Math.round(w*k); h=Math.round(h*k); }
+      var c=document.createElement('canvas'); c.width=w; c.height=h;
+      c.getContext('2d').drawImage(i,0,0,w,h);
+      cb(c.toDataURL('image/jpeg',0.86));
+    }; i.src=fr.result; };
+    fr.readAsDataURL(f);
+  }
+  file.addEventListener('change',function(){
+    var f=this.files[0]; if(!f) return;
+    shrink(f,function(url){ pending=url; img.src=url; preview.hidden=false; });
+  });
+  clear.addEventListener('click',function(){ pending=null; preview.hidden=true; file.value=''; });
+
+  text.addEventListener('input',function(){
+    text.style.height='auto'; text.style.height=Math.min(text.scrollHeight,110)+'px';
+  });
+  text.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true})); }
+  });
+
+  function addRetry(msg,fn){
+    var w=document.createElement('div'); w.className='sv-msg';
+    var box=document.createElement('div'); box.className='sv-err'; box.textContent=msg;
+    var b=document.createElement('button'); b.className='sv-retry'; b.textContent='جرّب تاني';
+    b.addEventListener('click',function(){ w.remove(); fn(); });
+    w.appendChild(box); w.appendChild(b);
+    thread.appendChild(w); thread.scrollTop=thread.scrollHeight;
+  }
+  function post(body,auto){
+    busy=true; send.disabled=true; addBusy();
+    fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','x-device':dev},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,status:r.status,j:j}; }); })
+      .then(function(res){
+        dropBusy(); busy=false; send.disabled=false;
+        if(!res.ok){
+          if(res.status===429){ addError(res.j.message||'خلصت مسموحك النهارده.'); if(typeof res.j.left==='number') chip(res.j.left,res.j.cap||4); return; }
+          if(res.status===503 && res.j && res.j.retry && auto){ setTimeout(function(){ post(body,false); },2000); return; }
+          addRetry(res.j.message||'حصلت مشكلة. جرّب تاني.',function(){ post(body,false); });
+          return;
+        }
+        convId=res.j.convId||convId;
+        addAnswer(res.j);
+        if(res.j.unlimited){ leftChip.innerHTML='من غير حد'; }
+        else if(typeof res.j.left==='number'){ chip(res.j.left,res.j.cap||4); }
+      })
+      .catch(function(){ dropBusy(); busy=false; send.disabled=false; addRetry('الشبكة قطعت. جرّب تاني.',function(){ post(body,false); }); });
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy) return;
+    var t=text.value.trim();
+    if(!t && !pending) return;
+    addUser(t,pending);
+    var body={convId:convId,text:t,image:pending};
+    text.value=''; text.style.height='auto';
+    pending=null; preview.hidden=true; file.value='';
+    post(body,true);
+  });
+})();
+</script>
+<style id="motion">
+@media (prefers-reduced-motion: no-preference){
+  html.js-motion .rv{opacity:0;transform:translateY(16px);
+    transition:opacity .55s cubic-bezier(.22,.68,.24,1),transform .55s cubic-bezier(.22,.68,.24,1);
+    transition-delay:var(--rv-d,0ms)}
+  html.js-motion .rv.in{opacity:1;transform:none}
+  .btn,.subj-card,.doc-card,.sol-card,.sol-how-card,.sol-band,.sol-hub,.rev-card,.solver-panel{
+    transition:transform .22s cubic-bezier(.22,.68,.24,1),box-shadow .22s ease,background .18s ease,color .18s ease}
+  .subj-card:hover,.doc-card:hover,.sol-card:hover,.sol-how-card:hover{transform:translateY(-3px);
+    box-shadow:0 22px 48px rgba(0,0,0,.42)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .sp-bar>span{transition:width .7s cubic-bezier(.22,.68,.24,1)}
+  .stat-n.is-counting{opacity:.6}
+  .sv-msg{transition:opacity .3s ease,transform .3s cubic-bezier(.22,.68,.24,1)}
+}
+@media (prefers-reduced-motion: reduce){
+  html.js-motion .rv{opacity:1!important;transform:none!important}
+}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  d.classList.add('js-motion');
+
+  var sel=[
+    '.hero-copy','.hero-art','.stats-row','.sec-head','.today-band .today',
+    '.sp-day','.sp-session','.sp-note-box','.subj-grid','.subj-card',
+    '.doc-grid','.doc-card','.rev-card','.sol-card','.sol-how-card','.sol-empty',
+    '.sol-band','.sol-hub','.closing','.motto','.solver-panel',
+    '.solver-thread .sv-msg','footer .wrap'
+  ].join(',');
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -4% 0px',threshold:0.01});
+
+  function register(root){
+    var els=[].slice.call((root||document).querySelectorAll(sel));
+    els.forEach(function(el){
+      if(el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      var p=el.parentElement;
+      var sibs=p?[].slice.call(p.children).filter(function(c){return c.classList&&c.classList.contains('rv');}):[];
+      var i=sibs.indexOf(el); if(i<0) i=0;
+      el.style.setProperty('--rv-d', Math.min(i,4)*60+'ms');
+      io.observe(el);
+    });
+  }
+  register(document);
+
+  // the today card and the solution lists are built after load; catch them too
+  if('MutationObserver' in window){
+    var queued=false;
+    var mo=new MutationObserver(function(muts){
+      var added=false;
+      for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes && muts[i].addedNodes.length){ added=true; break; } }
+      if(!added || queued) return;
+      queued=true;
+      requestAnimationFrame(function(){ queued=false; register(document); });
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
+  }
+  setTimeout(function(){ register(document); },1200);
+
+  var stats=[].slice.call(document.querySelectorAll('.stats-row .stat-n'));
+  if(stats.length && !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var run=function(){
+      stats.forEach(function(el){
+        var m=/(\d+)/.exec(el.textContent); if(!m) return;
+        var to=parseInt(m[1],10), t0=null, dur=650;
+        el.classList.add('is-counting');
+        var step=function(ts){
+          if(!t0) t0=ts;
+          var p=Math.min(1,(ts-t0)/dur), v=Math.round(to*(1-Math.pow(1-p,3)));
+          el.textContent=String(v);
+          if(p<1){ requestAnimationFrame(step); } else { el.textContent=String(to); el.classList.remove('is-counting'); }
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(); sio.disconnect(); } }); },{threshold:0.2});
+    sio.observe(document.querySelector('.stats-row'));
+  }
+})();
+</script>
+<style id="tsb-css">
+body{padding-bottom:104px}
+.tsb{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:11px;
+  background:rgba(14,79,74,.80);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  color:#fff;border:1px solid rgba(244,215,154,.34);border-radius:999px;
+  padding:8px 16px 8px 14px;box-shadow:0 10px 26px rgba(0,0,0,.30);cursor:pointer;user-select:none;
+  -webkit-tap-highlight-color:transparent;font-family:var(--v-sans);transition:transform .12s ease,opacity .18s ease;
+  max-width:min(320px,86vw)}
+.tsb:active{transform:translateX(-50%) scale(.985)}
+.tsb-txt{font-size:12.5px;font-weight:700;color:#f2f8f6;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.tsb-count{display:flex;flex-direction:column;align-items:center;line-height:1;min-width:44px}
+.tsb-count b{font-size:15px;font-weight:800;color:#f4d79a;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.tsb-count i{font-size:9px;font-style:normal;color:#b7d6cf;margin-top:3px;font-variant-numeric:tabular-nums}
+.tsb-ring{position:absolute;inset:0;border-radius:999px;border:1px solid rgba(244,215,154,.85);opacity:0;pointer-events:none}
+.tsb.dim{opacity:.35}
+.tsb.tap .tsb-ring{animation:tsbPulse .52s ease-out}
+@keyframes tsbPulse{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.07)}}
+@media (max-width:520px){.tsb{padding:7px 13px;gap:9px}.tsb-txt{font-size:11.5px}}
+</style>
+<div class="tsb" id="tsb" role="button" tabindex="0" aria-label="سبحة الصلاة على النبي">
+  <span class="tsb-ring" id="tsbRing"></span>
+  <span class="tsb-txt">اللهم صل وسلم على نبينا محمد</span>
+  <span class="tsb-count"><b id="tsbToday">0</b><i id="tsbTotal">الكل 0</i></span>
+</div>
+<script id="tsb-js">
+(function(){
+  var pill=document.getElementById('tsb');
+  if(!pill) return;
+  var todayEl=document.getElementById('tsbToday'), totalEl=document.getElementById('tsbTotal');
+  var today=0, total=0, queue=0, sending=false, timer=null;
+  function paint(){ todayEl.textContent=today; totalEl.textContent='الكل '+total; }
+  fetch('/api/tasbih',{headers:{accept:'application/json'}})
+    .then(function(r){ return r.ok? r.json() : null; })
+    .then(function(j){ if(j && typeof j.today==='number'){ today=j.today; total=j.total||0; paint(); } })
+    .catch(function(){});
+  function send(){
+    if(sending || queue<=0) return;
+    sending=true; queue--;
+    fetch('/api/tasbih',{method:'POST',headers:{'content-type':'application/json'},body:'{}'})
+      .then(function(r){ return r.ok? r.json() : null; })
+      .then(function(j){ if(j && typeof j.today==='number'){ today=j.today; total=j.total||0; paint(); } else { queue++; } })
+      .catch(function(){ queue++; })
+      .then(function(){ sending=false; if(queue>0) send(); });
+  }
+  function tap(){
+    today++; total++; queue++; paint();
+    pill.classList.remove('tap'); void pill.offsetWidth; pill.classList.add('tap');
+    clearTimeout(timer); timer=setTimeout(send,150);
+  }
+  pill.addEventListener('click',tap);
+  pill.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); tap(); } });
+  var dimTimer=null;
+  window.addEventListener('scroll',function(){
+    pill.classList.add('dim');
+    clearTimeout(dimTimer);
+    dimTimer=setTimeout(function(){ pill.classList.remove('dim'); },420);
+  },{passive:true});
+  window.addEventListener('pagehide',send);
+})();
+</script>
+<script id="dhikr-js">
+(function(){
+  var card=document.getElementById('dhikrCard');
+  if(!card) return;
+  var KEY='lg-dhikr-shown';
+  function hide(){ card.hidden=true; try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
+  document.getElementById('dhikrX').addEventListener('click',hide);
+  var seen=null; try{ seen=sessionStorage.getItem(KEY); }catch(e){}
+  if(seen) return;                       // already greeted in this visit
+  try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+  fetch('/api/verse',{headers:{'accept':'application/json'}})
+    .then(function(r){ return r.ok? r.json() : null; })
+    .then(function(j){
+      if(!j || !j.text) return;
+      document.getElementById('dhikrAya').textContent=j.text;
+      document.getElementById('dhikrRef').textContent=j.ref;
+      card.hidden=false;
+      try{ window.scrollTo({top:0,behavior:'auto'}); }catch(e){}
+    })
+    .catch(function(){ /* silence: the verse must never get in the way */ });
+})();
+</script>
+<script id="daypick">
+(function(){
+  var days=[].slice.call(document.querySelectorAll('.sp-day'));
+  var first=document.querySelector('.sp-days');
+  if(!days.length||!first) return;
+  var nav=document.createElement('nav');
+  nav.className='sp-daypick';
+  nav.setAttribute('aria-label','أيام الخطة');
+  days.forEach(function(card,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='sp-daybtn';
+    var num=card.getAttribute('data-day')||String(i+1);
+    var nameEl=card.querySelector('.sp-day-name');
+    b.innerHTML='<span class="sp-daybtn-n">'+num+'</span><span class="sp-daybtn-d">'+((nameEl&&nameEl.textContent)||'')+'</span>';
+    b.addEventListener('click',function(){ select(i,true); });
+    nav.appendChild(b);
+  });
+  first.parentNode.insertBefore(nav,first);
+  [].forEach.call(document.querySelectorAll('.sp-days'),function(d){
+    var p=d.previousElementSibling;
+    if(p&&p.tagName==='H2') p.classList.add('sp-week-hidden');
+  });
+  function select(i,scroll){
+    i=Math.max(0,Math.min(days.length-1,i));
+    days.forEach(function(c,j){ if(j===i){c.removeAttribute('hidden');}else{c.setAttribute('hidden','');} });
+    [].forEach.call(nav.children,function(b,j){
+      b.classList.toggle('is-on',j===i);
+      b.setAttribute('aria-pressed',j===i?'true':'false');
+    });
+    try{localStorage.setItem('sp-day-sel',String(i));}catch(e){}
+    if(scroll){ try{ nav.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }catch(e){} }
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem('sp-day-sel'); }catch(e){}
+  var off=0;
+  try{ off=Math.round((new Date().setHours(0,0,0,0)-new Date('2026-12-19T00:00:00').getTime())/86400000); }catch(e){}
+  var initial=saved!==null?(parseInt(saved,10)||0):off;
+  select(initial,false);
+})();
+</script>
 </body>
-</html>
+                </html>
